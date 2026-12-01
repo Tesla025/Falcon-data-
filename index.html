@@ -440,7 +440,36 @@ function approveDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_
 function rejectDeposit(i){let pend=getAllPending(); pend[i].status='rejected'; savePending(pend); renderAdmin();}
 function showSuccess(order){document.getElementById('successPackage').innerText=order.item; document.getElementById('successTo').innerText=order.to; document.getElementById('successAmount').innerText='GH₵ '+order.amount; document.getElementById('successOrderId').innerText=order.id; document.getElementById('successStatus').innerHTML=statusBadge(order.status); document.getElementById('successDelivery').innerText=settings.delivery==='Fast'?'Fast - 1-5 mins':settings.delivery==='Slow'?'Slow - 15-30 mins':'Smooth - 5-15 mins'; document.getElementById('successOverlay').classList.add('show');}
 function closeSuccess(){document.getElementById('successOverlay').classList.remove('show'); menuGo('home');}
-function buyNow(cat,i){let p=products[cat][i]; let to=document.getElementById(`in-${cat}-${i}`).value.trim(); if(!to){alert('Enter recipient number first');return} let u=getUser(); if(u.balance<p.price){alert('Not enough balance. Deposit GH₵ '+p.price); menuGo('deposit'); return} if(!confirm('Buy '+p.name+' for '+to+' - GH₵ '+p.price+' ?')) return; u.balance-=p.price; let orderId='MF'+Math.floor(100000+Math.random()*900000); let order={id:orderId,item:catNames[cat]+' '+p.name,to:to,amount:p.price,status:'Pending',customer:u.displayName||u.name,customerPhone:u.displayName,via:'WEB',time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleString()}; u.orders.push(order); saveUser(u); let globals=getGlobalOrders(); globals.push(order); saveGlobalOrders(globals); updateWallet(); renderRecentBuyers(); notifyAdminOnly(order); showSuccess(order); setTimeout(()=>{let g=getGlobalOrders(); let found=g.find(x=>x.id===orderId); if(found&&found.status==='Pending'){found.status='Processing'; saveGlobalOrders(g); let uu=JSON.parse(localStorage.getItem('mf_user_'+u.name.toLowerCase())||'null'); if(uu){let oo=uu.orders.find(x=>x.id===orderId); if(oo) oo.status='Processing'; localStorage.setItem('mf_user_'+u.name.toLowerCase(),JSON.stringify(uu));} updateWallet(); renderRecentBuyers();}},5000);}
+async function buyNow(cat, i){
+  let p = products[cat][i];
+  let to = document.getElementById(`in-${cat}-${i}`).value.trim();
+  if(!to){ alert('Enter number'); return; }
+
+  // Get GB number from name like "5GB" or "10 GB"
+  let capacity = String(p.name).replace(/[^0-9.]/g, "");
+
+  let btn = event.target;
+  btn.textContent = "Processing...";
+
+  try {
+    let res = await fetch("https://mrfalcon-api-2.onrender.com/buy-data", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ network: cat, capacity: capacity, phone: to })
+    });
+    let data = await res.json();
+
+    if(data.status === "success"){
+      showSuccess({ item: cat + " " + p.name, to: to, amount: p.price });
+    } else {
+      alert("Failed: " + (data.message || JSON.stringify(data)));
+      btn.textContent = "Buy Now";
+    }
+  } catch(e){
+    alert("Network error: " + e.message);
+    btn.textContent = "Buy Now";
+  }
+}
 function makeDraggable(el){let isDragging=false,sx,sy,sl,st; el.addEventListener('pointerdown',(e)=>{isDragging=true;sx=e.clientX;sy=e.clientY;let r=el.getBoundingClientRect();sl=r.left;st=r.top;el.setPointerCapture(e.pointerId);}); el.addEventListener('pointermove',(e)=>{if(!isDragging) return; el.style.left=(sl+e.clientX-sx)+'px'; el.style.top=(st+e.clientY-sy)+'px'; el.style.right='auto'; el.style.bottom='auto';}); el.addEventListener('pointerup',()=>{isDragging=false;});}
 makeDraggable(document.getElementById('chatBtn')); makeDraggable(document.getElementById('waBtn'));
 document.getElementById('chatBtn').addEventListener('click',()=>{toggleChat();});
