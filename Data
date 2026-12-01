@@ -71,18 +71,18 @@ input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8
 </div>
 
 <div style="text-align:center;padding:20px">
-<p>Pay with MTN MoMo: <b>055 XXX XXXX - NovaLink</b></p>
+<p>Pay with MTN MoMo: <b>0547065660 - NovaLink</b></p>
 <p>Send screenshot after payment on WhatsApp</p>
 </div>
 
 <script>
 function order(product, number){
   var msg = "Hi NovaLink, I want to buy " + product + " for number: " + number;
-  window.open("https://wa.me/233XXXXXXXXX?text=" + encodeURIComponent(msg));
+  window.open("https://wa.me/233547065660?text=" + encodeURIComponent(msg));
 }
 function orderBoost(product, link){
   var msg = "Hi NovaLink, I want to buy " + product + " for link: " + link;
-  window.open("https://wa.me/233XXXXXXXXX?text=" + encodeURIComponent(msg));
+  window.open("https://wa.me/233547065660?text=" + encodeURIComponent(msg));
 }
 </script>
 
