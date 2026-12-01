@@ -8,12 +8,10 @@
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,102,255,.4)}100%{box-shadow:0 0 0 15px rgba(0,102,255,0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
 .header{background:rgba(255,255,255,.92);backdrop-filter:blur(15px);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #E6EBF5}
 .logo{font-size:22px;font-weight:900;cursor:pointer} .logo span{background:linear-gradient(90deg,#0066FF,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .liveDot{display:inline-block;width:8px;height:8px;background:#00C853;border-radius:50%;animation:blink 1.2s infinite}
-.hero{background:linear-gradient(135deg,#0066FF,#00D4FF,#7C3AED);color:white;margin:14px;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,102,255,.25)}
-.hero:after{content:"";position:absolute;width:180px;height:180px;background:rgba(255,255,255,.2);border-radius:50%;right:-40px;top:-40px;animation:float 3s infinite}
+.hero{background:linear-gradient(135deg,#0066FF,#00D4FF,#7C3AED);color:white;margin:14px;border-radius:24px;padding:20px;position:relative;overflow:hidden}
 .glass{background:white;border:1px solid #E6EBF5;margin:12px;padding:16px;border-radius:22px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
 .walletCard{background:linear-gradient(135deg,#0A1128,#1A2A5A);color:white;margin:14px;padding:20px;border-radius:24px}
 .walletCard b{font-size:32px;background:linear-gradient(90deg,#00D4FF,#7CFFB2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -27,18 +25,43 @@
 input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #E6EBF5;background:#F8FAFF;color:#0A1128;outline:none;font-size:14px}
 .hidden{display:none}
 .green{color:#00C853;font-weight:700;font-size:12px;background:#E8FDF0;padding:3px 8px;border-radius:10px}
-.red{color:#D32F2F;font-weight:700;font-size:12px;background:#FFEBEE;padding:3px 8px;border-radius:10px}
 .order{background:#F8FAFF;padding:12px;border-radius:14px;margin-top:8px;font-size:13px;border:1px solid #E6EBF5}
 .statBox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#F8FAFF;padding:14px;border-radius:16px;text-align:center;border:1px solid #E6EBF5}
 .stat b{font-size:20px;color:#0066FF;display:block}
 .chip{display:inline-block;background:#EAF2FF;color:#0066FF;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
-.adminCard{background:#F8FAFF;border:1px solid #E6EBF5;border-radius:16px;padding:12px;margin:8px 0}
-.adminRow{display:flex;gap:8px;align-items:center}
-.adminRow input{flex:1}
-.smallBtn{padding:8px 12px;border-radius:10px;border:none;font-weight:700;cursor:pointer;font-size:12px}
-#chatBtn{position:fixed;bottom:90px;right:14px;background:linear-gradient(135deg,#0066FF,#7C3AED);color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;cursor:grab;z-index:100;box-shadow:0 8px 25px rgba(0,102,255,.4);animation:pulse 2s infinite;touch-action:none;user-select:none}
-#waBtn{position:fixed;bottom:90px;left:14px;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;z-index:99;color:white;cursor:grab;touch-action:none;user-select:none;animation:float 3s infinite}
+/* --- STORE PRICING LIKE SCREENSHOT --- */
+.pricingHeader{background:linear-gradient(90deg,#FFC107,#FF8A00);color:#000;padding:14px 16px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;margin:12px}
+.pricingHeader b{font-size:18px}
+.catPills{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 12px}
+.catPill{padding:13px 14px;border-radius:14px;font-weight:800;font-size:14px;display:flex;justify-content:space-between;align-items:center;cursor:pointer;border:1px solid #E6EBF5}
+.catPill.active{background:#FFC107;color:#000;border-color:#FFC107}
+.catPill .count{background:rgba(0,0,0,.12);padding:2px 8px;border-radius:20px;font-size:12px}
+.catPill.telecel{background:#FFF0F0;color:#B71C1C}
+.catPill.ishare{background:#EAF2FF;color:#1A3AB8}
+.catPill.bigtime{background:#F3E8FF;color:#6A1B9A}
+.catPill.active.telecel{background:#FFEBEE}
+.catPill.active.ishare{background:#EAF2FF}
+.catPill.active.bigtime{background:#F3E8FF}
+.stockRow{background:white;margin:12px;padding:14px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;border:1px solid #E6EBF5}
+.switch{width:52px;height:28px;background:#00C853;border-radius:20px;position:relative;cursor:pointer}
+.switch.off{background:#ccc}
+.switch:after{content:"";position:absolute;width:22px;height:22px;background:white;border-radius:50%;top:3px;right:3px;transition:.2s}
+.switch.off:after{right:27px}
+.priceGrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 12px}
+.priceCard{background:white;border:1px solid #B9E7C9;border-radius:16px;padding:12px}
+.priceCardTop{display:flex;justify-content:space-between;align-items:center}
+.priceCardTop b{font-size:18px}
+.costBadge{background:#F1F1F1;color:#666;font-size:11px;padding:4px 8px;border-radius:12px}
+.priceCard input{border:1px solid #B9E7C9;background:#F0FFF4;padding:12px;font-weight:800;font-size:16px;margin:10px 0 6px}
+.priceCard input:before{content:"GHS"}
+.profitRow{display:flex;justify-content:space-between;font-size:13px;color:#777;padding:4px 0}
+.profitVal{color:#00A651;font-weight:800}
+.saveBtn{background:#00875A;color:white;border:none;width:100%;padding:11px;border-radius:12px;font-weight:800;cursor:pointer;font-size:14px}
+.saveBtn:active{transform:scale(.97)}
+.saveAllBar{position:fixed;bottom:70px;left:12px;right:12px;background:#00875A;color:white;padding:15px;border-radius:14px;text-align:center;font-weight:800;font-size:15px;z-index:90;cursor:pointer;box-shadow:0 8px 20px rgba(0,135,90,.4)}
+#chatBtn{position:fixed;bottom:90px;right:14px;background:linear-gradient(135deg,#0066FF,#7C3AED);color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;cursor:grab;z-index:100;animation:pulse 2s infinite;touch-action:none}
+#waBtn{position:fixed;bottom:90px;left:14px;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;z-index:99;color:white;cursor:grab;touch-action:none;animation:float 3s infinite}
 #chatBox{position:fixed;bottom:165px;right:12px;left:12px;max-width:380px;margin-left:auto;background:white;color:#000;border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.15);z-index:100;overflow:hidden;border:1px solid #E6EBF5}
 #chatHeader{background:#0A1128;color:white;padding:14px;display:flex;justify-content:space-between;align-items:center}
 #chatHeader b{color:#00D4FF}
@@ -61,53 +84,51 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:14px;bo
 
 <div id="authBox" class="glass">
 <h2 style="margin:0;font-size:26px">Welcome Back</h2><p style="color:#7A8AA8;font-size:13px"><span class="liveDot"></span> Fast • Secure • Instant Delivery</p>
-<div><span class="chip">MTN</span><span class="chip">Telecel</span><span class="chip">AirtelTigo</span><span class="chip">Ishare</span><span class="chip">Boosting</span></div>
+<div><span class="chip">MTN</span><span class="chip">Telecel</span><span class="chip">AT-iShare</span><span class="chip">AT-BigTime</span><span class="chip">Boosting</span></div>
 <p style="font-size:13px;margin-top:14px"><b>Login with Number + PIN</b></p>
 <input id="userPhone" type="tel" placeholder="Phone Number e.g 0547065660">
 <input id="userPin" type="password" placeholder="4-digit PIN" maxlength="4">
 <button class="btn" onclick="login()">Continue - Login</button>
-<p style="font-size:12px;color:#7A8AA8;text-align:center">New? Enter number + any PIN to create account.<br>Returning? Use same number + same PIN.</p>
+<p style="font-size:12px;color:#7A8AA8;text-align:center">New? Enter number + any PIN to create account.</p>
 </div>
 
+<!-- ADMIN -->
 <div id="adminBox" class="hidden">
-<div class="glass"><h3>Admin Control Centre - Private</h3>
-<div id="adminLoginInner"><input id="adminPin" type="password" placeholder="Admin PIN - 2026"><button class="btn btnDark" onclick="adminLogin()">Open Admin</button></div>
+<div class="glass" style="padding:0;overflow:hidden">
+<div class="pricingHeader"><div><b>Store Pricing</b></div><div style="font-size:12px">Admin Control</div></div>
+<div id="adminLoginInner" style="padding:14px"><input id="adminPin" type="password" placeholder="Admin PIN - 2026"><button class="btn btnDark" onclick="adminLogin()">Open Admin</button></div>
 <div id="adminContent" class="hidden">
-<div class="statBox">
+<div class="statBox" style="padding:0 12px">
 <div class="stat">Total Sales<b id="statSales">GH₵ 0</b></div>
 <div class="stat">Total Orders<b id="statOrders">0</b></div>
 <div class="stat">Total Users<b id="statUsers">0</b></div>
 <div class="stat">Pending<b id="statPending">0</b></div>
 </div>
 
-<h3>Site Controls</h3>
-<div class="adminCard">
-<label>Hero Title</label><input id="setHeroTitle" value="MTN Data Bundles">
-<label>Hero Subtitle</label><input id="setHeroSub" value="Non-Expiry • Auto Delivery • Best Prices in Ghana">
-<label>Notice Bar</label><textarea id="setNotice">MTN slow today - orders queued, will deliver. Failures auto-refunded.</textarea>
-<label>MoMo Number</label><input id="setMomoNum" value="0547065660">
-<label>MoMo Name</label><input id="setMomoName" value="Seth Douglas Nattson">
-<label>WhatsApp Number (without + e.g 233547065660)</label><input id="setWa" value="233547065660">
-<button class="btn" onclick="saveSettings()">Save Site Settings</button>
-</div>
+<h3 style="padding:0 12px">Store Pricing</h3>
+<div class="catPills" id="catPills"></div>
+<div class="stockRow"><span id="stockLabel">MTN: In Stock</span><div class="switch" id="stockSwitch" onclick="toggleCatStock()"></div></div>
+<div class="priceGrid" id="priceGrid"></div>
 
-<h3>Control Prices - Edit Any Bundle</h3>
-<p style="font-size:12px;color:#7A8AA8">Change name, price, turn ON/OFF, delete. Changes show instantly for customers.</p>
-<div id="priceEditor"></div>
-
+<div style="padding:12px">
 <h3>Add New Bundle</h3>
-<div class="adminCard">
-<select id="newCat"><option value="mtn">MTN Data</option><option value="telecel">Telecel</option><option value="airtel">AirtelTigo</option><option value="ishare">Ishare</option><option value="boost">Boosting</option></select>
-<input id="newName" placeholder="Bundle Name e.g MTN 50GB - 30 Days">
-<input id="newPrice" type="number" placeholder="Price e.g 150">
-<button class="btn" onclick="addProduct()">Add Bundle</button>
-</div>
-
+<select id="newCat"><option value="mtn">MTN</option><option value="telecel">Telecel</option><option value="ishare">AT-iShare</option><option value="bigtime">AT-BigTime</option><option value="boost">Boosting</option></select>
+<input id="newName" placeholder="Name e.g 7GB">
+<input id="newCost" type="number" placeholder="Cost e.g 30.10">
+<input id="newPrice" type="number" placeholder="Selling Price e.g 36">
+<button class="btn" style="background:#00875A" onclick="addProduct()">Add Bundle</button>
+<h3>Site Controls</h3>
+<input id="setHeroTitle" value="MTN Data Bundles">
+<input id="setHeroSub" value="Non-Expiry • Auto Delivery • Best Prices in Ghana">
+<input id="setNotice" value="MTN slow today - orders queued, will deliver.">
+<input id="setMomoNum" value="0547065660">
+<input id="setMomoName" value="Seth Douglas Nattson">
+<button class="btn" onclick="saveSettings()">Save Site Settings</button>
 <h3>Pending Deposits</h3><div id="adminList"></div>
 <h3>All Purchases</h3><div id="allOrdersList"></div>
 <h3>All Customers</h3><div id="allUsersList"></div>
 <button class="btn btnDark" onclick="logout()">Back to Customer View</button>
-<button class="btn" style="background:#EF4444" onclick="resetSite()">Reset All Prices to Default</button>
+</div>
 </div>
 </div>
 </div>
@@ -126,21 +147,16 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:14px;bo
 </div>
 <div id="myOrders"></div>
 </div>
-
-<div class="hero"><h2 id="heroTitle">MTN Data Bundles</h2><p id="heroSub">Non-Expiry • Auto Delivery • Best Prices in Ghana</p><div style="margin-top:10px;position:relative;z-index:1"><span style="background:white;color:#0A1128;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">From GH₵ 4.50</span> <span style="background:rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:12px"><span class="liveDot"></span> In Stock</span></div></div>
-
-<div class="glass" style="display:flex;gap:12px;align-items:center"><div style="font-size:20px;background:#EAF2FF;color:#0066FF;padding:12px;border-radius:14px;font-weight:900">✓</div><div><b>Verify number first</b><br><span style="font-size:13px;color:#7A8AA8">Check your number can be served before you buy.</span></div></div>
-
-<div class="glass" id="noticeBox" style="background:#FFF8E1;border-color:#FFE082"><b id="noticeText">MTN slow today - orders queued, will deliver. Failures auto-refunded.</b></div>
-
+<div class="hero"><h2 id="heroTitle">MTN Data Bundles</h2><p id="heroSub">Non-Expiry • Auto Delivery • Best Prices in Ghana</p></div>
+<div class="glass" id="noticeBox" style="background:#FFF8E1"><b id="noticeText">MTN slow today - orders queued, will deliver.</b></div>
 <div class="tabs">
 <button class="tab active" onclick="showTab('mtn',this)">MTN Data</button>
 <button class="tab" onclick="showTab('telecel',this)">Telecel</button>
-<button class="tab" onclick="showTab('airtel',this)">AirtelTigo</button>
-<button class="tab" onclick="showTab('ishare',this)">Ishare</button>
+<button class="tab" onclick="showTab('ishare',this)">AT-iShare</button>
+<button class="tab" onclick="showTab('bigtime',this)">AT-BigTime</button>
 <button class="tab" onclick="showTab('boost',this)">Boosting</button>
 </div>
-<div id="mtn"></div><div id="telecel" class="hidden"></div><div id="airtel" class="hidden"></div><div id="ishare" class="hidden"></div><div id="boost" class="hidden"></div>
+<div id="mtn"></div><div id="telecel" class="hidden"></div><div id="ishare" class="hidden"></div><div id="bigtime" class="hidden"></div><div id="boost" class="hidden"></div>
 </div>
 
 <div id="chatBtn">MF</div><div class="support">Ask Mr Falcon AI</div>
@@ -153,28 +169,43 @@ input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:14px;bo
 <a href="https://wa.me/233547065660" id="waLink" style="text-decoration:none"><div id="waBtn">W</div></a>
 <div class="bottomNav"><div class="active" onclick="showTab('mtn',document.querySelector('.tab'))">Data</div><div onclick="showTab('boost',document.querySelectorAll('.tab')[4])">Boosting</div><div onclick="document.getElementById('depositBox').classList.remove('hidden'); window.scrollTo(0,0)">Deposit</div></div>
 
+<!-- SAVE ALL BAR - ONLY IN ADMIN -->
+<div id="saveAllBar" class="saveAllBar hidden" onclick="saveAllPrices()">Save All & Go Live</div>
+
 <script>
 let defaultProducts = {
-mtn:[{name:"MTN 1GB - 1 Day",price:4.5,active:true},{name:"MTN 2.5GB - 3 Days",price:10,active:true},{name:"MTN 5GB - 30 Days",price:22,active:true},{name:"MTN 10GB - 30 Days",price:40,active:true},{name:"MTN 15GB - 30 Days",price:58,active:true},{name:"MTN 30GB - 30 Days",price:110,active:true}],
-telecel:[{name:"Telecel 2GB - 30 Days",price:10,active:true},{name:"Telecel 5GB - 30 Days",price:22,active:true},{name:"Telecel 10GB - 30 Days",price:38,active:true},{name:"Telecel 20GB - 30 Days",price:70,active:true}],
-airtel:[{name:"AirtelTigo 2GB - 30 Days",price:10,active:true},{name:"AirtelTigo 5GB - 30 Days",price:20,active:true},{name:"AirtelTigo 10GB - 30 Days",price:36,active:true},{name:"AirtelTigo 20GB - 30 Days",price:65,active:true}],
-ishare:[{name:"Ishare 5GB - 30 Days",price:20,active:true},{name:"Ishare 10GB - 30 Days",price:35,active:true},{name:"Ishare 20GB - 30 Days",price:65,active:true}],
-boost:[{name:"Instagram 1,000 Followers",price:60,active:true},{name:"Instagram 5,000 Followers",price:280,active:true},{name:"TikTok 1,000 Views",price:15,active:true},{name:"TikTok 1,000 Likes",price:25,active:true},{name:"YouTube 1,000 Views",price:35,active:true},{name:"Facebook 1,000 Followers",price:55,active:true}]
+mtn:[
+{name:"1GB",price:5.3,cost:4.30,active:true},{name:"2GB",price:10.6,cost:8.60,active:true},{name:"3GB",price:15.9,cost:12.90,active:true},{name:"4GB",price:21.5,cost:17.20,active:true},{name:"5GB",price:26,cost:21.50,active:true},{name:"6GB",price:31,cost:25.80,active:true},{name:"8GB",price:42,cost:34.40,active:true},{name:"10GB",price:49,cost:43.00,active:true},{name:"15GB",price:75,cost:64.50,active:true},{name:"20GB",price:96,cost:84.00,active:true},{name:"25GB",price:120,cost:105.00,active:true},{name:"30GB",price:140,cost:126.00,active:true},{name:"40GB",price:185,cost:168.00,active:true},{name:"50GB",price:230,cost:210.00,active:true}
+],
+telecel:[
+{name:"2GB",price:10,cost:8.50,active:true},{name:"5GB",price:22,cost:18.50,active:true},{name:"10GB",price:38,cost:32.00,active:true},{name:"20GB",price:70,cost:60.00,active:true},{name:"5GB - No Expiry",price:25,cost:21.00,active:true},{name:"10GB - No Expiry",price:45,cost:38.00,active:true},{name:"15GB",price:55,cost:47.00,active:true}
+],
+ishare:[
+{name:"2GB",price:9,cost:7.50,active:true},{name:"3GB",price:13,cost:11.00,active:true},{name:"5GB",price:20,cost:17.00,active:true},{name:"7GB",price:28,cost:23.50,active:true},{name:"10GB",price:35,cost:30.00,active:true},{name:"15GB",price:50,cost:43.00,active:true},{name:"20GB",price:65,cost:56.00,active:true},{name:"30GB",price:95,cost:82.00,active:true},{name:"40GB",price:125,cost:108.00,active:true},{name:"50GB",price:155,cost:134.00,active:true},{name:"100GB",price:290,cost:250.00,active:true}
+],
+bigtime:[
+{name:"2GB",price:8,cost:6.80,active:true},{name:"5GB",price:18,cost:15.00,active:true},{name:"10GB",price:32,cost:27.00,active:true},{name:"15GB",price:45,cost:38.00,active:true},{name:"20GB",price:58,cost:49.00,active:true},{name:"30GB",price:85,cost:72.00,active:true},{name:"50GB",price:135,cost:115.00,active:true},{name:"100GB",price:260,cost:220.00,active:true}
+],
+boost:[
+{name:"Instagram 1,000 Followers",price:60,cost:45,active:true},{name:"TikTok 1,000 Views",price:15,cost:10,active:true},{name:"TikTok 1,000 Likes",price:25,cost:18,active:true},{name:"YouTube 1,000 Views",price:35,cost:25,active:true}
+]
 };
-let defaultSettings={heroTitle:"MTN Data Bundles",heroSub:"Non-Expiry • Auto Delivery • Best Prices in Ghana",notice:"MTN slow today - orders queued, will deliver. Failures auto-refunded.",momoNum:"0547065660",momoName:"Seth Douglas Nattson",wa:"233547065660"};
-function loadProducts(){let s=localStorage.getItem('mf_products'); if(!s){localStorage.setItem('mf_products',JSON.stringify(defaultProducts)); return JSON.parse(JSON.stringify(defaultProducts));} return JSON.parse(s);}
+let catNames={mtn:"MTN",telecel:"Telecel",ishare:"AT-iShare",bigtime:"AT-BigTime",boost:"Boosting"};
+let catClass={mtn:"",telecel:"telecel",ishare:"ishare",bigtime:"bigtime",boost:""};
+let defaultSettings={heroTitle:"MTN Data Bundles",heroSub:"Non-Expiry • Auto Delivery • Best Prices in Ghana",notice:"MTN slow today - orders queued, will deliver.",momoNum:"0547065660",momoName:"Seth Douglas Nattson",wa:"233547065660"};
+function loadProducts(){let s=localStorage.getItem('mf_products'); if(!s){localStorage.setItem('mf_products',JSON.stringify(defaultProducts)); return JSON.parse(JSON.stringify(defaultProducts));} let p=JSON.parse(s); if(!p.bigtime) p.bigtime=defaultProducts.bigtime; return p;}
 function saveProducts(p){localStorage.setItem('mf_products',JSON.stringify(p));}
 function loadSettings(){let s=localStorage.getItem('mf_settings'); if(!s){localStorage.setItem('mf_settings',JSON.stringify(defaultSettings)); return {...defaultSettings};} return JSON.parse(s);}
-function saveSettingsToStore(s){localStorage.setItem('mf_settings',JSON.stringify(s));}
 let products=loadProducts(); let settings=loadSettings();
-let currentUser = localStorage.getItem('mf_user');
-let ADMIN_PIN = "2026";
+let currentUser = localStorage.getItem('mf_user'); let ADMIN_PIN="2026";
 let isAdminMode = window.location.search.includes('admin');
-if(isAdminMode){document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden');}
-let logoTaps=0;
-document.getElementById('logoTap').addEventListener('click',()=>{logoTaps++; if(logoTaps>=5){logoTaps=0; document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); alert('Admin mode unlocked');}});
-function applySettings(){document.getElementById('heroTitle').innerText=settings.heroTitle; document.getElementById('heroSub').innerText=settings.heroSub; document.getElementById('noticeText').innerText=settings.notice; document.getElementById('momoDisplayNum').innerText=settings.momoNum; document.getElementById('momoDisplayName').innerText=settings.momoName; document.getElementById('waLink').href="https://wa.me/"+settings.wa; document.getElementById('setHeroTitle').value=settings.heroTitle; document.getElementById('setHeroSub').value=settings.heroSub; document.getElementById('setNotice').value=settings.notice; document.getElementById('setMomoNum').value=settings.momoNum; document.getElementById('setMomoName').value=settings.momoName; document.getElementById('setWa').value=settings.wa;}
-function saveSettings(){settings={heroTitle:document.getElementById('setHeroTitle').value,heroSub:document.getElementById('setHeroSub').value,notice:document.getElementById('setNotice').value,momoNum:document.getElementById('setMomoNum').value,momoName:document.getElementById('setMomoName').value,wa:document.getElementById('setWa').value}; saveSettingsToStore(settings); applySettings(); alert('Site settings saved - customers will see it now');}
+let activePricingCat="mtn";
+let catStock={mtn:true,telecel:true,ishare:true,bigtime:true,boost:true};
+if(localStorage.getItem('mf_catStock')) catStock=JSON.parse(localStorage.getItem('mf_catStock'));
+if(isAdminMode){document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('saveAllBar').classList.remove('hidden');}
+let logoTaps=0; document.getElementById('logoTap').addEventListener('click',()=>{logoTaps++; if(logoTaps>=5){logoTaps=0; document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('saveAllBar').classList.remove('hidden'); alert('Admin mode unlocked');}});
+function applySettings(){document.getElementById('heroTitle').innerText=settings.heroTitle; document.getElementById('heroSub').innerText=settings.heroSub; document.getElementById('noticeText').innerText=settings.notice; document.getElementById('momoDisplayNum').innerText=settings.momoNum; document.getElementById('momoDisplayName').innerText=settings.momoName; document.getElementById('waLink').href="https://wa.me/"+settings.wa; document.getElementById('setHeroTitle').value=settings.heroTitle; document.getElementById('setHeroSub').value=settings.heroSub; document.getElementById('setNotice').value=settings.notice; document.getElementById('setMomoNum').value=settings.momoNum; document.getElementById('setMomoName').value=settings.momoName;}
+function saveSettings(){settings={heroTitle:document.getElementById('setHeroTitle').value,heroSub:document.getElementById('setHeroSub').value,notice:document.getElementById('setNotice').value,momoNum:document.getElementById('setMomoNum').value,momoName:document.getElementById('setMomoName').value,wa:settings.wa}; localStorage.setItem('mf_settings',JSON.stringify(settings)); applySettings(); alert('Site settings saved');}
 function getAllPending(){return JSON.parse(localStorage.getItem('mf_pending')||'[]')}
 function savePending(p){localStorage.setItem('mf_pending',JSON.stringify(p))}
 function getAllUsers(){let users=[]; for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i); if(k && k.startsWith('mf_user_')){try{let u=JSON.parse(localStorage.getItem(k)); if(u) users.push(u);}catch(e){}}} return users;}
@@ -182,126 +213,69 @@ function renderProducts(){
 for(let cat in products){
 let html='';
 products[cat].forEach((p,i)=>{
-if(!p.active) return;
+if(!p.active || !catStock[cat]) return;
 let isBoost = cat==='boost';
-html+=`<div class="bundle"><div><b>${p.name}</b><br><small>Non-Expiry • Fast</small><br><span class="green">In Stock</span><br><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link':'Enter Recipient Number'}" style="margin-top:8px"></div><div style="text-align:right"><div class="price">GH₵ ${p.price.toFixed(2)}</div><button class="btn" style="width:auto;padding:10px 18px" onclick="buyNow('${cat}',${i})">Buy Now</button></div></div>`;
+html+=`<div class="bundle"><div><b>${cat!=='boost'?catNames[cat]+' ':''}${p.name}</b><br><small>Non-Expiry • Fast</small><br><span class="green">In Stock</span><br><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link':'Enter Recipient Number'}" style="margin-top:8px"></div><div style="text-align:right"><div class="price">GH₵ ${p.price.toFixed(2)}</div><button class="btn" style="width:auto;padding:10px 18px" onclick="buyNow('${cat}',${i})">Buy Now</button></div></div>`;
 });
-if(html==='') html='<div class="glass" style="color:#777">No bundles available in this category right now.</div>';
+if(html==='') html='<div class="glass" style="color:#777">No bundles available - Out of Stock.</div>';
 document.getElementById(cat).innerHTML=html;
 }
 }
-function renderPriceEditor(){
+// --- PRICING UI LIKE SCREENSHOT ---
+function renderCatPills(){
 let html='';
-for(let cat in products){
-html+=`<h4 style="margin:12px 0 4px">${cat.toUpperCase()}</h4>`;
-products[cat].forEach((p,i)=>{
-html+=`<div class="adminCard"><div class="adminRow"><input value="${p.name}" id="editName-${cat}-${i}"><input type="number" value="${p.price}" id="editPrice-${cat}-${i}" style="max-width:110px"></div><div style="display:flex;gap:6px;margin-top:6px"><button class="smallBtn" style="background:${p.active?'#00C853':'#EF4444'};color:white" onclick="toggleProduct('${cat}',${i})">${p.active?'ON - In Stock':'OFF - Out of Stock'}</button><button class="smallBtn" style="background:#0066FF;color:white" onclick="saveOneProduct('${cat}',${i})">Save Price</button><button class="smallBtn" style="background:#EF4444;color:white" onclick="deleteProduct('${cat}',${i})">Delete</button></div></div>`;
+for(let cat in catNames){
+let cls=catClass[cat];
+let active=cat===activePricingCat?'active':'';
+html+=`<div class="catPill ${cls} ${active}" onclick="switchPricingCat('${cat}')"><span>${catNames[cat]}</span><span class="count">${products[cat].length}</span></div>`;
+}
+document.getElementById('catPills').innerHTML=html;
+}
+function switchPricingCat(cat){activePricingCat=cat; renderCatPills(); renderPriceGrid(); updateStockRow();}
+function updateStockRow(){document.getElementById('stockLabel').innerText=catNames[activePricingCat]+': '+(catStock[activePricingCat]?'In Stock':'Out of Stock'); let sw=document.getElementById('stockSwitch'); sw.className='switch'+(catStock[activePricingCat]?'':' off');}
+function toggleCatStock(){catStock[activePricingCat]=!catStock[activePricingCat]; localStorage.setItem('mf_catStock',JSON.stringify(catStock)); updateStockRow(); renderProducts();}
+function renderPriceGrid(){
+let html='';
+products[activePricingCat].forEach((p,i)=>{
+let profit=(p.price-p.cost).toFixed(2);
+html+=`<div class="priceCard"><div class="priceCardTop"><b>${p.name}</b><span class="costBadge">Cost: GH₵${p.cost.toFixed(2)}</span></div><input type="number" step="0.1" id="sell-${i}" value="${p.price}" oninput="updateProfit(${i})"><div class="profitRow"><span>Profit</span><span class="profitVal" id="profit-${i}">+GH₵${profit}</span></div><div style="display:flex;gap:6px"><button class="saveBtn" onclick="saveOne(${i})">Save</button><button class="saveBtn" style="background:#EF4444" onclick="deleteOne(${i})">X</button></div><div style="display:flex;gap:6px;margin-top:6px"><input type="number" step="0.1" id="cost-${i}" value="${p.cost}" style="padding:8px;font-size:13px" placeholder="Cost"><button class="saveBtn" style="background:#0A1128;padding:8px;font-size:12px" onclick="saveCost(${i})">Save Cost</button></div></div>`;
 });
+document.getElementById('priceGrid').innerHTML=html;
 }
-document.getElementById('priceEditor').innerHTML=html;
+function updateProfit(i){let sell=parseFloat(document.getElementById('sell-'+i).value)||0; let cost=products[activePricingCat][i].cost; document.getElementById('profit-'+i).innerText='+GH₵'+(sell-cost).toFixed(2);}
+function saveOne(i){let sell=parseFloat(document.getElementById('sell-'+i).value); if(!sell){alert('Enter selling price');return} products[activePricingCat][i].price=sell; saveProducts(products); renderProducts(); renderPriceGrid(); alert('Saved '+products[activePricingCat][i].name+' = GHS '+sell);}
+function saveCost(i){let c=parseFloat(document.getElementById('cost-'+i).value); if(!c){alert('Enter cost');return} products[activePricingCat][i].cost=c; saveProducts(products); renderPriceGrid(); alert('Cost saved');}
+function deleteOne(i){if(!confirm('Delete '+products[activePricingCat][i].name+'?')) return; products[activePricingCat].splice(i,1); saveProducts(products); renderCatPills(); renderPriceGrid(); renderProducts();}
+function saveAllPrices(){
+products[activePricingCat].forEach((p,i)=>{let el=document.getElementById('sell-'+i); if(el){let v=parseFloat(el.value); if(v) p.price=v;}});
+saveProducts(products); renderProducts(); renderPriceGrid(); alert('All prices saved & Live! Customers now see new prices for '+catNames[activePricingCat]);
 }
-function saveOneProduct(cat,i){let n=document.getElementById(`editName-${cat}-${i}`).value.trim(); let pr=parseFloat(document.getElementById(`editPrice-${cat}-${i}`).value); if(!n||!pr){alert('Enter name and price');return} products[cat][i].name=n; products[cat][i].price=pr; saveProducts(products); renderProducts(); renderPriceEditor(); alert('Saved: '+n+' = GH₵ '+pr);}
-function toggleProduct(cat,i){products[cat][i].active=!products[cat][i].active; saveProducts(products); renderProducts(); renderPriceEditor();}
-function deleteProduct(cat,i){if(!confirm('Delete '+products[cat][i].name+'?')) return; products[cat].splice(i,1); saveProducts(products); renderProducts(); renderPriceEditor();}
-function addProduct(){let cat=document.getElementById('newCat').value; let n=document.getElementById('newName').value.trim(); let pr=parseFloat(document.getElementById('newPrice').value); if(!n||!pr){alert('Enter name and price');return} products[cat].push({name:n,price:pr,active:true}); saveProducts(products); renderProducts(); renderPriceEditor(); document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; alert('Added '+n);}
-function resetSite(){if(!confirm('Reset all prices to default?')) return; localStorage.removeItem('mf_products'); products=JSON.parse(JSON.stringify(defaultProducts)); saveProducts(products); renderProducts(); renderPriceEditor();}
+function addProduct(){let cat=document.getElementById('newCat').value; let n=document.getElementById('newName').value.trim(); let pr=parseFloat(document.getElementById('newPrice').value); let co=parseFloat(document.getElementById('newCost').value)||0; if(!n||!pr){alert('Enter name and price');return} products[cat].push({name:n,price:pr,cost:co,active:true}); saveProducts(products); renderCatPills(); renderPriceGrid(); renderProducts(); document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; alert('Added '+n);}
 function getUser(){return JSON.parse(localStorage.getItem('mf_user_'+currentUser)||'null')}
 function saveUser(u){localStorage.setItem('mf_user_'+currentUser,JSON.stringify(u))}
-function login(){
-let phone=document.getElementById('userPhone').value.trim(); let pin=document.getElementById('userPin').value.trim();
-if(!phone||!pin){alert('Enter Phone Number and PIN');return} if(phone.length<10){alert('Enter correct phone number');return}
-currentUser=phone; localStorage.setItem('mf_user',phone);
-let existing=JSON.parse(localStorage.getItem('mf_user_'+phone)||'null');
-if(existing && existing.pin!==pin){alert('Wrong PIN');return}
-if(!existing){existing={name:'Customer '+phone.slice(-4),phone,pin,balance:0,orders:[]}; saveUser(existing)}
-showMain();
-}
-function showMain(){
-let u=getUser(); if(!u) return;
-document.getElementById('authBox').classList.add('hidden'); document.getElementById('adminBox').classList.add('hidden'); document.getElementById('mainBox').classList.remove('hidden');
-document.getElementById('welcomeName').innerText='Hi, '+u.phone; document.getElementById('welcomePhone').innerText='ID: '+u.phone.slice(-4);
-updateWallet(); renderProducts();
-}
+function login(){let phone=document.getElementById('userPhone').value.trim(); let pin=document.getElementById('userPin').value.trim(); if(!phone||!pin){alert('Enter Phone Number and PIN');return} currentUser=phone; localStorage.setItem('mf_user',phone); let existing=JSON.parse(localStorage.getItem('mf_user_'+phone)||'null'); if(existing && existing.pin!==pin){alert('Wrong PIN');return} if(!existing){existing={name:'Customer '+phone.slice(-4),phone,pin,balance:0,orders:[]}; saveUser(existing)} showMain();}
+function showMain(){let u=getUser(); if(!u) return; document.getElementById('authBox').classList.add('hidden'); document.getElementById('adminBox').classList.add('hidden'); document.getElementById('saveAllBar').classList.add('hidden'); document.getElementById('mainBox').classList.remove('hidden'); document.getElementById('welcomeName').innerText='Hi, '+u.phone; document.getElementById('welcomePhone').innerText='ID: '+u.phone.slice(-4); updateWallet(); renderProducts();}
 function logout(){localStorage.removeItem('mf_user'); location.reload()}
-function updateWallet(){
-let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2);
-let pend = getAllPending().filter(p=>p.phone===u.phone && p.status==='pending');
-let pi=document.getElementById('pendingInfo');
-if(pend.length>0){let total=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+total.toFixed(2)+'</b> - Waiting for Admin. Txn: '+pend.map(p=>p.txn).join(', ');}
-else pi.innerHTML='No pending deposit.';
-let oh=''; if(u.orders.length>0){oh='<h3>My Orders</h3>'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status} - ${o.id}</div>`});}
-document.getElementById('myOrders').innerHTML=oh;
-}
-function showTab(id,btn){
-['mtn','telecel','airtel','ishare','boost'].forEach(c=>document.getElementById(c).classList.add('hidden'));
-document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-if(btn) btn.classList.add('active');
-let tabs=document.querySelectorAll('.tab'); let map={mtn:0,telecel:1,airtel:2,ishare:3,boost:4}; if(tabs[map[id]]) tabs[map[id]].classList.add('active');
-}
+function updateWallet(){let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2); let pend = getAllPending().filter(p=>p.phone===u.phone && p.status==='pending'); let pi=document.getElementById('pendingInfo'); if(pend.length>0){let total=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+total.toFixed(2)+'</b> - Waiting for Admin. Txn: '+pend.map(p=>p.txn).join(', ');} else pi.innerHTML='No pending deposit.'; let oh=''; if(u.orders.length>0){oh='<h3>My Orders</h3>'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status} - ${o.id}</div>`});} document.getElementById('myOrders').innerHTML=oh;}
+function showTab(id,btn){['mtn','telecel','ishare','bigtime','boost'].forEach(c=>document.getElementById(c).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); if(btn) btn.classList.add('active'); let tabs=document.querySelectorAll('.tab'); let map={mtn:0,telecel:1,ishare:2,bigtime:3,boost:4}; if(tabs[map[id]]) tabs[map[id]].classList.add('active');}
 function showDeposit(){document.getElementById('depositBox').classList.toggle('hidden');}
-function claimDeposit(){
-let amt=parseFloat(document.getElementById('depAmount').value); let txn=document.getElementById('depTxn').value.trim();
-if(!amt||amt<1){alert('Enter amount');return} if(!txn||txn.length<5){alert('Enter correct MoMo Transaction ID');return}
-let pend=getAllPending(); if(pend.find(p=>p.txn===txn)){alert('This Transaction ID already used');return}
-let u=getUser(); pend.push({phone:u.phone,name:u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()}); savePending(pend);
-u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt+' - PENDING',to:u.phone,amount:amt,status:'Pending Approval',txn:txn}); saveUser(u); updateWallet();
-alert('Sent for approval!'); let msg=`Hi Mr Falcon Data Hub, DEPOSIT FOR APPROVAL - Phone: ${u.phone} Amount: GH₵ ${amt} Transaction ID: ${txn} - Please approve my wallet.`; window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg));
-document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';
-}
-function adminLogin(){
-let pin=document.getElementById('adminPin').value.trim(); if(pin!==ADMIN_PIN){alert('Wrong Admin PIN');return}
-document.getElementById('adminLoginInner').classList.add('hidden'); document.getElementById('adminContent').classList.remove('hidden'); renderAdmin(); renderPriceEditor();
-}
-function renderAdmin(){
-let pend=getAllPending(); let users=getAllUsers();
-let allOrders=[]; users.forEach(u=>{u.orders.forEach(o=>{allOrders.push({customer:u.name,phone:u.phone,...o})})}); allOrders.reverse();
-let sales = allOrders.filter(o=>o.status==='Processing').reduce((s,o)=>s+o.amount,0);
-document.getElementById('statSales').innerText='GH₵ '+sales.toFixed(2); document.getElementById('statOrders').innerText=allOrders.filter(o=>o.status==='Processing').length; document.getElementById('statUsers').innerText=users.length; document.getElementById('statPending').innerText=pend.filter(p=>p.status==='pending').length;
-let html=''; if(pend.filter(p=>p.status==='pending').length===0) html='<p>No pending deposits.</p>';
-pend.forEach((p,i)=>{if(p.status==='pending') html+=`<div class="order"><b>${p.name} - ${p.phone}</b><br>Amount: GH₵ ${p.amount}<br>Txn: ${p.txn}<br>Date: ${p.date}<br><button class="btn" onclick="approveDeposit(${i})">Approve</button><button class="btn" style="background:#EF4444" onclick="rejectDeposit(${i})">Reject</button></div>`;});
-document.getElementById('adminList').innerHTML=html;
-let oh=''; if(allOrders.length===0) oh='<p>No orders yet.</p>'; allOrders.forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>Customer: ${o.customer} (${o.phone})<br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status}<br>Order: ${o.id}</div>`}); document.getElementById('allOrdersList').innerHTML=oh;
-let uh=''; users.forEach(u=>{uh+=`<div class="order"><b>${u.name}</b> - ${u.phone}<br>Wallet: GH₵ ${u.balance.toFixed(2)} - Orders: ${u.orders.length}</div>`}); document.getElementById('allUsersList').innerHTML=uh||'<p>No users yet.</p>';
-}
+function claimDeposit(){let amt=parseFloat(document.getElementById('depAmount').value); let txn=document.getElementById('depTxn').value.trim(); if(!amt||amt<1){alert('Enter amount');return} if(!txn||txn.length<5){alert('Enter correct MoMo Transaction ID');return} let pend=getAllPending(); if(pend.find(p=>p.txn===txn)){alert('This Transaction ID already used');return} let u=getUser(); pend.push({phone:u.phone,name:u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()}); savePending(pend); u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt+' - PENDING',to:u.phone,amount:amt,status:'Pending Approval',txn:txn}); saveUser(u); updateWallet(); alert('Sent for approval!'); let msg=`Hi Mr Falcon Data Hub, DEPOSIT FOR APPROVAL - Phone: ${u.phone} Amount: GH₵ ${amt} Transaction ID: ${txn} - Please approve my wallet.`; window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg)); document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';}
+function adminLogin(){let pin=document.getElementById('adminPin').value.trim(); if(pin!==ADMIN_PIN){alert('Wrong Admin PIN');return} document.getElementById('adminLoginInner').classList.add('hidden'); document.getElementById('adminContent').classList.remove('hidden'); document.getElementById('saveAllBar').classList.remove('hidden'); renderAdmin(); renderCatPills(); renderPriceGrid(); updateStockRow();}
+function renderAdmin(){let pend=getAllPending(); let users=getAllUsers(); let allOrders=[]; users.forEach(u=>{u.orders.forEach(o=>{allOrders.push({customer:u.name,phone:u.phone,...o})})}); allOrders.reverse(); let sales = allOrders.filter(o=>o.status==='Processing').reduce((s,o)=>s+o.amount,0); document.getElementById('statSales').innerText='GH₵ '+sales.toFixed(2); document.getElementById('statOrders').innerText=allOrders.filter(o=>o.status==='Processing').length; document.getElementById('statUsers').innerText=users.length; document.getElementById('statPending').innerText=pend.filter(p=>p.status==='pending').length; let html=''; if(pend.filter(p=>p.status==='pending').length===0) html='<p>No pending deposits.</p>'; pend.forEach((p,i)=>{if(p.status==='pending') html+=`<div class="order"><b>${p.name} - ${p.phone}</b><br>Amount: GH₵ ${p.amount}<br>Txn: ${p.txn}<br>Date: ${p.date}<br><button class="btn" style="background:#00875A" onclick="approveDeposit(${i})">Approve</button><button class="btn" style="background:#EF4444" onclick="rejectDeposit(${i})">Reject</button></div>`;}); document.getElementById('adminList').innerHTML=html; let oh=''; if(allOrders.length===0) oh='<p>No orders yet.</p>'; allOrders.forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>Customer: ${o.customer} (${o.phone})<br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status}<br>Order: ${o.id}</div>`}); document.getElementById('allOrdersList').innerHTML=oh; let uh=''; users.forEach(u=>{uh+=`<div class="order"><b>${u.name}</b> - ${u.phone}<br>Wallet: GH₵ ${u.balance.toFixed(2)} - Orders: ${u.orders.length}</div>`}); document.getElementById('allUsersList').innerHTML=uh||'<p>No users yet.</p>';}
 function approveDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null'); if(u){u.balance+=p.amount; let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Approved - Credited'; localStorage.setItem(key,JSON.stringify(u));} pend[i].status='approved'; savePending(pend); alert('Approved GH₵ '+p.amount); renderAdmin();}
 function rejectDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null'); if(u){let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Rejected'; localStorage.setItem(key,JSON.stringify(u));} pend[i].status='rejected'; savePending(pend); renderAdmin();}
-function buyNow(cat,i){
-let p=products[cat][i]; let to=document.getElementById(`in-${cat}-${i}`).value.trim(); if(!to){alert('Please enter number or link first');return}
-let u=getUser(); if(u.balance < p.price){alert('Not enough balance. Deposit GH₵ '+p.price+' first. Balance GH₵ '+u.balance.toFixed(2)); showDeposit(); return}
-if(!confirm('Confirm Buy: '+p.name+' for '+to+' - GH₵ '+p.price+' ?')) return;
-u.balance-=p.price; let orderId='MF'+Math.floor(100000+Math.random()*900000); u.orders.push({id:orderId,item:p.name,to:to,amount:p.price,status:'Processing'}); saveUser(u); updateWallet();
-let msg=`Hi Mr Falcon Data Hub, New Order ${orderId} - ${p.name} for ${to} - GH₵ ${p.price}. Paid from wallet. My Phone: ${u.phone}`; alert('Order placed! '+orderId); window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg));
-}
-function makeDraggable(el){
-let isDragging=false,startX,startY,startLeft,startTop,moved=false;
-el.addEventListener('pointerdown',(e)=>{isDragging=true;moved=false;startX=e.clientX;startY=e.clientY;let r=el.getBoundingClientRect();startLeft=r.left;startTop=r.top;el.setPointerCapture(e.pointerId);});
-el.addEventListener('pointermove',(e)=>{if(!isDragging) return; let dx=e.clientX-startX,dy=e.clientY-startY; if(Math.abs(dx)>5||Math.abs(dy)>5) moved=true; el.style.left=(startLeft+dx)+'px'; el.style.top=(startTop+dy)+'px'; el.style.right='auto'; el.style.bottom='auto';});
-el.addEventListener('pointerup',()=>{isDragging=false;});
-}
+function buyNow(cat,i){let p=products[cat][i]; let to=document.getElementById(`in-${cat}-${i}`).value.trim(); if(!to){alert('Please enter number or link first');return} let u=getUser(); if(u.balance < p.price){alert('Not enough balance. Deposit GH₵ '+p.price+' first.'); showDeposit(); return} if(!confirm('Confirm Buy: '+p.name+' for '+to+' - GH₵ '+p.price+' ?')) return; u.balance-=p.price; let orderId='MF'+Math.floor(100000+Math.random()*900000); u.orders.push({id:orderId,item:p.name,to:to,amount:p.price,status:'Processing'}); saveUser(u); updateWallet(); let msg=`Hi Mr Falcon Data Hub, New Order ${orderId} - ${p.name} for ${to} - GH₵ ${p.price}. My Phone: ${u.phone}`; alert('Order placed! '+orderId); window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg));}
+function makeDraggable(el){let isDragging=false,startX,startY,startLeft,startTop,moved=false; el.addEventListener('pointerdown',(e)=>{isDragging=true;moved=false;startX=e.clientX;startY=e.clientY;let r=el.getBoundingClientRect();startLeft=r.left;startTop=r.top;el.setPointerCapture(e.pointerId);}); el.addEventListener('pointermove',(e)=>{if(!isDragging) return; let dx=e.clientX-startX,dy=e.clientY-startY; if(Math.abs(dx)>5||Math.abs(dy)>5) moved=true; el.style.left=(startLeft+dx)+'px'; el.style.top=(startTop+dy)+'px'; el.style.right='auto'; el.style.bottom='auto';}); el.addEventListener('pointerup',()=>{isDragging=false;});}
 makeDraggable(document.getElementById('chatBtn')); makeDraggable(document.getElementById('waBtn'));
 document.getElementById('chatBtn').addEventListener('click',()=>{toggleChat();});
 let chatOpened=false;
-function toggleChat(){let box=document.getElementById('chatBox'); box.classList.toggle('hidden'); if(!chatOpened){chatOpened=true; addBotMsg("Hello! I am Mr Falcon. I can help you buy data, deposit, check prices. What do you need?");}}
+function toggleChat(){let box=document.getElementById('chatBox'); box.classList.toggle('hidden'); if(!chatOpened){chatOpened=true; addBotMsg("Hello! I am Mr Falcon. I can help you buy data, deposit, check prices.");}}
 function quickAsk(q){document.getElementById('chatInput').value=q; sendChat();}
 function addBotMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgBot"><b>Mr Falcon:</b><br>${t}</div>`; d.scrollTop=d.scrollHeight;}
 function addUserMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgUser">${t}</div>`; d.scrollTop=d.scrollHeight;}
 function sendChat(){let inp=document.getElementById('chatInput'); let q=inp.value.trim(); if(!q) return; addUserMsg(q); inp.value=''; setTimeout(()=>{addBotMsg(getBotReply(q.toLowerCase()))},400);}
-function getBotReply(q){
-let priceList=""; for(let cat in products){priceList+=cat.toUpperCase()+": "+products[cat].filter(p=>p.active).map(p=>p.name+" GH₵"+p.price).join(", ")+". ";}
-if(q.includes('hi')||q.includes('hello')) return "Hello! Welcome to Mr Falcon Data Hub. Do you want MTN, Telecel, AirtelTigo, Ishare or Boosting?";
-if(q.includes('how') && q.includes('buy')) return "To buy: 1. Login with Number + PIN. 2. Deposit to wallet. 3. Choose bundle, enter number, tap Buy Now.";
-if(q.includes('deposit')||q.includes('wallet')) return "To deposit: Tap Deposit, send MoMo to "+settings.momoNum+" - "+settings.momoName+", copy Transaction ID, paste it and tap Send for Approval.";
-if(q.includes('transaction')||q.includes('pending')) return "Deposit shows as Pending. Admin must approve before it appears in wallet.";
-if(q.includes('price')||q.includes('cost')||q.includes('mtn')||q.includes('telecel')||q.includes('airtel')||q.includes('ishare')||q.includes('boost')) return "Current Prices: "+priceList+" Tap menu tabs to buy.";
-if(q.includes('login')||q.includes('pin')) return "Login: Only Number + PIN. New? Enter number + any PIN. Returning? Same number + same PIN.";
-if(q.includes('wrong')||q.includes('refund')||q.includes('not received')) return "Sorry. Check number is correct. If wrong number, no refund. If correct, message WhatsApp with Order ID.";
-if(q.includes('contact')||q.includes('whatsapp')||q.includes('human')) return "Chat with human on WhatsApp: "+settings.momoNum;
-if(q.includes('balance')) return "Wallet balance is at top in dark card. If just deposited, check Pending - needs Admin approval.";
-if(q.includes('thank')) return "You are welcome! Thank you for choosing Mr Falcon Data Hub.";
-return "I can help with: How to buy, How to deposit, Prices, Wallet. Type one of those.";
-}
-applySettings();
+function getBotReply(q){let priceList=""; for(let cat in products){priceList+=catNames[cat]+": "+products[cat].filter(p=>p.active).map(p=>p.name+" GH₵"+p.price).join(", ")+". ";} if(q.includes('hi')||q.includes('hello')) return "Hello! Welcome to Mr Falcon Data Hub."; if(q.includes('how') && q.includes('buy')) return "To buy: 1. Login with Number + PIN. 2. Deposit to wallet. 3. Choose bundle, enter number, tap Buy Now."; if(q.includes('deposit')||q.includes('wallet')) return "To deposit: Send MoMo to "+settings.momoNum+" - "+settings.momoName+", copy Transaction ID, paste it and tap Send for Approval."; if(q.includes('price')||q.includes('cost')||q.includes('mtn')||q.includes('telecel')) return "Current Prices: "+priceList; if(q.includes('login')||q.includes('pin')) return "Login: Only Number + PIN."; if(q.includes('contact')||q.includes('whatsapp')) return "Chat with human on WhatsApp: "+settings.momoNum; return "I can help with: How to buy, How to deposit, Prices, Wallet. Type one of those.";}
+applySettings(); renderCatPills(); renderPriceGrid(); updateStockRow();
 if(currentUser && !isAdminMode) showMain();
 </script>
 </body>
