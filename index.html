@@ -9,75 +9,69 @@
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,102,255,.4)}100%{box-shadow:0 0 0 15px rgba(0,102,255,0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
 @keyframes slideIn{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
-@keyframes shimmer{0%{background-position:-200px 0}100%{background-position:200px 0}}
 .header{background:rgba(255,255,255,.92);backdrop-filter:blur(15px);padding:14px 16px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20;border-bottom:1px solid #E6EBF5}
-.logo{font-size:22px;font-weight:900;cursor:pointer;user-select:none} .logo span{background:linear-gradient(90deg,#0066FF,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.logo{font-size:22px;font-weight:900;cursor:pointer} .logo span{background:linear-gradient(90deg,#0066FF,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 .liveDot{display:inline-block;width:8px;height:8px;background:#00C853;border-radius:50%;animation:blink 1.2s infinite}
-.hero{background:linear-gradient(135deg,#0066FF,#00D4FF,#7C3AED);color:white;margin:14px;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,102,255,.25);animation:slideIn .5s}
+.hero{background:linear-gradient(135deg,#0066FF,#00D4FF,#7C3AED);color:white;margin:14px;border-radius:24px;padding:20px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(0,102,255,.25)}
 .hero:after{content:"";position:absolute;width:180px;height:180px;background:rgba(255,255,255,.2);border-radius:50%;right:-40px;top:-40px;animation:float 3s infinite}
-.glass{background:white;border:1px solid #E6EBF5;margin:12px;padding:16px;border-radius:22px;box-shadow:0 4px 20px rgba(0,0,0,.04);animation:slideIn .4s}
-.walletCard{background:linear-gradient(135deg,#0A1128,#1A2A5A);color:white;margin:14px;padding:20px;border-radius:24px;box-shadow:0 10px 30px rgba(10,17,40,.25)}
+.glass{background:white;border:1px solid #E6EBF5;margin:12px;padding:16px;border-radius:22px;box-shadow:0 4px 20px rgba(0,0,0,.04)}
+.walletCard{background:linear-gradient(135deg,#0A1128,#1A2A5A);color:white;margin:14px;padding:20px;border-radius:24px}
 .walletCard b{font-size:32px;background:linear-gradient(90deg,#00D4FF,#7CFFB2);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px;scrollbar-width:none}
-.tab{white-space:nowrap;padding:12px 20px;border-radius:30px;background:white;color:#0A1128;border:2px solid #E6EBF5;font-weight:800;cursor:pointer;font-size:14px;transition:.2s}
-.tab:active{transform:scale(.95)}
-.tab.active{background:#0A1128;color:white;border-color:#0A1128;box-shadow:0 6px 15px rgba(10,17,40,.25);transform:scale(1.05)}
-.bundle{background:white;margin:10px 14px;padding:16px;border-radius:20px;border:1px solid #E6EBF5;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 12px rgba(0,0,0,.03);animation:slideIn .3s}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 14px}
+.tab{white-space:nowrap;padding:12px 20px;border-radius:30px;background:white;color:#0A1128;border:2px solid #E6EBF5;font-weight:800;cursor:pointer;font-size:14px}
+.tab.active{background:#0A1128;color:white;border-color:#0A1128;transform:scale(1.05)}
+.bundle{background:white;margin:10px 14px;padding:16px;border-radius:20px;border:1px solid #E6EBF5;display:flex;justify-content:space-between;align-items:center}
 .price{font-size:19px;font-weight:900;color:#0066FF}
-.btn{background:linear-gradient(90deg,#0066FF,#00D4FF);color:white;border:none;width:100%;padding:14px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px;box-shadow:0 6px 15px rgba(0,102,255,.25);transition:.2s}
-.btn:active{transform:scale(.98)}
-.btnDark{background:#0A1128;color:white;box-shadow:none} .btnWhite{background:white;color:#0A1128;border:1px solid #E6EBF5;box-shadow:none}
-input{width:100%;padding:14px;margin:6px 0;border-radius:14px;border:1px solid #E6EBF5;background:#F8FAFF;color:#0A1128;outline:none;font-size:15px}
-input:focus{border-color:#0066FF;box-shadow:0 0 0 3px rgba(0,102,255,.1)}
+.btn{background:linear-gradient(90deg,#0066FF,#00D4FF);color:white;border:none;width:100%;padding:14px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;margin-top:8px}
+.btnDark{background:#0A1128;color:white} .btnWhite{background:white;color:#0A1128;border:1px solid #E6EBF5}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;border-radius:14px;border:1px solid #E6EBF5;background:#F8FAFF;color:#0A1128;outline:none;font-size:14px}
 .hidden{display:none}
 .green{color:#00C853;font-weight:700;font-size:12px;background:#E8FDF0;padding:3px 8px;border-radius:10px}
-.order{background:#F8FAFF;padding:12px;border-radius:14px;margin-top:8px;font-size:13px;color:#0A1128;border:1px solid #E6EBF5}
+.red{color:#D32F2F;font-weight:700;font-size:12px;background:#FFEBEE;padding:3px 8px;border-radius:10px}
+.order{background:#F8FAFF;padding:12px;border-radius:14px;margin-top:8px;font-size:13px;border:1px solid #E6EBF5}
 .statBox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .stat{background:#F8FAFF;padding:14px;border-radius:16px;text-align:center;border:1px solid #E6EBF5}
 .stat b{font-size:20px;color:#0066FF;display:block}
 .chip{display:inline-block;background:#EAF2FF;color:#0066FF;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:700;margin:3px}
-/* MOVABLE BUTTONS */
+.adminCard{background:#F8FAFF;border:1px solid #E6EBF5;border-radius:16px;padding:12px;margin:8px 0}
+.adminRow{display:flex;gap:8px;align-items:center}
+.adminRow input{flex:1}
+.smallBtn{padding:8px 12px;border-radius:10px;border:none;font-weight:700;cursor:pointer;font-size:12px}
 #chatBtn{position:fixed;bottom:90px;right:14px;background:linear-gradient(135deg,#0066FF,#7C3AED);color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;font-weight:900;cursor:grab;z-index:100;box-shadow:0 8px 25px rgba(0,102,255,.4);animation:pulse 2s infinite;touch-action:none;user-select:none}
-#chatBtn:active{cursor:grabbing;transform:scale(1.1)}
-#waBtn{position:fixed;bottom:90px;left:14px;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;z-index:99;color:white;box-shadow:0 6px 15px rgba(37,211,102,.4);cursor:grab;touch-action:none;user-select:none;animation:float 3s infinite}
+#waBtn{position:fixed;bottom:90px;left:14px;background:#25D366;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:bold;z-index:99;color:white;cursor:grab;touch-action:none;user-select:none;animation:float 3s infinite}
 #chatBox{position:fixed;bottom:165px;right:12px;left:12px;max-width:380px;margin-left:auto;background:white;color:#000;border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.15);z-index:100;overflow:hidden;border:1px solid #E6EBF5}
-#chatHeader{background:#0A1128;color:white;padding:14px;display:flex;justify-content:space-between;align-items:center;cursor:grab}
+#chatHeader{background:#0A1128;color:white;padding:14px;display:flex;justify-content:space-between;align-items:center}
 #chatHeader b{color:#00D4FF}
 #chatMessages{height:280px;overflow-y:auto;padding:10px;background:#F8FAFF}
-.msg{padding:10px 12px;border-radius:16px;margin:6px 0;font-size:13px;line-height:1.4;max-width:85%;animation:slideIn .3s}
+.msg{padding:10px 12px;border-radius:16px;margin:6px 0;font-size:13px;max-width:85%}
 .msgBot{background:white;border:1px solid #E6EBF5}
 .msgUser{background:#0A1128;color:white;margin-left:auto;text-align:right}
 .quickBtns{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:white}
 .quickBtns button{background:#EAF2FF;border:1px solid #0066FF;color:#0066FF;border-radius:15px;padding:6px 10px;font-size:12px;cursor:pointer}
 #chatInputRow{display:flex;gap:6px;padding:8px;background:white;border-top:1px solid #E6EBF5}
-#chatInputRow input{flex:1;background:#F8FAFF;margin:0}
+#chatInputRow input{flex:1;margin:0}
 #chatInputRow button{background:#0066FF;color:white;border:none;padding:10px 14px;border-radius:12px;font-weight:bold;cursor:pointer}
-.support{position:fixed;bottom:98px;right:82px;background:white;color:#0A1128;padding:8px 12px;border-radius:20px;font-weight:700;font-size:12px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #E6EBF5;pointer-events:none}
-.bottomNav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);backdrop-filter:blur(15px);border-top:1px solid #E6EBF5;display:flex;justify-content:space-around;padding:12px;font-size:13px;font-weight:700}
+.support{position:fixed;bottom:98px;right:82px;background:white;padding:8px 12px;border-radius:20px;font-weight:700;font-size:12px;z-index:20;box-shadow:0 4px 12px rgba(0,0,0,.1);border:1px solid #E6EBF5;pointer-events:none}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.95);display:flex;justify-content:space-around;padding:12px;font-size:13px;font-weight:700;border-top:1px solid #E6EBF5}
 .bottomNav div{padding:9px 16px;border-radius:20px;cursor:pointer} .bottomNav .active{background:#0A1128;color:white}
 </style>
 </head>
 <body>
 <div class="header"><div class="logo" id="logoTap">Mr Falcon <span>Data Hub</span></div><div style="font-size:12px;background:#EAF2FF;color:#0066FF;padding:5px 10px;border-radius:20px;font-weight:700"><span class="liveDot"></span> LIVE</div></div>
 
-<!-- CUSTOMER LOGIN - ONLY NUMBER + PIN -->
 <div id="authBox" class="glass">
 <h2 style="margin:0;font-size:26px">Welcome Back</h2><p style="color:#7A8AA8;font-size:13px"><span class="liveDot"></span> Fast • Secure • Instant Delivery</p>
 <div><span class="chip">MTN</span><span class="chip">Telecel</span><span class="chip">AirtelTigo</span><span class="chip">Ishare</span><span class="chip">Boosting</span></div>
-<p style="font-size:13px;color:#333;margin-top:14px"><b>Login with Number + PIN</b></p>
+<p style="font-size:13px;margin-top:14px"><b>Login with Number + PIN</b></p>
 <input id="userPhone" type="tel" placeholder="Phone Number e.g 0547065660">
 <input id="userPin" type="password" placeholder="4-digit PIN" maxlength="4">
 <button class="btn" onclick="login()">Continue - Login</button>
-<p style="font-size:12px;color:#7A8AA8;text-align:center">New here? Enter your number + any PIN to create account instantly.<br>Returning? Use same number + same PIN.</p>
+<p style="font-size:12px;color:#7A8AA8;text-align:center">New? Enter number + any PIN to create account.<br>Returning? Use same number + same PIN.</p>
 </div>
 
-<!-- ADMIN - HIDDEN, ONLY WITH ?admin -->
 <div id="adminBox" class="hidden">
-<div class="glass"><h3>Admin Dashboard - Private</h3><p style="font-size:12px;color:#7A8AA8">Only you can see this. Do not share ?admin link.</p>
-<div id="adminLoginInner">
-<input id="adminPin" type="password" placeholder="Admin PIN - 2026">
-<button class="btn btnDark" onclick="adminLogin()">Open Admin Dashboard</button>
-</div>
+<div class="glass"><h3>Admin Control Centre - Private</h3>
+<div id="adminLoginInner"><input id="adminPin" type="password" placeholder="Admin PIN - 2026"><button class="btn btnDark" onclick="adminLogin()">Open Admin</button></div>
 <div id="adminContent" class="hidden">
 <div class="statBox">
 <div class="stat">Total Sales<b id="statSales">GH₵ 0</b></div>
@@ -85,10 +79,35 @@ input:focus{border-color:#0066FF;box-shadow:0 0 0 3px rgba(0,102,255,.1)}
 <div class="stat">Total Users<b id="statUsers">0</b></div>
 <div class="stat">Pending<b id="statPending">0</b></div>
 </div>
+
+<h3>Site Controls</h3>
+<div class="adminCard">
+<label>Hero Title</label><input id="setHeroTitle" value="MTN Data Bundles">
+<label>Hero Subtitle</label><input id="setHeroSub" value="Non-Expiry • Auto Delivery • Best Prices in Ghana">
+<label>Notice Bar</label><textarea id="setNotice">MTN slow today - orders queued, will deliver. Failures auto-refunded.</textarea>
+<label>MoMo Number</label><input id="setMomoNum" value="0547065660">
+<label>MoMo Name</label><input id="setMomoName" value="Seth Douglas Nattson">
+<label>WhatsApp Number (without + e.g 233547065660)</label><input id="setWa" value="233547065660">
+<button class="btn" onclick="saveSettings()">Save Site Settings</button>
+</div>
+
+<h3>Control Prices - Edit Any Bundle</h3>
+<p style="font-size:12px;color:#7A8AA8">Change name, price, turn ON/OFF, delete. Changes show instantly for customers.</p>
+<div id="priceEditor"></div>
+
+<h3>Add New Bundle</h3>
+<div class="adminCard">
+<select id="newCat"><option value="mtn">MTN Data</option><option value="telecel">Telecel</option><option value="airtel">AirtelTigo</option><option value="ishare">Ishare</option><option value="boost">Boosting</option></select>
+<input id="newName" placeholder="Bundle Name e.g MTN 50GB - 30 Days">
+<input id="newPrice" type="number" placeholder="Price e.g 150">
+<button class="btn" onclick="addProduct()">Add Bundle</button>
+</div>
+
 <h3>Pending Deposits</h3><div id="adminList"></div>
 <h3>All Purchases</h3><div id="allOrdersList"></div>
 <h3>All Customers</h3><div id="allUsersList"></div>
 <button class="btn btnDark" onclick="logout()">Back to Customer View</button>
+<button class="btn" style="background:#EF4444" onclick="resetSite()">Reset All Prices to Default</button>
 </div>
 </div>
 </div>
@@ -100,7 +119,7 @@ input:focus{border-color:#0066FF;box-shadow:0 0 0 3px rgba(0,102,255,.1)}
 <div id="pendingInfo" style="background:rgba(255,255,255,.15);padding:10px;border-radius:12px;margin-top:10px;font-size:13px"></div>
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0" onclick="showDeposit()">+ Deposit</button><button class="btn btnWhite" style="margin:0" onclick="logout()">Logout</button></div>
 <div id="depositBox" class="hidden" style="background:white;color:#000;padding:14px;border-radius:16px;margin-top:12px">
-<b>Deposit - MTN MoMo</b><br>Send to: <b>0547065660</b><br>Name: <b>Seth Douglas Nattson</b><br><br>
+<b>Deposit - MTN MoMo</b><br>Send to: <b id="momoDisplayNum">0547065660</b><br>Name: <b id="momoDisplayName">Seth Douglas Nattson</b><br><br>
 <input id="depAmount" type="number" placeholder="Amount e.g 50">
 <input id="depTxn" placeholder="MoMo Transaction ID">
 <button class="btn" onclick="claimDeposit()">Send for Admin Approval</button>
@@ -108,61 +127,54 @@ input:focus{border-color:#0066FF;box-shadow:0 0 0 3px rgba(0,102,255,.1)}
 <div id="myOrders"></div>
 </div>
 
-<div class="hero"><h2>MTN Data Bundles</h2><p>Non-Expiry • Auto Delivery • Best Prices in Ghana</p><div style="margin-top:10px;position:relative;z-index:1"><span style="background:white;color:#0A1128;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">From GH₵ 4.50</span> <span style="background:rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:12px"><span class="liveDot"></span> In Stock</span></div></div>
+<div class="hero"><h2 id="heroTitle">MTN Data Bundles</h2><p id="heroSub">Non-Expiry • Auto Delivery • Best Prices in Ghana</p><div style="margin-top:10px;position:relative;z-index:1"><span style="background:white;color:#0A1128;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800">From GH₵ 4.50</span> <span style="background:rgba(255,255,255,.25);padding:6px 12px;border-radius:20px;font-size:12px"><span class="liveDot"></span> In Stock</span></div></div>
 
 <div class="glass" style="display:flex;gap:12px;align-items:center"><div style="font-size:20px;background:#EAF2FF;color:#0066FF;padding:12px;border-radius:14px;font-weight:900">✓</div><div><b>Verify number first</b><br><span style="font-size:13px;color:#7A8AA8">Check your number can be served before you buy.</span></div></div>
 
-<div class="tabs" id="menuTabs">
+<div class="glass" id="noticeBox" style="background:#FFF8E1;border-color:#FFE082"><b id="noticeText">MTN slow today - orders queued, will deliver. Failures auto-refunded.</b></div>
+
+<div class="tabs">
 <button class="tab active" onclick="showTab('mtn',this)">MTN Data</button>
 <button class="tab" onclick="showTab('telecel',this)">Telecel</button>
 <button class="tab" onclick="showTab('airtel',this)">AirtelTigo</button>
 <button class="tab" onclick="showTab('ishare',this)">Ishare</button>
 <button class="tab" onclick="showTab('boost',this)">Boosting</button>
 </div>
-
-<div id="mtn"></div>
-<div id="telecel" class="hidden"></div>
-<div id="airtel" class="hidden"></div>
-<div id="ishare" class="hidden"></div>
-<div id="boost" class="hidden"></div>
+<div id="mtn"></div><div id="telecel" class="hidden"></div><div id="airtel" class="hidden"></div><div id="ishare" class="hidden"></div><div id="boost" class="hidden"></div>
 </div>
 
-<!-- MOVABLE BOT + WHATSAPP -->
-<div id="chatBtn" title="Drag me anywhere">MF</div>
-<div class="support" id="supportBubble">Ask Mr Falcon AI</div>
+<div id="chatBtn">MF</div><div class="support">Ask Mr Falcon AI</div>
 <div id="chatBox" class="hidden">
-<div id="chatHeader"><div><b>Mr Falcon</b> - AI Assistant<br><span style="font-size:11px;color:#00D4FF"><span class="liveDot"></span> Online • Replies instantly</span></div><span style="cursor:pointer;font-size:20px" onclick="toggleChat()">X</span></div>
+<div id="chatHeader"><div><b>Mr Falcon</b> - AI Assistant<br><span style="font-size:11px;color:#00D4FF"><span class="liveDot"></span> Online</span></div><span style="cursor:pointer;font-size:20px" onclick="toggleChat()">X</span></div>
 <div id="chatMessages"></div>
-<div class="quickBtns">
-<button onclick="quickAsk('How do I buy data?')">How to buy?</button>
-<button onclick="quickAsk('How do I deposit?')">How to deposit?</button>
-<button onclick="quickAsk('MTN prices')">MTN Prices</button>
-<button onclick="quickAsk('Boosting prices')">Boosting</button>
-</div>
+<div class="quickBtns"><button onclick="quickAsk('How do I buy data?')">How to buy?</button><button onclick="quickAsk('How do I deposit?')">How to deposit?</button><button onclick="quickAsk('MTN prices')">MTN Prices</button><button onclick="quickAsk('Boosting prices')">Boosting</button></div>
 <div id="chatInputRow"><input id="chatInput" placeholder="Ask Mr Falcon..." onkeypress="if(event.key==='Enter') sendChat()"><button onclick="sendChat()">Send</button></div>
 </div>
-
-<a href="https://wa.me/233547065660" style="text-decoration:none"><div id="waBtn" title="Drag me anywhere">W</div></a>
+<a href="https://wa.me/233547065660" id="waLink" style="text-decoration:none"><div id="waBtn">W</div></a>
 <div class="bottomNav"><div class="active" onclick="showTab('mtn',document.querySelector('.tab'))">Data</div><div onclick="showTab('boost',document.querySelectorAll('.tab')[4])">Boosting</div><div onclick="document.getElementById('depositBox').classList.remove('hidden'); window.scrollTo(0,0)">Deposit</div></div>
 
 <script>
-let products = {
-mtn:[["MTN 1GB - 1 Day",4.5],["MTN 2.5GB - 3 Days",10],["MTN 5GB - 30 Days",22],["MTN 10GB - 30 Days",40],["MTN 15GB - 30 Days",58],["MTN 30GB - 30 Days",110]],
-telecel:[["Telecel 2GB - 30 Days",10],["Telecel 5GB - 30 Days",22],["Telecel 10GB - 30 Days",38],["Telecel 20GB - 30 Days",70]],
-airtel:[["AirtelTigo 2GB - 30 Days",10],["AirtelTigo 5GB - 30 Days",20],["AirtelTigo 10GB - 30 Days",36],["AirtelTigo 20GB - 30 Days",65]],
-ishare:[["Ishare 5GB - 30 Days",20],["Ishare 10GB - 30 Days",35],["Ishare 20GB - 30 Days",65]],
-boost:[["Instagram 1,000 Followers",60],["Instagram 5,000 Followers",280],["TikTok 1,000 Views",15],["TikTok 1,000 Likes",25],["YouTube 1,000 Views",35],["Facebook 1,000 Followers",55]]
+let defaultProducts = {
+mtn:[{name:"MTN 1GB - 1 Day",price:4.5,active:true},{name:"MTN 2.5GB - 3 Days",price:10,active:true},{name:"MTN 5GB - 30 Days",price:22,active:true},{name:"MTN 10GB - 30 Days",price:40,active:true},{name:"MTN 15GB - 30 Days",price:58,active:true},{name:"MTN 30GB - 30 Days",price:110,active:true}],
+telecel:[{name:"Telecel 2GB - 30 Days",price:10,active:true},{name:"Telecel 5GB - 30 Days",price:22,active:true},{name:"Telecel 10GB - 30 Days",price:38,active:true},{name:"Telecel 20GB - 30 Days",price:70,active:true}],
+airtel:[{name:"AirtelTigo 2GB - 30 Days",price:10,active:true},{name:"AirtelTigo 5GB - 30 Days",price:20,active:true},{name:"AirtelTigo 10GB - 30 Days",price:36,active:true},{name:"AirtelTigo 20GB - 30 Days",price:65,active:true}],
+ishare:[{name:"Ishare 5GB - 30 Days",price:20,active:true},{name:"Ishare 10GB - 30 Days",price:35,active:true},{name:"Ishare 20GB - 30 Days",price:65,active:true}],
+boost:[{name:"Instagram 1,000 Followers",price:60,active:true},{name:"Instagram 5,000 Followers",price:280,active:true},{name:"TikTok 1,000 Views",price:15,active:true},{name:"TikTok 1,000 Likes",price:25,active:true},{name:"YouTube 1,000 Views",price:35,active:true},{name:"Facebook 1,000 Followers",price:55,active:true}]
 };
+let defaultSettings={heroTitle:"MTN Data Bundles",heroSub:"Non-Expiry • Auto Delivery • Best Prices in Ghana",notice:"MTN slow today - orders queued, will deliver. Failures auto-refunded.",momoNum:"0547065660",momoName:"Seth Douglas Nattson",wa:"233547065660"};
+function loadProducts(){let s=localStorage.getItem('mf_products'); if(!s){localStorage.setItem('mf_products',JSON.stringify(defaultProducts)); return JSON.parse(JSON.stringify(defaultProducts));} return JSON.parse(s);}
+function saveProducts(p){localStorage.setItem('mf_products',JSON.stringify(p));}
+function loadSettings(){let s=localStorage.getItem('mf_settings'); if(!s){localStorage.setItem('mf_settings',JSON.stringify(defaultSettings)); return {...defaultSettings};} return JSON.parse(s);}
+function saveSettingsToStore(s){localStorage.setItem('mf_settings',JSON.stringify(s));}
+let products=loadProducts(); let settings=loadSettings();
 let currentUser = localStorage.getItem('mf_user');
 let ADMIN_PIN = "2026";
 let isAdminMode = window.location.search.includes('admin');
-if(isAdminMode){
-document.getElementById('authBox').classList.add('hidden');
-document.getElementById('mainBox').classList.add('hidden');
-document.getElementById('adminBox').classList.remove('hidden');
-}
+if(isAdminMode){document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden');}
 let logoTaps=0;
 document.getElementById('logoTap').addEventListener('click',()=>{logoTaps++; if(logoTaps>=5){logoTaps=0; document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); alert('Admin mode unlocked');}});
+function applySettings(){document.getElementById('heroTitle').innerText=settings.heroTitle; document.getElementById('heroSub').innerText=settings.heroSub; document.getElementById('noticeText').innerText=settings.notice; document.getElementById('momoDisplayNum').innerText=settings.momoNum; document.getElementById('momoDisplayName').innerText=settings.momoName; document.getElementById('waLink').href="https://wa.me/"+settings.wa; document.getElementById('setHeroTitle').value=settings.heroTitle; document.getElementById('setHeroSub').value=settings.heroSub; document.getElementById('setNotice').value=settings.notice; document.getElementById('setMomoNum').value=settings.momoNum; document.getElementById('setMomoName').value=settings.momoName; document.getElementById('setWa').value=settings.wa;}
+function saveSettings(){settings={heroTitle:document.getElementById('setHeroTitle').value,heroSub:document.getElementById('setHeroSub').value,notice:document.getElementById('setNotice').value,momoNum:document.getElementById('setMomoNum').value,momoName:document.getElementById('setMomoName').value,wa:document.getElementById('setWa').value}; saveSettingsToStore(settings); applySettings(); alert('Site settings saved - customers will see it now');}
 function getAllPending(){return JSON.parse(localStorage.getItem('mf_pending')||'[]')}
 function savePending(p){localStorage.setItem('mf_pending',JSON.stringify(p))}
 function getAllUsers(){let users=[]; for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i); if(k && k.startsWith('mf_user_')){try{let u=JSON.parse(localStorage.getItem(k)); if(u) users.push(u);}catch(e){}}} return users;}
@@ -170,32 +182,44 @@ function renderProducts(){
 for(let cat in products){
 let html='';
 products[cat].forEach((p,i)=>{
+if(!p.active) return;
 let isBoost = cat==='boost';
-html+=`<div class="bundle"><div><b>${p[0]}</b><br><small>Non-Expiry • Fast</small><br><span class="green">In Stock</span><br><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link':'Enter Recipient Number'}" style="margin-top:8px"></div><div style="text-align:right"><div class="price">GH₵ ${p[1].toFixed(2)}</div><button class="btn" style="width:auto;padding:10px 18px" onclick="buyNow('${cat}',${i})">Buy Now</button></div></div>`;
+html+=`<div class="bundle"><div><b>${p.name}</b><br><small>Non-Expiry • Fast</small><br><span class="green">In Stock</span><br><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link':'Enter Recipient Number'}" style="margin-top:8px"></div><div style="text-align:right"><div class="price">GH₵ ${p.price.toFixed(2)}</div><button class="btn" style="width:auto;padding:10px 18px" onclick="buyNow('${cat}',${i})">Buy Now</button></div></div>`;
 });
+if(html==='') html='<div class="glass" style="color:#777">No bundles available in this category right now.</div>';
 document.getElementById(cat).innerHTML=html;
 }
 }
+function renderPriceEditor(){
+let html='';
+for(let cat in products){
+html+=`<h4 style="margin:12px 0 4px">${cat.toUpperCase()}</h4>`;
+products[cat].forEach((p,i)=>{
+html+=`<div class="adminCard"><div class="adminRow"><input value="${p.name}" id="editName-${cat}-${i}"><input type="number" value="${p.price}" id="editPrice-${cat}-${i}" style="max-width:110px"></div><div style="display:flex;gap:6px;margin-top:6px"><button class="smallBtn" style="background:${p.active?'#00C853':'#EF4444'};color:white" onclick="toggleProduct('${cat}',${i})">${p.active?'ON - In Stock':'OFF - Out of Stock'}</button><button class="smallBtn" style="background:#0066FF;color:white" onclick="saveOneProduct('${cat}',${i})">Save Price</button><button class="smallBtn" style="background:#EF4444;color:white" onclick="deleteProduct('${cat}',${i})">Delete</button></div></div>`;
+});
+}
+document.getElementById('priceEditor').innerHTML=html;
+}
+function saveOneProduct(cat,i){let n=document.getElementById(`editName-${cat}-${i}`).value.trim(); let pr=parseFloat(document.getElementById(`editPrice-${cat}-${i}`).value); if(!n||!pr){alert('Enter name and price');return} products[cat][i].name=n; products[cat][i].price=pr; saveProducts(products); renderProducts(); renderPriceEditor(); alert('Saved: '+n+' = GH₵ '+pr);}
+function toggleProduct(cat,i){products[cat][i].active=!products[cat][i].active; saveProducts(products); renderProducts(); renderPriceEditor();}
+function deleteProduct(cat,i){if(!confirm('Delete '+products[cat][i].name+'?')) return; products[cat].splice(i,1); saveProducts(products); renderProducts(); renderPriceEditor();}
+function addProduct(){let cat=document.getElementById('newCat').value; let n=document.getElementById('newName').value.trim(); let pr=parseFloat(document.getElementById('newPrice').value); if(!n||!pr){alert('Enter name and price');return} products[cat].push({name:n,price:pr,active:true}); saveProducts(products); renderProducts(); renderPriceEditor(); document.getElementById('newName').value=''; document.getElementById('newPrice').value=''; alert('Added '+n);}
+function resetSite(){if(!confirm('Reset all prices to default?')) return; localStorage.removeItem('mf_products'); products=JSON.parse(JSON.stringify(defaultProducts)); saveProducts(products); renderProducts(); renderPriceEditor();}
 function getUser(){return JSON.parse(localStorage.getItem('mf_user_'+currentUser)||'null')}
 function saveUser(u){localStorage.setItem('mf_user_'+currentUser,JSON.stringify(u))}
 function login(){
-let phone=document.getElementById('userPhone').value.trim();
-let pin=document.getElementById('userPin').value.trim();
-if(!phone||!pin){alert('Enter your Phone Number and PIN');return}
-if(phone.length<10){alert('Enter correct phone number');return}
+let phone=document.getElementById('userPhone').value.trim(); let pin=document.getElementById('userPin').value.trim();
+if(!phone||!pin){alert('Enter Phone Number and PIN');return} if(phone.length<10){alert('Enter correct phone number');return}
 currentUser=phone; localStorage.setItem('mf_user',phone);
 let existing=JSON.parse(localStorage.getItem('mf_user_'+phone)||'null');
-if(existing && existing.pin!==pin){alert('Wrong PIN for this number');return}
+if(existing && existing.pin!==pin){alert('Wrong PIN');return}
 if(!existing){existing={name:'Customer '+phone.slice(-4),phone,pin,balance:0,orders:[]}; saveUser(existing)}
 showMain();
 }
 function showMain(){
 let u=getUser(); if(!u) return;
-document.getElementById('authBox').classList.add('hidden');
-document.getElementById('adminBox').classList.add('hidden');
-document.getElementById('mainBox').classList.remove('hidden');
-document.getElementById('welcomeName').innerText='Hi, '+u.phone;
-document.getElementById('welcomePhone').innerText='ID: '+u.phone.slice(-4);
+document.getElementById('authBox').classList.add('hidden'); document.getElementById('adminBox').classList.add('hidden'); document.getElementById('mainBox').classList.remove('hidden');
+document.getElementById('welcomeName').innerText='Hi, '+u.phone; document.getElementById('welcomePhone').innerText='ID: '+u.phone.slice(-4);
 updateWallet(); renderProducts();
 }
 function logout(){localStorage.removeItem('mf_user'); location.reload()}
@@ -204,7 +228,7 @@ let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance
 let pend = getAllPending().filter(p=>p.phone===u.phone && p.status==='pending');
 let pi=document.getElementById('pendingInfo');
 if(pend.length>0){let total=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+total.toFixed(2)+'</b> - Waiting for Admin. Txn: '+pend.map(p=>p.txn).join(', ');}
-else pi.innerHTML='No pending deposit. Deposit to top up.';
+else pi.innerHTML='No pending deposit.';
 let oh=''; if(u.orders.length>0){oh='<h3>My Orders</h3>'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status} - ${o.id}</div>`});}
 document.getElementById('myOrders').innerHTML=oh;
 }
@@ -213,126 +237,71 @@ function showTab(id,btn){
 document.getElementById(id).classList.remove('hidden');
 document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
 if(btn) btn.classList.add('active');
-let tabs=document.querySelectorAll('.tab'); let map={mtn:0,telecel:1,airtel:2,ishare:3,boost:4};
-if(tabs[map[id]]) tabs[map[id]].classList.add('active');
-document.querySelectorAll('.bottomNav div').forEach(d=>d.classList.remove('active'));
+let tabs=document.querySelectorAll('.tab'); let map={mtn:0,telecel:1,airtel:2,ishare:3,boost:4}; if(tabs[map[id]]) tabs[map[id]].classList.add('active');
 }
-function showDeposit(){document.getElementById('depositBox').classList.toggle('hidden'); if(!document.getElementById('depositBox').classList.contains('hidden')) document.getElementById('depositBox').scrollIntoView({behavior:'smooth'});}
+function showDeposit(){document.getElementById('depositBox').classList.toggle('hidden');}
 function claimDeposit(){
-let amt=parseFloat(document.getElementById('depAmount').value);
-let txn=document.getElementById('depTxn').value.trim();
-if(!amt||amt<1){alert('Enter amount');return}
-if(!txn||txn.length<5){alert('Enter correct MoMo Transaction ID');return}
-let pend=getAllPending();
-if(pend.find(p=>p.txn===txn)){alert('This Transaction ID already used');return}
-let u=getUser();
-pend.push({phone:u.phone,name:u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()});
-savePending(pend);
+let amt=parseFloat(document.getElementById('depAmount').value); let txn=document.getElementById('depTxn').value.trim();
+if(!amt||amt<1){alert('Enter amount');return} if(!txn||txn.length<5){alert('Enter correct MoMo Transaction ID');return}
+let pend=getAllPending(); if(pend.find(p=>p.txn===txn)){alert('This Transaction ID already used');return}
+let u=getUser(); pend.push({phone:u.phone,name:u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()}); savePending(pend);
 u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt+' - PENDING',to:u.phone,amount:amt,status:'Pending Approval',txn:txn}); saveUser(u); updateWallet();
-alert('Sent for approval! Admin will approve Transaction '+txn);
-let msg=`Hi Mr Falcon Data Hub, DEPOSIT FOR APPROVAL - Phone: ${u.phone} Amount: GH₵ ${amt} Transaction ID: ${txn} - Please approve my wallet.`;
-window.open("https://wa.me/233547065660?text="+encodeURIComponent(msg));
+alert('Sent for approval!'); let msg=`Hi Mr Falcon Data Hub, DEPOSIT FOR APPROVAL - Phone: ${u.phone} Amount: GH₵ ${amt} Transaction ID: ${txn} - Please approve my wallet.`; window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg));
 document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';
 }
 function adminLogin(){
-let pin=document.getElementById('adminPin').value.trim();
-if(pin!==ADMIN_PIN){alert('Wrong Admin PIN');return}
-document.getElementById('adminLoginInner').classList.add('hidden');
-document.getElementById('adminContent').classList.remove('hidden');
-renderAdmin();
+let pin=document.getElementById('adminPin').value.trim(); if(pin!==ADMIN_PIN){alert('Wrong Admin PIN');return}
+document.getElementById('adminLoginInner').classList.add('hidden'); document.getElementById('adminContent').classList.remove('hidden'); renderAdmin(); renderPriceEditor();
 }
 function renderAdmin(){
 let pend=getAllPending(); let users=getAllUsers();
-let allOrders=[]; users.forEach(u=>{u.orders.forEach(o=>{allOrders.push({customer:u.name,phone:u.phone,...o})})});
-allOrders.reverse();
+let allOrders=[]; users.forEach(u=>{u.orders.forEach(o=>{allOrders.push({customer:u.name,phone:u.phone,...o})})}); allOrders.reverse();
 let sales = allOrders.filter(o=>o.status==='Processing').reduce((s,o)=>s+o.amount,0);
-document.getElementById('statSales').innerText='GH₵ '+sales.toFixed(2);
-document.getElementById('statOrders').innerText=allOrders.filter(o=>o.status==='Processing').length;
-document.getElementById('statUsers').innerText=users.length;
-document.getElementById('statPending').innerText=pend.filter(p=>p.status==='pending').length;
-let html='';
-if(pend.filter(p=>p.status==='pending').length===0) html='<p>No pending deposits.</p>';
-pend.forEach((p,i)=>{
-if(p.status==='pending') html+=`<div class="order"><b>${p.name} - ${p.phone}</b><br>Amount: GH₵ ${p.amount}<br>Txn: ${p.txn}<br>Date: ${p.date}<br><button class="btn" onclick="approveDeposit(${i})">Approve - Add to Wallet</button><button class="btn" style="background:#EF4444" onclick="rejectDeposit(${i})">Reject</button></div>`;
-});
+document.getElementById('statSales').innerText='GH₵ '+sales.toFixed(2); document.getElementById('statOrders').innerText=allOrders.filter(o=>o.status==='Processing').length; document.getElementById('statUsers').innerText=users.length; document.getElementById('statPending').innerText=pend.filter(p=>p.status==='pending').length;
+let html=''; if(pend.filter(p=>p.status==='pending').length===0) html='<p>No pending deposits.</p>';
+pend.forEach((p,i)=>{if(p.status==='pending') html+=`<div class="order"><b>${p.name} - ${p.phone}</b><br>Amount: GH₵ ${p.amount}<br>Txn: ${p.txn}<br>Date: ${p.date}<br><button class="btn" onclick="approveDeposit(${i})">Approve</button><button class="btn" style="background:#EF4444" onclick="rejectDeposit(${i})">Reject</button></div>`;});
 document.getElementById('adminList').innerHTML=html;
-let oh=''; if(allOrders.length===0) oh='<p>No orders yet.</p>';
-allOrders.forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>Customer: ${o.customer} (${o.phone})<br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status}<br>Order: ${o.id}</div>`});
-document.getElementById('allOrdersList').innerHTML=oh;
-let uh=''; users.forEach(u=>{uh+=`<div class="order"><b>${u.name}</b> - ${u.phone}<br>Wallet: GH₵ ${u.balance.toFixed(2)} - Orders: ${u.orders.length}</div>`});
-document.getElementById('allUsersList').innerHTML=uh||'<p>No users yet.</p>';
+let oh=''; if(allOrders.length===0) oh='<p>No orders yet.</p>'; allOrders.forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>Customer: ${o.customer} (${o.phone})<br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status}<br>Order: ${o.id}</div>`}); document.getElementById('allOrdersList').innerHTML=oh;
+let uh=''; users.forEach(u=>{uh+=`<div class="order"><b>${u.name}</b> - ${u.phone}<br>Wallet: GH₵ ${u.balance.toFixed(2)} - Orders: ${u.orders.length}</div>`}); document.getElementById('allUsersList').innerHTML=uh||'<p>No users yet.</p>';
 }
-function approveDeposit(i){
-let pend=getAllPending(); let p=pend[i];
-let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null');
-if(u){u.balance+=p.amount; let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Approved - Credited'; localStorage.setItem(key,JSON.stringify(u));}
-pend[i].status='approved'; savePending(pend);
-alert('Approved GH₵ '+p.amount+' for '+p.name); renderAdmin();
-}
-function rejectDeposit(i){
-let pend=getAllPending(); let p=pend[i];
-let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null');
-if(u){let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Rejected'; localStorage.setItem(key,JSON.stringify(u));}
-pend[i].status='rejected'; savePending(pend); renderAdmin();
-}
+function approveDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null'); if(u){u.balance+=p.amount; let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Approved - Credited'; localStorage.setItem(key,JSON.stringify(u));} pend[i].status='approved'; savePending(pend); alert('Approved GH₵ '+p.amount); renderAdmin();}
+function rejectDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null'); if(u){let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Rejected'; localStorage.setItem(key,JSON.stringify(u));} pend[i].status='rejected'; savePending(pend); renderAdmin();}
 function buyNow(cat,i){
-let p=products[cat][i];
-let to=document.getElementById(`in-${cat}-${i}`).value.trim();
-if(!to){alert('Please enter number or link first');return}
-let u=getUser();
-if(u.balance < p[1]){alert('Not enough balance. Please deposit GH₵ '+p[1]+' first. Your balance is GH₵ '+u.balance.toFixed(2)); showDeposit(); return}
-if(!confirm('Confirm Buy: '+p[0]+' for '+to+' - GH₵ '+p[1]+' ?')) return;
-u.balance-=p[1];
-let orderId='MF'+Math.floor(100000+Math.random()*900000);
-u.orders.push({id:orderId,item:p[0],to:to,amount:p[1],status:'Processing'});
-saveUser(u); updateWallet();
-let msg=`Hi Mr Falcon Data Hub, New Order ${orderId} - ${p[0]} for ${to} - GH₵ ${p[1]}. Paid from wallet. My Phone: ${u.phone}`;
-alert('Order placed! '+orderId+' - We will deliver shortly.');
-window.open("https://wa.me/233547065660?text="+encodeURIComponent(msg));
+let p=products[cat][i]; let to=document.getElementById(`in-${cat}-${i}`).value.trim(); if(!to){alert('Please enter number or link first');return}
+let u=getUser(); if(u.balance < p.price){alert('Not enough balance. Deposit GH₵ '+p.price+' first. Balance GH₵ '+u.balance.toFixed(2)); showDeposit(); return}
+if(!confirm('Confirm Buy: '+p.name+' for '+to+' - GH₵ '+p.price+' ?')) return;
+u.balance-=p.price; let orderId='MF'+Math.floor(100000+Math.random()*900000); u.orders.push({id:orderId,item:p.name,to:to,amount:p.price,status:'Processing'}); saveUser(u); updateWallet();
+let msg=`Hi Mr Falcon Data Hub, New Order ${orderId} - ${p.name} for ${to} - GH₵ ${p.price}. Paid from wallet. My Phone: ${u.phone}`; alert('Order placed! '+orderId); window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg));
 }
-// --- MOVABLE BUTTONS ---
 function makeDraggable(el){
-let isDragging=false, startX, startY, startLeft, startTop, moved=false;
-el.addEventListener('pointerdown', (e)=>{isDragging=true; moved=false; startX=e.clientX; startY=e.clientY; let r=el.getBoundingClientRect(); startLeft=r.left; startTop=r.top; el.setPointerCapture(e.pointerId);});
-el.addEventListener('pointermove', (e)=>{if(!isDragging) return; let dx=e.clientX-startX, dy=e.clientY-startY; if(Math.abs(dx)>5||Math.abs(dy)>5) moved=true; el.style.left=(startLeft+dx)+'px'; el.style.top=(startTop+dy)+'px'; el.style.right='auto'; el.style.bottom='auto';});
-el.addEventListener('pointerup', (e)=>{isDragging=false; if(moved){e.preventDefault(); e.stopPropagation(); setTimeout(()=>{moved=false},100);} });
-el.addEventListener('click', (e)=>{if(moved){e.preventDefault(); e.stopPropagation();}});
+let isDragging=false,startX,startY,startLeft,startTop,moved=false;
+el.addEventListener('pointerdown',(e)=>{isDragging=true;moved=false;startX=e.clientX;startY=e.clientY;let r=el.getBoundingClientRect();startLeft=r.left;startTop=r.top;el.setPointerCapture(e.pointerId);});
+el.addEventListener('pointermove',(e)=>{if(!isDragging) return; let dx=e.clientX-startX,dy=e.clientY-startY; if(Math.abs(dx)>5||Math.abs(dy)>5) moved=true; el.style.left=(startLeft+dx)+'px'; el.style.top=(startTop+dy)+'px'; el.style.right='auto'; el.style.bottom='auto';});
+el.addEventListener('pointerup',()=>{isDragging=false;});
 }
-makeDraggable(document.getElementById('chatBtn'));
-makeDraggable(document.getElementById('waBtn'));
-document.getElementById('chatBtn').addEventListener('click', ()=>{if(!document.getElementById('chatBtn')._moved) toggleChat();});
-// --- CHAT BOT ---
+makeDraggable(document.getElementById('chatBtn')); makeDraggable(document.getElementById('waBtn'));
+document.getElementById('chatBtn').addEventListener('click',()=>{toggleChat();});
 let chatOpened=false;
-function toggleChat(){
-let box=document.getElementById('chatBox');
-box.classList.toggle('hidden');
-if(!chatOpened){chatOpened=true; addBotMsg("Hello! I am Mr Falcon, your assistant. I can help you buy data, deposit, check prices, and navigate this site. What do you need today?");}
-}
+function toggleChat(){let box=document.getElementById('chatBox'); box.classList.toggle('hidden'); if(!chatOpened){chatOpened=true; addBotMsg("Hello! I am Mr Falcon. I can help you buy data, deposit, check prices. What do you need?");}}
 function quickAsk(q){document.getElementById('chatInput').value=q; sendChat();}
 function addBotMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgBot"><b>Mr Falcon:</b><br>${t}</div>`; d.scrollTop=d.scrollHeight;}
 function addUserMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgUser">${t}</div>`; d.scrollTop=d.scrollHeight;}
-function sendChat(){
-let inp=document.getElementById('chatInput'); let q=inp.value.trim(); if(!q) return; addUserMsg(q); inp.value='';
-setTimeout(()=>{addBotMsg(getBotReply(q.toLowerCase()))},400);
-}
+function sendChat(){let inp=document.getElementById('chatInput'); let q=inp.value.trim(); if(!q) return; addUserMsg(q); inp.value=''; setTimeout(()=>{addBotMsg(getBotReply(q.toLowerCase()))},400);}
 function getBotReply(q){
-if(q.includes('hi')||q.includes('hello')||q.includes('hey')) return "Hello! Welcome to Mr Falcon Data Hub. Do you want MTN, Telecel, AirtelTigo, Ishare or Boosting? Tap the menu tabs.";
-if(q.includes('how') && q.includes('buy')) return "To buy: 1. Login with Number + PIN. 2. Deposit to wallet. 3. Choose bundle, enter recipient number, tap Buy Now.";
-if(q.includes('deposit')||q.includes('wallet')||q.includes('top up')) return "To deposit: Tap Deposit, send MoMo to 0547065660 - Seth Douglas Nattson, copy Transaction ID, paste it and tap Send for Approval. Admin will approve.";
-if(q.includes('transaction')||q.includes('pending')) return "Deposit shows as Pending. Admin must approve before it appears in wallet. Message WhatsApp with Transaction ID if long.";
-if(q.includes('mtn') && q.includes('price')) return "MTN: 1GB GH₵4.50, 2.5GB GH₵10, 5GB GH₵22, 10GB GH₵40, 15GB GH₵58, 30GB GH₵110.";
-if(q.includes('telecel')) return "Telecel: 2GB GH₵10, 5GB GH₵22, 10GB GH₵38, 20GB GH₵70.";
-if(q.includes('airtel')) return "AirtelTigo: 2GB GH₵10, 5GB GH₵20, 10GB GH₵36, 20GB GH₵65.";
-if(q.includes('ishare')) return "Ishare: 5GB GH₵20, 10GB GH₵35, 20GB GH₵65.";
-if(q.includes('boost')||q.includes('follow')||q.includes('tiktok')||q.includes('instagram')) return "Boosting: Instagram 1K GH₵60, TikTok 1K Views GH₵15, TikTok 1K Likes GH₵25, YouTube 1K Views GH₵35, Facebook 1K GH₵55.";
-if(q.includes('price')||q.includes('cost')) return "MTN from GH₵4.50. Telecel from GH₵10. Boosting from GH₵15. Tap menu tabs for full list.";
-if(q.includes('login')||q.includes('pin')) return "Login: Only Number + PIN. New? Enter number + any PIN to create account. Returning? Use same number + same PIN.";
-if(q.includes('wrong')||q.includes('refund')||q.includes('not received')) return "Sorry. Check number is correct. If wrong number, no refund. If correct and not received, message WhatsApp with Order ID.";
-if(q.includes('contact')||q.includes('whatsapp')||q.includes('human')) return "Chat with human on WhatsApp: 0547065660.";
+let priceList=""; for(let cat in products){priceList+=cat.toUpperCase()+": "+products[cat].filter(p=>p.active).map(p=>p.name+" GH₵"+p.price).join(", ")+". ";}
+if(q.includes('hi')||q.includes('hello')) return "Hello! Welcome to Mr Falcon Data Hub. Do you want MTN, Telecel, AirtelTigo, Ishare or Boosting?";
+if(q.includes('how') && q.includes('buy')) return "To buy: 1. Login with Number + PIN. 2. Deposit to wallet. 3. Choose bundle, enter number, tap Buy Now.";
+if(q.includes('deposit')||q.includes('wallet')) return "To deposit: Tap Deposit, send MoMo to "+settings.momoNum+" - "+settings.momoName+", copy Transaction ID, paste it and tap Send for Approval.";
+if(q.includes('transaction')||q.includes('pending')) return "Deposit shows as Pending. Admin must approve before it appears in wallet.";
+if(q.includes('price')||q.includes('cost')||q.includes('mtn')||q.includes('telecel')||q.includes('airtel')||q.includes('ishare')||q.includes('boost')) return "Current Prices: "+priceList+" Tap menu tabs to buy.";
+if(q.includes('login')||q.includes('pin')) return "Login: Only Number + PIN. New? Enter number + any PIN. Returning? Same number + same PIN.";
+if(q.includes('wrong')||q.includes('refund')||q.includes('not received')) return "Sorry. Check number is correct. If wrong number, no refund. If correct, message WhatsApp with Order ID.";
+if(q.includes('contact')||q.includes('whatsapp')||q.includes('human')) return "Chat with human on WhatsApp: "+settings.momoNum;
 if(q.includes('balance')) return "Wallet balance is at top in dark card. If just deposited, check Pending - needs Admin approval.";
 if(q.includes('thank')) return "You are welcome! Thank you for choosing Mr Falcon Data Hub.";
-return "I can help with: How to buy, How to deposit, Prices, Wallet and Transaction ID. Type one of those, or tap WhatsApp.";
+return "I can help with: How to buy, How to deposit, Prices, Wallet. Type one of those.";
 }
+applySettings();
 if(currentUser && !isAdminMode) showMain();
 </script>
 </body>
