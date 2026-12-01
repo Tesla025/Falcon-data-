@@ -2,33 +2,155 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NovaLink - Data & Boosting</title>
+<title>Mr Falcon Data Hub - Data & Boosting</title>
 <style>
 body{font-family:Arial;background:#f5f7ff;margin:0;padding:0}
-.header{background:#0a1e5c;color:white;padding:20px;text-align:center}
-.header h1{margin:0;font-size:28px}
-.header p{color:#00e5ff}
-.card{background:white;margin:12px;padding:16px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-.price{color:#0a1e5c;font-size:22px;font-weight:bold}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:10px}
+.header{background:#0a1e5c;color:white;padding:18px;text-align:center}
+.header h1{margin:0;font-size:26px}
+.header p{color:#00e5ff;margin:5px 0}
+.topbar{background:white;padding:10px;display:flex;gap:8px;justify-content:space-between;align-items:center;box-shadow:0 2px 5px #ddd}
+.wallet{background:#eef2ff;padding:10px;border-radius:8px;text-align:center}
+.wallet b{font-size:20px;color:#0a1e5c}
+.tabs{display:flex;overflow-x:auto;gap:6px;padding:10px;background:white;position:sticky;top:0}
+.tab{white-space:nowrap;padding:9px 14px;border:1px solid #0a1e5c;border-radius:20px;background:white;cursor:pointer;font-weight:bold}
+.tab.active{background:#0a1e5c;color:white}
+.card{background:white;margin:10px;padding:14px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.price{color:#0a1e5c;font-size:20px;font-weight:bold}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer}
 .btn2{background:#0a1e5c}
-.section{padding:5px 12px;font-weight:bold;font-size:18px}
-input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+.btn3{background:#ff9500}
+input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+.hidden{display:none}
+.small{font-size:13px;color:#555}
+.paybox{background:#fff3cd;padding:12px;border-radius:8px;border:1px solid #ffc107;margin:10px 0}
+.order{background:#e8f5e9;padding:10px;border-radius:8px;margin-top:8px}
 </style>
 </head>
 <body>
-<div class="header"><h1>NovaLink</h1><p>Data Bundles & Social Media Boosting - Instant Delivery</p></div>
-<div class="section">MTN Data Bundles</div>
-<div class="card"><h3>MTN 1GB - 1 Day</h3><p class="price">GH₵4.50</p><input id="n1" placeholder="Enter MTN Number"><a class="btn" href="#" onclick="order('MTN 1GB - GHS 4.50',document.getElementById('n1').value)">Order on WhatsApp</a></div>
-<div class="card"><h3>MTN 5GB - 30 Days</h3><p class="price">GH₵22.00</p><input id="n2" placeholder="Enter MTN Number"><a class="btn" href="#" onclick="order('MTN 5GB - GHS 22',document.getElementById('n2').value)">Order on WhatsApp</a></div>
-<div class="card"><h3>MTN 10GB - 30 Days</h3><p class="price">GH₵40.00</p><input id="n3" placeholder="Enter MTN Number"><a class="btn" href="#" onclick="order('MTN 10GB - GHS 40',document.getElementById('n3').value)">Order on WhatsApp</a></div>
-<div class="section">Social Media Boosting</div>
-<div class="card"><h3>Instagram 1,000 Followers</h3><p class="price">GH₵60.00</p><input id="l1" placeholder="Paste Instagram Link"><a class="btn btn2" href="#" onclick="orderBoost('Instagram 1000 Followers - GHS 60',document.getElementById('l1').value)">Order on WhatsApp</a></div>
-<div class="card"><h3>TikTok 1,000 Views</h3><p class="price">GH₵15.00</p><input id="l2" placeholder="Paste TikTok Link"><a class="btn btn2" href="#" onclick="orderBoost('TikTok 1000 Views - GHS 15',document.getElementById('l2').value)">Order on WhatsApp</a></div>
-<div style="text-align:center;padding:20px"><p>Pay with MTN MoMo: <b>0547065660 - NovaLink</b></p><p>Send screenshot after payment on WhatsApp</p></div>
+<div class="header"><h1>Mr Falcon Data Hub</h1><p>Data Bundles & Social Media Boosting</p><p style="font-size:13px;color:white">Pay to: 0547065660 - Seth Douglas Nattson</p></div>
+
+<div id="authBox" class="card">
+<h3>Login / Create Account</h3>
+<input id="userName" placeholder="Full Name">
+<input id="userPhone" placeholder="Phone Number e.g 0547065660">
+<input id="userPin" type="password" placeholder="Create 4-digit PIN">
+<button class="btn btn2" onclick="login()">Login / Register</button>
+<p class="small">Your account and wallet are saved on your phone. Use same phone + PIN to login again.</p>
+</div>
+
+<div id="mainBox" class="hidden">
+<div class="topbar"><div><span id="welcomeName"></span><br><span class="small" id="welcomePhone"></span></div><button onclick="logout()" style="padding:8px;border-radius:8px">Logout</button></div>
+
+<div class="wallet">
+Wallet Balance<br><b id="balance">GH₵ 0.00</b><br>
+<button class="btn btn3" onclick="showDeposit()">Deposit Money</button>
+<div id="depositBox" class="hidden">
+<div class="paybox"><b>Step 1: Send Money</b><br>Send to MTN MoMo: <b>0547065660</b><br>Name: <b>Seth Douglas Nattson</b><br>Enter amount below, send it, then copy your Transaction ID from MoMo SMS.</div>
+<input id="depAmount" type="number" placeholder="Amount to deposit e.g 50">
+<input id="depTxn" placeholder="Enter MoMo Transaction ID e.g 1234567890">
+<button class="btn btn2" onclick="claimDeposit()">Claim Deposit - I Have Sent</button>
+<p class="small">Your deposit is added instantly after you enter a Transaction ID. Please keep your MoMo SMS for verification.</p>
+</div>
+<div id="myOrders"></div>
+</div>
+
+<div class="tabs">
+<button class="tab active" onclick="showTab('mtn',this)">MTN Data</button>
+<button class="tab" onclick="showTab('telecel',this)">Telecel</button>
+<button class="tab" onclick="showTab('airtel',this)">AirtelTigo</button>
+<button class="tab" onclick="showTab('ishare',this)">Ishare</button>
+<button class="tab" onclick="showTab('boost',this)">Boosting</button>
+</div>
+
+<div id="mtn"></div>
+<div id="telecel" class="hidden"></div>
+<div id="airtel" class="hidden"></div>
+<div id="ishare" class="hidden"></div>
+<div id="boost" class="hidden"></div>
+</div>
+
 <script>
-function order(p,n){window.open("https://wa.me/233547065660?text="+encodeURIComponent("Hi NovaLink, I want "+p+" for number: "+n))}
-function orderBoost(p,l){window.open("https://wa.me/233547065660?text="+encodeURIComponent("Hi NovaLink, I want "+p+" for link: "+l))}
+let products = {
+mtn:[["MTN 1GB - 1 Day",4.5],["MTN 2.5GB - 3 Days",10],["MTN 5GB - 30 Days",22],["MTN 10GB - 30 Days",40],["MTN 15GB - 30 Days",58],["MTN 30GB - 30 Days",110]],
+telecel:[["Telecel 2GB - 30 Days",10],["Telecel 5GB - 30 Days",22],["Telecel 10GB - 30 Days",38],["Telecel 20GB - 30 Days",70]],
+airtel:[["AirtelTigo 2GB - 30 Days",10],["AirtelTigo 5GB - 30 Days",20],["AirtelTigo 10GB - 30 Days",36],["AirtelTigo 20GB - 30 Days",65]],
+ishare:[["Ishare 5GB - 30 Days",20],["Ishare 10GB - 30 Days",35],["Ishare 20GB - 30 Days",65]],
+boost:[["Instagram 1,000 Followers",60],["Instagram 5,000 Followers",280],["TikTok 1,000 Views",15],["TikTok 1,000 Likes",25],["YouTube 1,000 Views",35],["Facebook 1,000 Followers",55]]
+};
+let currentUser = localStorage.getItem('mf_user');
+function renderProducts(){
+for(let cat in products){
+let html='';
+products[cat].forEach((p,i)=>{
+let isBoost = cat==='boost';
+html+=`<div class="card"><h3>${p[0]}</h3><p class="price">GH₵ ${p[1].toFixed(2)}</p><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link (Instagram/TikTok/YouTube)':'Enter Recipient Number'}"><button class="btn ${isBoost?'btn2':''}" onclick="buyNow('${cat}',${i})">Buy Now - Pay From Wallet</button></div>`;
+});
+document.getElementById(cat).innerHTML=html;
+}
+}
+function getUser(){return JSON.parse(localStorage.getItem('mf_user_'+currentUser)||'null')}
+function saveUser(u){localStorage.setItem('mf_user_'+currentUser,JSON.stringify(u))}
+function login(){
+let name=document.getElementById('userName').value.trim();
+let phone=document.getElementById('userPhone').value.trim();
+let pin=document.getElementById('userPin').value.trim();
+if(!name||!phone||!pin){alert('Please fill name, phone and PIN');return}
+currentUser=phone; localStorage.setItem('mf_user',phone);
+let existing=JSON.parse(localStorage.getItem('mf_user_'+phone)||'null');
+if(existing && existing.pin!==pin){alert('Wrong PIN for this phone');return}
+if(!existing){existing={name,phone,pin,balance:0,orders:[]}; saveUser(existing)}
+else{existing.name=name; saveUser(existing)}
+showMain();
+}
+function showMain(){
+let u=getUser(); if(!u) return;
+document.getElementById('authBox').classList.add('hidden');
+document.getElementById('mainBox').classList.remove('hidden');
+document.getElementById('welcomeName').innerText='Hi, '+u.name;
+document.getElementById('welcomePhone').innerText=u.phone;
+updateWallet();
+renderProducts();
+}
+function logout(){localStorage.removeItem('mf_user'); location.reload()}
+function updateWallet(){
+let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2);
+let oh='<h3>My Orders</h3>'; if(u.orders.length===0) oh+='<p class="small">No orders yet.</p>';
+u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount}<br>Status: ${o.status} - Order ${o.id}</div>`});
+document.getElementById('myOrders').innerHTML=oh;
+}
+function showTab(id,btn){
+['mtn','telecel','airtel','ishare','boost'].forEach(c=>document.getElementById(c).classList.add('hidden'));
+document.getElementById(id).classList.remove('hidden');
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active');
+}
+function showDeposit(){document.getElementById('depositBox').classList.toggle('hidden')}
+function claimDeposit(){
+let amt=parseFloat(document.getElementById('depAmount').value);
+let txn=document.getElementById('depTxn').value.trim();
+if(!amt||amt<1){alert('Enter amount');return}
+if(!txn||txn.length<5){alert('Enter correct MoMo Transaction ID');return}
+let u=getUser();
+if(u.orders.find(o=>o.txn===txn)){alert('This Transaction ID already used');return}
+u.balance+=amt; u.orders.push({id:'DEP'+Date.now(),item:'Wallet Deposit GH₵ '+amt,to:u.phone,amount:amt,status:'Credited',txn:txn}); saveUser(u); updateWallet();
+alert('Success! GH₵ '+amt+' added to wallet. Transaction: '+txn);
+document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';
+}
+function buyNow(cat,i){
+let p=products[cat][i];
+let to=document.getElementById(`in-${cat}-${i}`).value.trim();
+if(!to){alert('Please enter number or link first');return}
+let u=getUser();
+if(u.balance < p[1]){alert('Not enough balance. Please deposit GH₵ '+p[1]+' first. Your balance is GH₵ '+u.balance.toFixed(2)); showDeposit(); return}
+if(!confirm('Confirm Buy: '+p[0]+' for '+to+' - GH₵ '+p[1]+' ?')) return;
+u.balance-=p[1];
+let orderId='MF'+Math.floor(100000+Math.random()*900000);
+u.orders.push({id:orderId,item:p[0],to:to,amount:p[1],status:'Processing'});
+saveUser(u); updateWallet();
+let msg=`Hi Mr Falcon Data Hub, New Order ${orderId} - ${p[0]} for ${to} - GH₵ ${p[1]}. Paid from wallet. My name: ${u.name} Phone: ${u.phone}`;
+alert('Order placed! '+orderId+' - We will deliver shortly.');
+window.open("https://wa.me/233547065660?text="+encodeURIComponent(msg));
+}
+if(currentUser) showMain();
 </script>
 </body>
 </html>
