@@ -8,10 +8,11 @@
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(0,102,255,.4)}100%{box-shadow:0 0 0 15px rgba(0,102,255,0)}}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(10deg)}75%{transform:rotate(-10deg)}}
 @keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 @keyframes shine{0%{transform:translateX(-100%)}100%{transform:translateX(200%)}}
 @keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(20deg)}75%{transform:rotate(-10deg)}}
+@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes checkPop{0%{transform:scale(0)}70%{transform:scale(1.2)}100%{transform:scale(1)}}
 .glass{background:rgba(255,255,255,.72);backdrop-filter:blur(20px) saturate(180%);border:1px solid rgba(255,255,255,.85);box-shadow:0 8px 32px rgba(0,0,0,.08);border-radius:24px;position:relative;overflow:hidden}
 .header{background:rgba(255,255,255,.75);backdrop-filter:blur(20px);padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(255,255,255,.7)}
 .logo{font-size:20px;font-weight:900;cursor:pointer} .logo span{background:linear-gradient(90deg,#0066FF,#00D4FF);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
@@ -26,7 +27,6 @@
 #overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:150;display:none}
 #overlay.show{display:block}
 .menuItem{display:flex;gap:12px;align-items:center;background:rgba(255,255,255,.7);border:1px solid rgba(255,255,255,.9);padding:13px 14px;border-radius:16px;margin:8px 0;cursor:pointer;font-weight:700;font-size:14px}
-.menuItem:active{transform:scale(.97)}
 .menuItem .icon{width:36px;height:36px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
 .menuItem small{display:block;font-weight:400;color:#777;font-size:11px}
 .hero{background:linear-gradient(135deg,rgba(0,102,255,.9),rgba(0,212,255,.85),rgba(124,58,237,.9));color:white;margin:14px;border-radius:26px;padding:22px;position:relative;overflow:hidden;box-shadow:0 12px 30px rgba(0,102,255,.3)}
@@ -81,15 +81,15 @@ td{padding:9px 6px;border-bottom:1px solid #E6EBF5}
 .orderSquare.delivered{border-top:4px solid #00C853}
 .orderSquare.failed{border-top:4px solid #EF4444}
 .orderSquare.rerun{border-top:4px solid #7C3AED}
-/* ADMIN ONLY BELL */
-.bell{position:relative;font-size:22px;cursor:pointer;width:42px;height:42px;background:rgba(255,255,255,.8);border-radius:14px;display:flex;align-items:center;justify-content:center}
-.bell.shake{animation:shake .5s infinite}
-.bellCount{position:absolute;top:-6px;right:-6px;background:#EF4444;color:white;font-size:11px;font-weight:800;width:20px;height:20px;border-radius:50%;display:flex;align-items:center;justify-content:center}
-#notifToast{position:fixed;top:70px;left:12px;right:12px;background:rgba(10,17,40,.92);backdrop-filter:blur(20px);color:white;padding:14px;border-radius:18px;z-index:300;display:flex;justify-content:space-between;align-items:center;box-shadow:0 12px 30px rgba(0,0,0,.3)}
 .tickerWrap{background:#0A1128;color:white;overflow:hidden;padding:8px 0;font-size:12px;font-weight:700;white-space:nowrap}
 .ticker{display:inline-block;animation:ticker 18s linear infinite}
 .wave{display:inline-block;animation:wave 1.5s infinite}
 .greetCard{background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(234,242,255,.9));backdrop-filter:blur(15px);border-radius:20px;padding:14px;margin:12px;display:flex;justify-content:space-between;align-items:center;border:1px solid rgba(255,255,255,.9)}
+/* PURCHASE COMPLETE POPUP */
+#successOverlay{position:fixed;inset:0;background:rgba(0,0,0,.5);backdrop-filter:blur(8px);z-index:400;display:none;align-items:center;justify-content:center;padding:20px}
+#successOverlay.show{display:flex}
+.successCard{background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-radius:26px;padding:24px;text-align:center;max-width:360px;width:100%;animation:pop .35s;box-shadow:0 20px 50px rgba(0,0,0,.3)}
+.checkCircle{width:78px;height:78px;background:linear-gradient(135deg,#00C853,#00E676);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:38px;color:white;margin:0 auto 12px;animation:checkPop .5s;box-shadow:0 10px 25px rgba(0,200,83,.4)}
 #chatBtn{position:fixed;bottom:90px;right:14px;background:linear-gradient(135deg,#0066FF,#7C3AED);color:white;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;cursor:grab;z-index:100;animation:pulse 2s infinite;touch-action:none}
 #waBtn{position:fixed;bottom:90px;left:14px;background:linear-gradient(135deg,#25D366,#00C853);width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;z-index:99;color:white;cursor:grab;touch-action:none;animation:float 3s infinite}
 #chatBox{position:fixed;bottom:165px;right:12px;left:12px;max-width:380px;margin-left:auto;background:rgba(255,255,255,.95);backdrop-filter:blur(20px);border-radius:22px;box-shadow:0 15px 40px rgba(0,0,0,.15);z-index:100;overflow:hidden}
@@ -106,9 +106,8 @@ td{padding:9px 6px;border-bottom:1px solid #E6EBF5}
 .support{position:fixed;bottom:98px;right:82px;background:rgba(255,255,255,.9);padding:8px 12px;border-radius:20px;font-weight:700;font-size:12px;z-index:20;pointer-events:none}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,255,255,.85);backdrop-filter:blur(20px);display:flex;justify-content:space-around;padding:12px;font-size:13px;font-weight:700;border-top:1px solid rgba(255,255,255,.8)}
 .bottomNav div{padding:9px 16px;border-radius:20px;cursor:pointer} .bottomNav .active{background:#0A1128;color:white}
-/* PAGE VIEWS */
 .pageView{display:none}
-.pageView.active{display:block;animation:slideIn .3s}
+.pageView.active{display:block;animation:pop .3s}
 </style>
 </head>
 <body>
@@ -129,17 +128,28 @@ td{padding:9px 6px;border-bottom:1px solid #E6EBF5}
 
 <div class="header">
 <div style="display:flex;gap:10px;align-items:center"><div class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div><div class="logo" id="logoTap">Mr Falcon <span>Data Hub</span></div></div>
-<div style="display:flex;gap:10px;align-items:center">
-<!-- BELL ONLY FOR ADMIN - HIDDEN FOR CUSTOMERS -->
-<div class="bell hidden" id="bellBtn" onclick="openAdminNotif()">🔔<span class="bellCount hidden" id="bellCount">0</span></div>
 <div style="font-size:12px;background:#EAF2FF;color:#0066FF;padding:6px 10px;border-radius:20px;font-weight:700"><span class="liveDot"></span> LIVE</div>
 </div>
+
+<div class="tickerWrap"><div class="ticker">🔥 MTN 5GB GH₵ 26 • MTN 10GB GH₵ 49 • Telecel 10GB GH₵ 38 • AT-iShare 10GB GH₵ 35 • Fast Delivery Now • &nbsp; 🔥 MTN 5GB GH₵ 26 • MTN 10GB GH₵ 49 • Telecel 10GB GH₵ 38 • AT-iShare 10GB GH₵ 35 • Fast Delivery Now •</div></div>
+
+<!-- PURCHASE COMPLETE POPUP -->
+<div id="successOverlay"><div class="successCard">
+<div class="checkCircle">✓</div>
+<h2 style="margin:0;font-size:24px">Purchase Complete!</h2>
+<p style="color:#777;font-size:13px;margin:6px 0">Your order has been received successfully.</p>
+<div style="background:#F8FAFF;border-radius:16px;padding:12px;text-align:left;font-size:13px">
+<div style="display:flex;justify-content:space-between"><span>Package:</span><b id="successPackage">MTN 5GB</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:6px"><span>To:</span><b id="successTo">054...</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Amount:</span><b id="successAmount" style="color:#0066FF">GH₵ 26</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Order ID:</span><b id="successOrderId">MF123456</b></div>
+<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Status:</span><span id="successStatus"><span class="badge badge-pending">Pending</span></span></div>
+<div style="display:flex;justify-content:space-between;margin-top:6px"><span>Delivery:</span><b id="successDelivery">Smooth - 5-15 mins</b></div>
 </div>
-
-<div class="tickerWrap"><div class="ticker" id="tickerText">🔥 MTN 5GB GH₵ 26 • MTN 10GB GH₵ 49 • Telecel 10GB GH₵ 38 • AT-iShare 10GB GH₵ 35 • Fast Delivery Now • Deposit & Buy in 1 Minute • &nbsp; 🔥 MTN 5GB GH₵ 26 • MTN 10GB GH₵ 49 • Telecel 10GB GH₵ 38 • AT-iShare 10GB GH₵ 35 • Fast Delivery Now •</div></div>
-
-<!-- ADMIN NOTIFICATION - ONLY ADMIN SEES THIS -->
-<div id="notifToast" class="hidden"><div><b id="notifTitle">New Order!</b><br><span id="notifText" style="font-size:13px"></span></div><span style="font-size:20px;cursor:pointer" onclick="closeToast()">✕</span></div>
+<p style="font-size:12px;color:#777">Track it in Menu > Order Status.<br>It will change to Processing then Delivered.</p>
+<button class="btn btnGreen" onclick="closeSuccess()">Done - Continue</button>
+<button class="btn btnWhite" onclick="closeSuccess(); menuGo('orders')">View My Orders</button>
+</div></div>
 
 <div id="authBox" class="glass" style="margin:14px;padding:20px">
 <h2 style="margin:0;font-size:26px">Welcome to Mr Falcon</h2><p style="color:#7A8AA8;font-size:13px"><span class="liveDot"></span> Liquid Glass • Fast • Secure</p>
@@ -149,13 +159,12 @@ td{padding:9px 6px;border-bottom:1px solid #E6EBF5}
 <input id="userPhone" type="tel" placeholder="Phone Number e.g 0547065660">
 <input id="userPin" type="password" placeholder="4-digit PIN" maxlength="4">
 <button class="btn" onclick="login()">Continue - Login</button>
-<p style="font-size:12px;color:#777;text-align:center">New? Enter Name + Number + PIN to create account.<br>Returning? Number + PIN is enough.</p>
 </div>
 
 <div id="adminBox" class="hidden">
 <div class="glass" style="padding:0;overflow:hidden;margin:12px">
-<div class="pricingHeader"><b>Admin Control Centre</b><span>🔔 <span id="adminNotifCount">0</span> New</span></div>
-<div id="adminLoginInner" style="padding:14px"><input id="adminPin" type="password" placeholder="Admin PIN - 2026"><button class="btn btnDark" onclick="adminLogin()">Open Admin</button><button class="btn btnWhite" onclick="enableNotif()">Enable Admin Notifications</button></div>
+<div class="pricingHeader"><b>Admin Control Centre</b><span>Live</span></div>
+<div id="adminLoginInner" style="padding:14px"><input id="adminPin" type="password" placeholder="Admin PIN - 2026"><button class="btn btnDark" onclick="adminLogin()">Open Admin</button></div>
 <div id="adminContent" class="hidden">
 <div class="statBox" style="padding:0 12px"><div class="stat">Sales<b id="statSales">GH₵ 0</b></div><div class="stat">Orders<b id="statOrders">0</b></div><div class="stat">Users<b id="statUsers">0</b></div><div class="stat">Pending<b id="statPending">0</b></div></div>
 <h3 style="padding:0 12px">Delivery Time</h3>
@@ -163,7 +172,7 @@ td{padding:9px 6px;border-bottom:1px solid #E6EBF5}
 <h3 style="padding:0 12px">All Prices - Small Boxes</h3>
 <div class="catPills" id="catPills"></div>
 <div class="smallGrid" id="smallGrid"></div>
-<h3 style="padding:0 12px">Orders - Small Squares</h3>
+<h3 style="padding:0 12px">Orders - Small Squares - Admin Controls Status</h3>
 <div style="padding:0 12px"><div id="adminOrders"></div></div>
 <h3 style="padding:0 12px">Verification Requests</h3><div style="padding:0 12px"><div id="adminVerify"></div></div>
 <h3 style="padding:0 12px">Pending Deposits</h3><div style="padding:0 12px"><div id="adminList"></div></div>
@@ -171,20 +180,15 @@ td{padding:9px 6px;border-bottom:1px solid #E6EBF5}
 </div></div></div>
 
 <div id="mainBox" class="hidden">
-<!-- FRONT PAGE - ONLY BALANCE + PACKAGES + DELIVERY -->
 <div class="greetCard"><div><div style="font-size:13px;color:#777"><span class="wave">👋</span> <span id="greetingText">Good Evening</span></div><b id="greetingName" style="font-size:22px">Welcome</b><br><span style="font-size:12px;color:#777" id="greetingSub">Your data, delivered fast.</span></div><div style="text-align:right"><div style="font-size:11px;color:#777" id="liveTime">--:--</div><div style="background:#E8FDF0;color:#00A651;padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800"><span class="liveDot"></span> ONLINE</div></div></div>
-
 <div class="walletCard">
 <div style="display:flex;justify-content:space-between;font-size:13px;opacity:.8"><span>Account Balance</span><span id="welcomePhone"></span></div>
 <div style="margin-top:8px;font-size:13px;opacity:.8">Wallet Balance <span class="liveDot"></span></div><b id="balance">GH₵ 0.00</b><br>
 <div id="pendingInfo" style="background:rgba(255,255,255,.15);padding:10px;border-radius:12px;margin-top:10px;font-size:13px"></div>
 <div style="display:flex;gap:8px;margin-top:10px"><button class="btn" style="margin:0" onclick="menuGo('deposit')">+ Deposit</button><button class="btn btnWhite" style="margin:0" onclick="menuGo('orders')">My Orders</button></div>
 </div>
-
 <div class="deliveryBox"><div><b>⚡ Delivery Time</b><br><span style="font-size:12px" id="deliveryText">Smooth - 5-15 mins</span></div><div style="background:#00C853;color:white;padding:6px 12px;border-radius:20px;font-size:12px;font-weight:800" id="deliveryBadge">SMOOTH</div></div>
-
 <div class="hero"><h2>MTN Data Bundles</h2><p>Non-Expiry • Auto Delivery • Liquid Glass</p></div>
-
 <div class="tabs">
 <button class="tab active" onclick="showTab('mtn',this)">MTN Data</button>
 <button class="tab" onclick="showTab('telecel',this)">Telecel</button>
@@ -194,17 +198,15 @@ td{padding:9px 6px;border-bottom:1px solid #E6EBF5}
 </div>
 <div id="mtn"></div><div id="telecel" class="hidden"></div><div id="ishare" class="hidden"></div><div id="bigtime" class="hidden"></div><div id="boost" class="hidden"></div>
 <p style="text-align:center;font-size:12px;color:#777">Tap ☰ Menu for Deposit, Orders, Verify, Buyers</p>
-
-<!-- HIDDEN PAGES - ONLY VIA MENU -->
-<div id="page-orders" class="pageView glass" style="margin:12px;padding:16px"><h3 style="margin:0">📦 My Orders - Status</h3><p style="font-size:12px;color:#777">Small squares • Live</p><div id="myOrders"></div><button class="btn btnWhite" onclick="menuGo('home')">← Back to Home</button></div>
+<div id="page-orders" class="pageView glass" style="margin:12px;padding:16px"><h3 style="margin:0">📦 My Orders - Status</h3><div id="myOrders"></div><button class="btn btnWhite" onclick="menuGo('home')">← Back to Home</button></div>
 <div id="page-deposit" class="pageView glass" style="margin:12px;padding:16px"><h3>💰 Deposit - 3 Easy Steps</h3>
 <div class="stepCard"><div class="stepNum">1</div><div><b>Send MoMo</b><br>To: <b id="momoDisplayNum">0547065660</b> - <b id="momoDisplayName">Seth Douglas Nattson</b></div></div>
 <div class="stepCard"><div class="stepNum">2</div><div><b>Enter Details</b><br><input id="depAmount" type="number" placeholder="Amount e.g 50"><input id="depTxn" placeholder="MoMo Transaction ID"></div></div>
 <div class="stepCard"><div class="stepNum">3</div><div><button class="btn btnGreen" onclick="claimDeposit()">Send for Approval</button></div></div>
 <button class="btn btnWhite" onclick="menuGo('home')">← Back to Home</button></div>
-<div id="page-verify" class="pageView glass" style="margin:12px;padding:16px"><h3>✓ Verify New Number</h3><p style="font-size:12px;color:#777">Send number to check if it can receive data.</p><input id="verifyNum" placeholder="Number to verify"><button class="btn" style="background:#7C3AED" onclick="submitVerify()">Send for Verification</button><div id="verifyStatus" style="font-size:13px;margin-top:6px"></div><button class="btn btnWhite" onclick="menuGo('home')">← Back</button></div>
+<div id="page-verify" class="pageView glass" style="margin:12px;padding:16px"><h3>✓ Verify New Number</h3><input id="verifyNum" placeholder="Number to verify"><button class="btn" style="background:#7C3AED" onclick="submitVerify()">Send for Verification</button><div id="verifyStatus" style="font-size:13px;margin-top:6px"></div><button class="btn btnWhite" onclick="menuGo('home')">← Back</button></div>
 <div id="page-buyers" class="pageView glass" style="margin:12px;padding:16px"><h3>👥 Recent Buyers - Live</h3><table><tr><th>Number</th><th>Data Size</th><th>Time</th><th>Status</th></tr><tbody id="recentBuyers"></tbody></table><button class="btn btnWhite" onclick="menuGo('home')">← Back</button></div>
-<div id="page-profile" class="pageView glass" style="margin:12px;padding:16px"><h3>👤 My Profile</h3><p style="font-size:12px;color:#777">Change your display name</p><input id="profileName" placeholder="Your Name"><button class="btn" onclick="saveProfileName()">Save Name</button><p style="font-size:13px">Phone: <b id="profilePhone"></b><br>Member since: <span id="profileSince"></span></p><button class="btn btnWhite" onclick="menuGo('home')">← Back</button></div>
+<div id="page-profile" class="pageView glass" style="margin:12px;padding:16px"><h3>👤 My Profile</h3><input id="profileName" placeholder="Your Name"><button class="btn" onclick="saveProfileName()">Save Name</button><p style="font-size:13px">Phone: <b id="profilePhone"></b></p><button class="btn btnWhite" onclick="menuGo('home')">← Back</button></div>
 </div>
 
 <div id="chatBtn">MF</div><div class="support">Ask Mr Falcon AI</div>
@@ -233,16 +235,15 @@ function saveProducts(p){localStorage.setItem('mf_products',JSON.stringify(p));}
 function loadSettings(){let s=localStorage.getItem('mf_settings'); if(!s){localStorage.setItem('mf_settings',JSON.stringify(defaultSettings)); return {...defaultSettings};} return JSON.parse(s);}
 let products=loadProducts(); let settings=loadSettings();
 let currentUser=localStorage.getItem('mf_user'); let ADMIN_PIN="2026"; let isAdminMode=window.location.search.includes('admin'); let activePricingCat="mtn";
-if(isAdminMode){document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('saveAllBar').classList.remove('hidden'); document.getElementById('bellBtn').classList.remove('hidden');}
-let logoTaps=0; document.getElementById('logoTap').addEventListener('click',()=>{logoTaps++; if(logoTaps>=5){logoTaps=0; document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('saveAllBar').classList.remove('hidden'); document.getElementById('bellBtn').classList.remove('hidden'); alert('Admin unlocked');}});
-// GREETING BY TIME - ACCRA TIME
+if(isAdminMode){document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('saveAllBar').classList.remove('hidden');}
+let logoTaps=0; document.getElementById('logoTap').addEventListener('click',()=>{logoTaps++; if(logoTaps>=5){logoTaps=0; document.getElementById('authBox').classList.add('hidden'); document.getElementById('mainBox').classList.add('hidden'); document.getElementById('adminBox').classList.remove('hidden'); document.getElementById('saveAllBar').classList.remove('hidden'); alert('Admin unlocked');}});
 function getGreeting(){let h=new Date().getHours(); if(h>=5&&h<12) return {text:"Good Morning",sub:"Start your day with fast data."}; if(h>=12&&h<17) return {text:"Good Afternoon",sub:"Need data? We deliver fast."}; if(h>=17&&h<21) return {text:"Good Evening",sub:"Evening data, delivered fast."}; return {text:"Good Night",sub:"We are still online for you."};}
 function updateGreeting(){let g=getGreeting(); let u=getUser(); let name=u?(u.displayName||u.name):'Guest'; let cleanName=name.startsWith('Customer')?'Friend':name; document.getElementById('greetingText').innerText=g.text; document.getElementById('greetingName').innerText=g.text+', '+cleanName; document.getElementById('greetingSub').innerText=g.sub; document.getElementById('menuGreeting').innerText=g.text; document.getElementById('menuUsername').innerText=cleanName; if(u) document.getElementById('menuUserPhone').innerText=u.phone; let now=new Date(); document.getElementById('liveTime').innerText=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' • Accra';}
-setInterval(updateGreeting,30000); setInterval(()=>{let now=new Date(); let el=document.getElementById('liveTime'); if(el) el.innerText=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' • Accra';},1000);
+setInterval(()=>{let now=new Date(); let el=document.getElementById('liveTime'); if(el) el.innerText=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})+' • Accra';},1000);
 function toggleMenu(){let m=document.getElementById('sideMenu'); let o=document.getElementById('overlay'); let h=document.getElementById('hamburger'); let open=m.classList.contains('open'); if(open){m.classList.remove('open'); o.classList.remove('show'); h.classList.remove('open');} else {m.classList.add('open'); o.classList.add('show'); h.classList.add('open'); updateGreeting(); updateMenuInfo();}}
 function closeMenu(){document.getElementById('sideMenu').classList.remove('open'); document.getElementById('overlay').classList.remove('show'); document.getElementById('hamburger').classList.remove('open');}
 function updateMenuInfo(){let u=getUser(); if(u){document.getElementById('menuWallet').innerText='GH₵ '+u.balance.toFixed(2);} }
-function menuGo(where){closeMenu(); if(where==='support'){window.open("https://wa.me/"+settings.wa); return} if(!currentUser && where!=='home'){alert('Login first'); return} document.querySelectorAll('.pageView').forEach(p=>p.classList.remove('active')); if(where==='home'){window.scrollTo({top:0,behavior:'smooth'}); document.querySelectorAll('.bottomNav div').forEach(d=>d.classList.remove('active')); document.querySelector('.bottomNav div').classList.add('active'); return} let map={orders:'page-orders',deposit:'page-deposit',verify:'page-verify',buyers:'page-buyers',profile:'page-profile'}; if(map[where]){document.getElementById(map[where]).classList.add('active'); document.getElementById(map[where]).scrollIntoView({behavior:'smooth'}); if(where==='profile'){let u=getUser(); document.getElementById('profileName').value=u.displayName||''; document.getElementById('profilePhone').innerText=u.phone; document.getElementById('profileSince').innerText=u.since||'Today';}} document.querySelectorAll('.bottomNav div').forEach(d=>d.classList.remove('active'));}
+function menuGo(where){closeMenu(); if(where==='support'){window.open("https://wa.me/"+settings.wa); return} if(!currentUser && where!=='home'){alert('Login first'); return} document.querySelectorAll('.pageView').forEach(p=>p.classList.remove('active')); if(where==='home'){window.scrollTo({top:0,behavior:'smooth'}); return} let map={orders:'page-orders',deposit:'page-deposit',verify:'page-verify',buyers:'page-buyers',profile:'page-profile'}; if(map[where]){document.getElementById(map[where]).classList.add('active'); document.getElementById(map[where]).scrollIntoView({behavior:'smooth'}); if(where==='profile'){let u=getUser(); document.getElementById('profileName').value=u.displayName||''; document.getElementById('profilePhone').innerText=u.phone;}}}
 function saveProfileName(){let n=document.getElementById('profileName').value.trim(); if(!n){alert('Enter your name');return} let u=getUser(); u.displayName=n; saveUser(u); updateGreeting(); alert('Saved! Hello '+n); menuGo('home');}
 function applySettings(){document.getElementById('momoDisplayNum').innerText=settings.momoNum; document.getElementById('momoDisplayName').innerText=settings.momoName; document.getElementById('waLink').href="https://wa.me/"+settings.wa; document.getElementById('setMomoNum').value=settings.momoNum; document.getElementById('setMomoName').value=settings.momoName; let d=settings.delivery||'Smooth'; document.getElementById('deliveryBadge').innerText=d.toUpperCase(); document.getElementById('deliveryText').innerText=d==='Fast'?'Fast - 1-5 mins':d==='Slow'?'Slow - 15-30 mins':'Smooth - 5-15 mins';}
 function saveSettings(){settings.momoNum=document.getElementById('setMomoNum').value; settings.momoName=document.getElementById('setMomoName').value; localStorage.setItem('mf_settings',JSON.stringify(settings)); applySettings(); alert('Saved');}
@@ -254,18 +255,9 @@ function getGlobalOrders(){return JSON.parse(localStorage.getItem('mf_global_ord
 function saveGlobalOrders(o){localStorage.setItem('mf_global_orders',JSON.stringify(o))}
 function getVerify(){return JSON.parse(localStorage.getItem('mf_verify')||'[]')}
 function saveVerify(v){localStorage.setItem('mf_verify',JSON.stringify(v))}
-function getNotifs(){return JSON.parse(localStorage.getItem('mf_notifs')||'[]')}
-function saveNotifs(n){localStorage.setItem('mf_notifs',JSON.stringify(n))}
 function maskNum(n){if(!n||n.length<7) return n; return n.slice(0,4)+'***'+n.slice(-3);}
 function statusBadge(s){let c=s==='Pending'?'badge-pending':s==='Processing'?'badge-processing':s==='Delivered'?'badge-delivered':s==='Failed'?'badge-failed':'badge-rerun'; return `<span class="badge ${c}">${s}</span>`;}
 function statusClass(s){return (s||'Pending').toLowerCase();}
-function enableNotif(){if(!isAdminMode) return; if("Notification" in window){Notification.requestPermission().then(p=>{if(p==='granted'){alert('Admin Notifications ON.'); new Notification('Mr Falcon Admin','Notifications enabled.');} else alert('Please Allow notifications.');});}}
-function playBeep(){if(!isAdminMode) return; try{let ctx=new (window.AudioContext||window.webkitAudioContext)(); let o=ctx.createOscillator(); let g=ctx.createGain(); o.connect(g); g.connect(ctx.destination); o.frequency.value=880; o.type='sine'; g.gain.value=0.2; o.start(); setTimeout(()=>{o.frequency.value=1200;},150); setTimeout(()=>{o.stop();},400);}catch(e){}}
-let notifTimer=null;
-function notifyAdmin(order){if(!isAdminMode && !localStorage.getItem('mf_admin_seen')){let notifs=getNotifs(); notifs.push({id:order.id,text:`New Order ${order.item} for ${order.to} - GH₵ ${order.amount}`,time:new Date().toLocaleTimeString(),read:false}); saveNotifs(notifs); return;} let notifs=getNotifs(); notifs.push({id:order.id,text:`New Order ${order.item} for ${order.to} - GH₵ ${order.amount}`,time:new Date().toLocaleTimeString(),read:false}); saveNotifs(notifs); if(!isAdminMode) return; updateBell(); playBeep(); if(navigator.vibrate) navigator.vibrate([200,100,200]); document.getElementById('notifTitle').innerText='New Order! '+order.item; document.getElementById('notifText').innerText='To: '+order.to+' - GH₵ '+order.amount; document.getElementById('notifToast').classList.remove('hidden'); document.getElementById('bellBtn').classList.add('shake'); if(notifTimer) clearTimeout(notifTimer); notifTimer=setTimeout(()=>{document.getElementById('notifToast').classList.add('hidden'); document.getElementById('bellBtn').classList.remove('shake');},4000); if("Notification" in window && Notification.permission==='granted'){new Notification('Mr Falcon - New Order!',{body:`${order.item} for ${order.to} - GH₵ ${order.amount}`});}}
-function updateBell(){if(!isAdminMode) return; let unread=getNotifs().filter(n=>!n.read).length; let el=document.getElementById('bellCount'); let adminEl=document.getElementById('adminNotifCount'); if(adminEl) adminEl.innerText=unread; if(unread>0){el.classList.remove('hidden'); el.innerText=unread;} else el.classList.add('hidden');}
-function closeToast(){document.getElementById('notifToast').classList.add('hidden'); document.getElementById('bellBtn').classList.remove('shake'); if(notifTimer) clearTimeout(notifTimer);}
-function openAdminNotif(){if(!isAdminMode) return; let notifs=getNotifs(); if(notifs.length===0){alert('No new notifications.'); return} let txt=notifs.slice(-5).reverse().map(n=>n.text+' - '+n.time).join('\n'); alert('Notifications:\n'+txt); notifs.forEach(n=>n.read=true); saveNotifs(notifs); updateBell(); renderAdmin();}
 function renderProducts(){for(let cat in products){let html=''; products[cat].forEach((p,i)=>{if(!p.active) return; html+=`<div class="bundle"><div><b>${cat!=='boost'?catNames[cat]+' ':''}${p.name}</b><br><small>Non-Expiry</small><br><span class="green">In Stock</span><br><input id="in-${cat}-${i}" placeholder="Enter Recipient Number"></div><div style="text-align:right"><div class="price">GH₵ ${p.price.toFixed(2)}</div><button class="btn" style="width:auto;padding:10px 18px" onclick="buyNow('${cat}',${i})">Buy Now</button></div></div>`;}); document.getElementById(cat).innerHTML=html||'<div class="glass" style="margin:12px;padding:14px">No bundles</div>';}}
 function renderCatPills(){let h=''; for(let cat in catNames){h+=`<div class="catPill ${cat===activePricingCat?'active':''}" onclick="switchCat('${cat}')"><span>${catNames[cat]}</span><span>${products[cat].length}</span></div>`;} document.getElementById('catPills').innerHTML=h;}
 function switchCat(cat){activePricingCat=cat; renderCatPills(); renderSmallGrid();}
@@ -281,12 +273,11 @@ function logout(){localStorage.removeItem('mf_user'); location.reload()}
 function updateWallet(){let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2); let pend=getAllPending().filter(p=>p.phone===u.phone&&p.status==='pending'); let pi=document.getElementById('pendingInfo'); if(pend.length>0){let t=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+t.toFixed(2)+'</b> - Waiting for Admin.';} else pi.innerHTML='No pending deposit.';
 let oh=''; if(u.orders.length===0) oh='<p style="font-size:13px;color:#777;text-align:center">No orders yet.</p>'; else {oh='<div class="orderGrid">'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="orderSquare ${statusClass(o.status)}"><div class="size">${o.item}</div><div class="num">${maskNum(o.to)}</div><div class="amt">GH₵ ${o.amount}</div>${statusBadge(o.status||'Pending')}<div class="time">${o.time||''}</div><div style="font-size:10px;color:#999">${o.id}</div></div>`;}); oh+='</div>';} document.getElementById('myOrders').innerHTML=oh; updateMenuInfo(); updateGreeting();}
 function showTab(id,btn){['mtn','telecel','ishare','bigtime','boost'].forEach(c=>document.getElementById(c).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); if(btn) btn.classList.add('active');}
-function showDeposit(){menuGo('deposit');}
-function claimDeposit(){let amt=parseFloat(document.getElementById('depAmount').value); let txn=document.getElementById('depTxn').value.trim(); if(!amt||amt<1){alert('Enter amount');return} if(!txn||txn.length<5){alert('Enter Transaction ID');return} let pend=getAllPending(); if(pend.find(p=>p.txn===txn)){alert('Txn already used');return} let u=getUser(); pend.push({phone:u.phone,name:u.displayName||u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()}); savePending(pend); u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt,to:u.phone,amount:amt,status:'Pending',txn:txn,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}); saveUser(u); updateWallet(); notifyAdmin({id:'PEND-'+txn,item:'Deposit GH₵ '+amt,to:u.phone,amount:amt}); alert('Sent for approval!'); let msg=`Hi Mr Falcon, DEPOSIT - Phone: ${u.phone} Amount: GH₵ ${amt} Txn: ${txn}`; window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg)); document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';}
+function claimDeposit(){let amt=parseFloat(document.getElementById('depAmount').value); let txn=document.getElementById('depTxn').value.trim(); if(!amt||amt<1){alert('Enter amount');return} if(!txn||txn.length<5){alert('Enter Transaction ID');return} let pend=getAllPending(); if(pend.find(p=>p.txn===txn)){alert('Txn already used');return} let u=getUser(); pend.push({phone:u.phone,name:u.displayName||u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()}); savePending(pend); u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt,to:u.phone,amount:amt,status:'Pending',txn:txn,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}); saveUser(u); updateWallet(); alert('Deposit sent for approval! Check Menu > Order Status.'); document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';}
 function submitVerify(){let n=document.getElementById('verifyNum').value.trim(); if(!n||n.length<10){alert('Enter correct number');return} let v=getVerify(); v.push({phone:currentUser,number:n,status:'Pending',date:new Date().toLocaleString()}); saveVerify(v); alert('Number sent for verification.'); renderVerifyStatus();}
 function renderVerifyStatus(){let v=getVerify().filter(x=>x.phone===currentUser); let el=document.getElementById('verifyStatus'); if(v.length===0){el.innerHTML='No verification yet.';return} let last=v[v.length-1]; el.innerHTML='Last: '+maskNum(last.number)+' - '+statusBadge(last.status==='Approved'?'Delivered':last.status==='Rejected'?'Failed':last.status);}
 function renderRecentBuyers(){let orders=getGlobalOrders().slice().reverse().slice(0,10); let h=''; if(orders.length===0) h='<tr><td colspan="4">No buyers yet</td></tr>'; orders.forEach(o=>{h+=`<tr><td>${maskNum(o.to)}</td><td><b>${o.item}</b><br><small>GH₵ ${o.amount}</small></td><td>${o.time}</td><td>${statusBadge(o.status)}</td></tr>`}); document.getElementById('recentBuyers').innerHTML=h;}
-function adminLogin(){let pin=document.getElementById('adminPin').value.trim(); if(pin!==ADMIN_PIN){alert('Wrong PIN');return} document.getElementById('adminLoginInner').classList.add('hidden'); document.getElementById('adminContent').classList.remove('hidden'); document.getElementById('bellBtn').classList.remove('hidden'); localStorage.setItem('mf_admin_seen','1'); renderAdmin(); renderCatPills(); renderSmallGrid(); updateBell();}
+function adminLogin(){let pin=document.getElementById('adminPin').value.trim(); if(pin!==ADMIN_PIN){alert('Wrong PIN');return} document.getElementById('adminLoginInner').classList.add('hidden'); document.getElementById('adminContent').classList.remove('hidden'); renderAdmin(); renderCatPills(); renderSmallGrid();}
 function renderAdmin(){let pend=getAllPending(); let users=getAllUsers(); let allOrders=getGlobalOrders(); document.getElementById('statSales').innerText='GH₵ '+allOrders.filter(o=>o.status!=='Failed').reduce((s,o)=>s+o.amount,0).toFixed(2); document.getElementById('statOrders').innerText=allOrders.length; document.getElementById('statUsers').innerText=users.length; document.getElementById('statPending').innerText=pend.filter(p=>p.status==='pending').length;
 let oh=''; if(allOrders.length===0) oh='<p>No orders yet.</p>'; else {oh='<div class="orderGrid">'; allOrders.slice().reverse().forEach((o,idx)=>{let realIdx=allOrders.length-1-idx; oh+=`<div class="orderSquare ${statusClass(o.status)}"><div class="size">${o.item}</div><div class="num">${o.to}<br>By: ${o.customerPhone}</div><div class="amt">GH₵ ${o.amount}</div>${statusBadge(o.status)}<div class="time">${o.time}</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:4px;margin-top:6px"><button class="btn btnGreen" style="padding:6px;font-size:11px" onclick="changeOrderStatus(${realIdx},'Processing')">Processing</button><button class="btn" style="padding:6px;font-size:11px" onclick="changeOrderStatus(${realIdx},'Delivered')">Delivered</button><button class="btn btnOrange" style="padding:6px;font-size:11px" onclick="changeOrderStatus(${realIdx},'Rerun')">Rerun</button><button class="btn btnRed" style="padding:6px;font-size:11px" onclick="changeOrderStatus(${realIdx},'Failed')">Failed</button></div></div>`;}); oh+='</div>';} document.getElementById('adminOrders').innerHTML=oh;
 let vh=''; let ver=getVerify(); if(ver.length===0) vh='<p>No requests.</p>'; ver.forEach((v,i)=>{vh+=`<div class="order">${maskNum(v.number)} - ${statusBadge(v.status)}<br><button class="btn btnGreen" style="padding:8px" onclick="verifyAction(${i},'Approved')">Approve</button><button class="btn btnRed" style="padding:8px" onclick="verifyAction(${i},'Rejected')">Reject</button></div>`;}); document.getElementById('adminVerify').innerHTML=vh;
@@ -295,7 +286,10 @@ function changeOrderStatus(idx,newStatus){let orders=getGlobalOrders(); let o=or
 function verifyAction(i,st){let v=getVerify(); v[i].status=st; saveVerify(v); renderAdmin(); alert('Number '+v[i].number+' '+st);}
 function approveDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null'); if(u){u.balance+=p.amount; let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Delivered'; localStorage.setItem(key,JSON.stringify(u));} pend[i].status='approved'; savePending(pend); alert('Approved'); renderAdmin();}
 function rejectDeposit(i){let pend=getAllPending(); pend[i].status='rejected'; savePending(pend); renderAdmin();}
-function buyNow(cat,i){let p=products[cat][i]; let to=document.getElementById(`in-${cat}-${i}`).value.trim(); if(!to){alert('Enter number first');return} let u=getUser(); if(u.balance<p.price){alert('Not enough balance. Deposit GH₵ '+p.price); menuGo('deposit'); return} if(!confirm('Buy '+p.name+' for '+to+' - GH₵ '+p.price+' ?')) return; u.balance-=p.price; let orderId='MF'+Math.floor(100000+Math.random()*900000); let order={id:orderId,item:catNames[cat]+' '+p.name,to:to,amount:p.price,status:'Pending',customer:u.displayName||u.name,customerPhone:u.phone,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}; u.orders.push(order); saveUser(u); let globals=getGlobalOrders(); globals.push(order); saveGlobalOrders(globals); updateWallet(); renderRecentBuyers(); notifyAdmin(order); alert('Order placed! Status: Pending. Check Menu > Order Status.'); let msg=`Hi Mr Falcon, New Order ${orderId} - ${p.name} for ${to} - GH₵ ${p.price}. Phone: ${u.phone}`; window.open("https://wa.me/"+settings.wa+"?text="+encodeURIComponent(msg));
+// SHOW PURCHASE COMPLETE - NO WHATSAPP
+function showSuccess(order){document.getElementById('successPackage').innerText=order.item; document.getElementById('successTo').innerText=order.to; document.getElementById('successAmount').innerText='GH₵ '+order.amount; document.getElementById('successOrderId').innerText=order.id; document.getElementById('successStatus').innerHTML=statusBadge(order.status); document.getElementById('successDelivery').innerText=settings.delivery==='Fast'?'Fast - 1-5 mins':settings.delivery==='Slow'?'Slow - 15-30 mins':'Smooth - 5-15 mins'; document.getElementById('successOverlay').classList.add('show');}
+function closeSuccess(){document.getElementById('successOverlay').classList.remove('show'); menuGo('home');}
+function buyNow(cat,i){let p=products[cat][i]; let to=document.getElementById(`in-${cat}-${i}`).value.trim(); if(!to){alert('Enter number first');return} let u=getUser(); if(u.balance<p.price){alert('Not enough balance. Deposit GH₵ '+p.price); menuGo('deposit'); return} if(!confirm('Buy '+p.name+' for '+to+' - GH₵ '+p.price+' ?')) return; u.balance-=p.price; let orderId='MF'+Math.floor(100000+Math.random()*900000); let order={id:orderId,item:catNames[cat]+' '+p.name,to:to,amount:p.price,status:'Pending',customer:u.displayName||u.name,customerPhone:u.phone,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}; u.orders.push(order); saveUser(u); let globals=getGlobalOrders(); globals.push(order); saveGlobalOrders(globals); updateWallet(); renderRecentBuyers(); showSuccess(order);
 setTimeout(()=>{let g=getGlobalOrders(); let found=g.find(x=>x.id===orderId); if(found&&found.status==='Pending'){found.status='Processing'; saveGlobalOrders(g); let uu=JSON.parse(localStorage.getItem('mf_user_'+u.phone)||'null'); if(uu){let oo=uu.orders.find(x=>x.id===orderId); if(oo) oo.status='Processing'; localStorage.setItem('mf_user_'+u.phone,JSON.stringify(uu));} updateWallet(); renderRecentBuyers();}},5000);}
 function makeDraggable(el){let isDragging=false,sx,sy,sl,st; el.addEventListener('pointerdown',(e)=>{isDragging=true;sx=e.clientX;sy=e.clientY;let r=el.getBoundingClientRect();sl=r.left;st=r.top;el.setPointerCapture(e.pointerId);}); el.addEventListener('pointermove',(e)=>{if(!isDragging) return; el.style.left=(sl+e.clientX-sx)+'px'; el.style.top=(st+e.clientY-sy)+'px'; el.style.right='auto'; el.style.bottom='auto';}); el.addEventListener('pointerup',()=>{isDragging=false;});}
 makeDraggable(document.getElementById('chatBtn')); makeDraggable(document.getElementById('waBtn'));
@@ -305,10 +299,9 @@ function quickAsk(q){document.getElementById('chatInput').value=q; sendChat();}
 function addBotMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgBot"><b>Mr Falcon:</b><br>${t}</div>`; d.scrollTop=d.scrollHeight;}
 function addUserMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgUser">${t}</div>`; d.scrollTop=d.scrollHeight;}
 function sendChat(){let inp=document.getElementById('chatInput'); let q=inp.value.trim(); if(!q) return; addUserMsg(q); inp.value=''; setTimeout(()=>{addBotMsg(getBotReply(q.toLowerCase()))},400);}
-function getBotReply(q){let u=getUser(); let n=u?(u.displayName||'Friend'):'Friend'; if(q.includes('menu')) return "Tap ☰ top left, "+n+". You will see Orders, Deposit, Verify, Buyers, Profile."; if(q.includes('verify')) return "Tap ☰ Menu > Verify Number, "+n+"."; if(q.includes('delivery')) return "Delivery now: "+settings.delivery+", "+n+"."; if(q.includes('status')) return "Status: Pending -> Processing -> Delivered. Check ☰ Menu > Order Status, "+n+"."; if(q.includes('deposit')) return "Tap ☰ Menu > Deposit, "+n+"."; if(q.includes('price')) return "MTN: "+products.mtn.map(p=>p.name+" GH₵"+p.price).join(", "); return "Hello "+n+", tap ☰ Menu to navigate.";}
+function getBotReply(q){let u=getUser(); let n=u?(u.displayName||'Friend'):'Friend'; if(q.includes('menu')) return "Tap ☰ top left, "+n+"."; if(q.includes('verify')) return "Tap ☰ Menu > Verify Number, "+n+"."; if(q.includes('delivery')) return "Delivery now: "+settings.delivery+", "+n+"."; if(q.includes('status')) return "Status: Pending -> Processing -> Delivered. Check ☰ Menu > Order Status, "+n+"."; if(q.includes('deposit')) return "Tap ☰ Menu > Deposit, "+n+"."; if(q.includes('price')) return "MTN: "+products.mtn.map(p=>p.name+" GH₵"+p.price).join(", "); return "Hello "+n+", tap ☰ Menu to navigate.";}
 applySettings(); renderCatPills(); renderSmallGrid(); updateGreeting();
 if(currentUser && !isAdminMode) showMain();
-setInterval(()=>{if(isAdminMode){let unread=getNotifs().filter(n=>!n.read).length; if(unread>0){updateBell(); renderAdmin();}}},3000);
 </script>
 </body>
 </html>
