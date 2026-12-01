@@ -24,11 +24,27 @@ input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #
 input.light{background:white;color:black;border:1px solid #ddd}
 .hidden{display:none}
 .green{color:#22C55E;font-weight:bold;font-size:13px}
-.orange{color:#FF8A00;font-weight:bold;font-size:13px}
 .notice{background:#2A1A1A;border:1px solid #FF5A5A;margin:12px;padding:12px;border-radius:12px;font-size:13px}
-.order{background:#0B1120;padding:10px;border-radius:10px;margin-top:8px;font-size:13px;color:white}
-.support{position:fixed;bottom:90px;right:12px;background:white;color:#000;padding:10px 14px;border-radius:20px;font-weight:bold;font-size:13px;z-index:20}
+.order{background:#0B1120;padding:10px;border-radius:10px;margin-top:8px;font-size:13px;color:white;border:1px solid #24304d}
+.statBox{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:#0B1120;padding:12px;border-radius:12px;text-align:center;border:1px solid #24304d}
+.stat b{font-size:20px;color:#FFC107;display:block}
+/* CHAT BOT */
+#chatBtn{position:fixed;bottom:85px;right:12px;background:#FFC107;color:#000;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;cursor:pointer;z-index:100;box-shadow:0 4px 15px rgba(0,0,0,.5);border:2px solid #000}
+#chatBox{position:fixed;bottom:155px;right:12px;left:12px;max-width:380px;margin-left:auto;background:white;color:#000;border-radius:16px;box-shadow:0 8px 25px rgba(0,0,0,.5);z-index:100;overflow:hidden}
+#chatHeader{background:#0B1120;color:white;padding:12px;display:flex;justify-content:space-between;align-items:center}
+#chatHeader b{color:#FFC107}
+#chatMessages{height:280px;overflow-y:auto;padding:10px;background:#f5f5f5}
+.msg{padding:9px 12px;border-radius:12px;margin:6px 0;font-size:13px;line-height:1.4;max-width:85%}
+.msgBot{background:white;border:1px solid #ddd}
+.msgUser{background:#0B1120;color:white;margin-left:auto;text-align:right}
+.quickBtns{display:flex;gap:6px;flex-wrap:wrap;padding:8px;background:white}
+.quickBtns button{background:#eef2ff;border:1px solid #0B1120;border-radius:15px;padding:6px 10px;font-size:12px;cursor:pointer}
+#chatInputRow{display:flex;gap:6px;padding:8px;background:white;border-top:1px solid #eee}
+#chatInputRow input{flex:1;background:white;color:black;border:1px solid #ddd;margin:0}
+#chatInputRow button{background:#FFC107;border:none;padding:10px 14px;border-radius:10px;font-weight:bold;cursor:pointer}
 .wa{position:fixed;bottom:85px;left:12px;background:#25D366;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;z-index:20;color:white}
+.support{position:fixed;bottom:90px;right:85px;background:white;color:#000;padding:8px 12px;border-radius:20px;font-weight:bold;font-size:12px;z-index:20}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B1120;border-top:1px solid #24304d;display:flex;justify-content:space-around;padding:12px;font-size:13px;font-weight:bold}
 .bottomNav div{padding:8px 14px;border-radius:20px;cursor:pointer} .bottomNav .active{background:#FFC107;color:#000}
 </style>
@@ -42,16 +58,27 @@ input.light{background:white;color:black;border:1px solid #ddd}
 <input id="userPhone" class="light" placeholder="Phone Number e.g 0547065660">
 <input id="userPin" type="password" class="light" placeholder="Create 4-digit PIN">
 <button class="btn btnD" onclick="login()">Login / Create Account</button>
-<button class="btn btnBlack" onclick="showAdminLogin()">Admin - Approve Deposits</button>
+<button class="btn btnBlack" onclick="showAdminLogin()">Admin - View All Sales & Approvals</button>
 <div id="adminLoginBox" class="hidden" style="margin-top:10px">
 <input id="adminPin" type="password" class="light" placeholder="Admin PIN">
-<button class="btn btnD" onclick="adminLogin()">Open Admin Panel</button>
-<p style="font-size:12px;color:#777">Admin PIN is 2026 - change it in code later. Only you know it.</p>
+<button class="btn btnD" onclick="adminLogin()">Open Admin Dashboard</button>
+<p style="font-size:12px;color:#777">Admin PIN is 2026. Only you know it.</p>
 </div>
 </div>
 
 <div id="adminBox" class="hidden">
-<div class="card"><h3>Admin Panel - Pending Deposits</h3><p style="font-size:13px;color:#9AA8C7">Approve here, then customer's wallet will be credited.</p><div id="adminList"></div><button class="btn btnBlack" onclick="logout()">Back to Login</button></div>
+<div class="card"><h3>Admin Dashboard - Mr Falcon Data Hub</h3>
+<div class="statBox">
+<div class="stat">Total Sales<b id="statSales">GH₵ 0</b></div>
+<div class="stat">Total Orders<b id="statOrders">0</b></div>
+<div class="stat">Total Users<b id="statUsers">0</b></div>
+<div class="stat">Pending Deposits<b id="statPending">0</b></div>
+</div>
+<h3>Pending Deposits - Approve Here</h3><div id="adminList"></div>
+<h3>All Purchases</h3><div id="allOrdersList"></div>
+<h3>All Customers</h3><div id="allUsersList"></div>
+<button class="btn btnBlack" onclick="logout()">Back to Login</button>
+</div>
 </div>
 
 <div id="mainBox" class="hidden">
@@ -66,14 +93,11 @@ input.light{background:white;color:black;border:1px solid #ddd}
 <input id="depAmount" type="number" class="light" placeholder="Amount e.g 50">
 <input id="depTxn" class="light" placeholder="MoMo Transaction ID">
 <button class="btn btnD" onclick="claimDeposit()">Send for Approval</button>
-<p style="font-size:12px;color:#555">Step 1: Send MoMo. Step 2: Enter Transaction ID. Step 3: Wait for Admin to approve. It will then show in your wallet.</p>
 </div>
 <div id="myOrders"></div>
 </div>
-
 <div class="hero"><h2>MTN Data Bundles</h2><p>Non-Expiry - Auto Delivery</p></div>
 <div class="notice"><b>MTN slow today - all orders queued and will deliver. Failures auto-refunded.</b></div>
-
 <div class="tabs">
 <button class="tab active" onclick="showTab('mtn',this)">MTN Data</button>
 <button class="tab" onclick="showTab('telecel',this)">Telecel</button>
@@ -81,7 +105,6 @@ input.light{background:white;color:black;border:1px solid #ddd}
 <button class="tab" onclick="showTab('ishare',this)">Ishare</button>
 <button class="tab" onclick="showTab('boost',this)">Boosting</button>
 </div>
-
 <div id="mtn"></div>
 <div id="telecel" class="hidden"></div>
 <div id="airtel" class="hidden"></div>
@@ -89,8 +112,22 @@ input.light{background:white;color:black;border:1px solid #ddd}
 <div id="boost" class="hidden"></div>
 </div>
 
+<!-- CHAT BOT -->
+<div id="chatBtn" onclick="toggleChat()">MF</div>
+<div class="support">Ask Mr Falcon</div>
+<div id="chatBox" class="hidden">
+<div id="chatHeader"><div><b>Mr Falcon</b> - AI Assistant<br><span style="font-size:11px;color:#22C55E">Online - Replies instantly</span></div><span style="cursor:pointer;font-size:20px" onclick="toggleChat()">X</span></div>
+<div id="chatMessages"></div>
+<div class="quickBtns">
+<button onclick="quickAsk('How do I buy data?')">How to buy?</button>
+<button onclick="quickAsk('How do I deposit?')">How to deposit?</button>
+<button onclick="quickAsk('MTN prices')">MTN Prices</button>
+<button onclick="quickAsk('Boosting prices')">Boosting</button>
+</div>
+<div id="chatInputRow"><input id="chatInput" placeholder="Ask Mr Falcon..." onkeypress="if(event.key==='Enter') sendChat()"><button onclick="sendChat()">Send</button></div>
+</div>
+
 <a href="https://wa.me/233547065660" style="text-decoration:none"><div class="wa">W</div></a>
-<div class="support">Mr Falcon support is here!</div>
 <div class="bottomNav"><div class="active" onclick="showTab('mtn',document.querySelector('.tab'))">Data Bundles</div><div onclick="showTab('boost',document.querySelectorAll('.tab')[4])">Boosting</div><div onclick="document.getElementById('depositBox').classList.remove('hidden'); window.scrollTo(0,0)">Deposit</div></div>
 
 <script>
@@ -105,6 +142,7 @@ let currentUser = localStorage.getItem('mf_user');
 let ADMIN_PIN = "2026";
 function getAllPending(){return JSON.parse(localStorage.getItem('mf_pending')||'[]')}
 function savePending(p){localStorage.setItem('mf_pending',JSON.stringify(p))}
+function getAllUsers(){let users=[]; for(let i=0;i<localStorage.length;i++){let k=localStorage.key(i); if(k && k.startsWith('mf_user_')){try{let u=JSON.parse(localStorage.getItem(k)); if(u) users.push(u);}catch(e){}}} return users;}
 function renderProducts(){
 for(let cat in products){
 let html='';
@@ -143,8 +181,8 @@ function updateWallet(){
 let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2);
 let pend = getAllPending().filter(p=>p.phone===u.phone && p.status==='pending');
 let pi=document.getElementById('pendingInfo');
-if(pend.length>0){let total=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+total.toFixed(2)+'</b> - Waiting for Admin to approve. Transaction: '+pend.map(p=>p.txn).join(', ');}
-else pi.innerHTML='No pending deposit. Deposit to top up.';
+if(pend.length>0){let total=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+total.toFixed(2)+'</b> - Waiting for Admin. Txn: '+pend.map(p=>p.txn).join(', ');}
+else pi.innerHTML='No pending deposit.';
 let oh=''; if(u.orders.length>0){oh='<h3>My Orders</h3>'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status} - ${o.id}</div>`});}
 document.getElementById('myOrders').innerHTML=oh;
 }
@@ -153,8 +191,7 @@ function showTab(id,btn){
 document.getElementById(id).classList.remove('hidden');
 document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
 if(btn) btn.classList.add('active');
-let tabs=document.querySelectorAll('.tab');
-let map={mtn:0,telecel:1,airtel:2,ishare:3,boost:4};
+let tabs=document.querySelectorAll('.tab'); let map={mtn:0,telecel:1,airtel:2,ishare:3,boost:4};
 if(tabs[map[id]]) tabs[map[id]].classList.add('active');
 }
 function showDeposit(){document.getElementById('depositBox').classList.toggle('hidden')}
@@ -169,7 +206,7 @@ let u=getUser();
 pend.push({phone:u.phone,name:u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()});
 savePending(pend);
 u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt+' - PENDING',to:u.phone,amount:amt,status:'Pending Approval',txn:txn}); saveUser(u); updateWallet();
-alert('Sent for approval! Admin will check your MoMo Transaction '+txn+' and approve. Your wallet will update after approval.');
+alert('Sent for approval! Admin will approve Transaction '+txn);
 let msg=`Hi Mr Falcon Data Hub, DEPOSIT FOR APPROVAL - Name: ${u.name} Phone: ${u.phone} Amount: GH₵ ${amt} Transaction ID: ${txn} - Please approve my wallet.`;
 window.open("https://wa.me/233547065660?text="+encodeURIComponent(msg));
 document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';
@@ -184,21 +221,32 @@ document.getElementById('adminBox').classList.remove('hidden');
 renderAdmin();
 }
 function renderAdmin(){
-let pend=getAllPending();
+let pend=getAllPending(); let users=getAllUsers();
+let allOrders=[]; users.forEach(u=>{u.orders.forEach(o=>{allOrders.push({customer:u.name,phone:u.phone,...o})})});
+allOrders.reverse();
+let sales = allOrders.filter(o=>o.status==='Processing').reduce((s,o)=>s+o.amount,0);
+document.getElementById('statSales').innerText='GH₵ '+sales.toFixed(2);
+document.getElementById('statOrders').innerText=allOrders.filter(o=>o.status==='Processing').length;
+document.getElementById('statUsers').innerText=users.length;
+document.getElementById('statPending').innerText=pend.filter(p=>p.status==='pending').length;
 let html='';
 if(pend.filter(p=>p.status==='pending').length===0) html='<p>No pending deposits.</p>';
 pend.forEach((p,i)=>{
 if(p.status==='pending') html+=`<div class="order"><b>${p.name} - ${p.phone}</b><br>Amount: GH₵ ${p.amount}<br>Txn: ${p.txn}<br>Date: ${p.date}<br><button class="btn btnY" onclick="approveDeposit(${i})">Approve - Add to Wallet</button><button class="btn" style="background:#c00" onclick="rejectDeposit(${i})">Reject</button></div>`;
 });
 document.getElementById('adminList').innerHTML=html;
+let oh=''; if(allOrders.length===0) oh='<p>No orders yet.</p>';
+allOrders.forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>Customer: ${o.customer} (${o.phone})<br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status}<br>Order: ${o.id}</div>`});
+document.getElementById('allOrdersList').innerHTML=oh;
+let uh=''; users.forEach(u=>{uh+=`<div class="order"><b>${u.name}</b> - ${u.phone}<br>Wallet: GH₵ ${u.balance.toFixed(2)} - Orders: ${u.orders.length}</div>`});
+document.getElementById('allUsersList').innerHTML=uh||'<p>No users yet.</p>';
 }
 function approveDeposit(i){
 let pend=getAllPending(); let p=pend[i];
 let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null');
 if(u){u.balance+=p.amount; let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Approved - Credited'; localStorage.setItem(key,JSON.stringify(u));}
 pend[i].status='approved'; savePending(pend);
-alert('Approved GH₵ '+p.amount+' for '+p.name);
-renderAdmin();
+alert('Approved GH₵ '+p.amount+' for '+p.name); renderAdmin();
 }
 function rejectDeposit(i){
 let pend=getAllPending(); let p=pend[i];
@@ -220,6 +268,38 @@ saveUser(u); updateWallet();
 let msg=`Hi Mr Falcon Data Hub, New Order ${orderId} - ${p[0]} for ${to} - GH₵ ${p[1]}. Paid from wallet. My name: ${u.name} Phone: ${u.phone}`;
 alert('Order placed! '+orderId+' - We will deliver shortly.');
 window.open("https://wa.me/233547065660?text="+encodeURIComponent(msg));
+}
+// --- MR FALCON AI CHAT BOT ---
+let chatOpened=false;
+function toggleChat(){
+let box=document.getElementById('chatBox');
+box.classList.toggle('hidden');
+if(!chatOpened){chatOpened=true; addBotMsg("Hello! I am Mr Falcon, your assistant. I can help you buy data, deposit, check prices, and navigate this site. What do you need today?");}
+}
+function quickAsk(q){document.getElementById('chatInput').value=q; sendChat();}
+function addBotMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgBot"><b>Mr Falcon:</b><br>${t}</div>`; d.scrollTop=d.scrollHeight;}
+function addUserMsg(t){let d=document.getElementById('chatMessages'); d.innerHTML+=`<div class="msg msgUser">${t}</div>`; d.scrollTop=d.scrollHeight;}
+function sendChat(){
+let inp=document.getElementById('chatInput'); let q=inp.value.trim(); if(!q) return; addUserMsg(q); inp.value='';
+setTimeout(()=>{addBotMsg(getBotReply(q.toLowerCase()))},400);
+}
+function getBotReply(q){
+if(q.includes('hi')||q.includes('hello')||q.includes('hey')) return "Hello! Welcome to Mr Falcon Data Hub. Do you want to buy MTN, Telecel, AirtelTigo, Ishare or Boosting? Tap the menu tabs at the top.";
+if(q.includes('how') && q.includes('buy')) return "To buy: 1. Login with your name, phone and PIN. 2. Deposit money to your wallet. 3. Choose a bundle, enter recipient number, tap Buy Now. It will deduct from your wallet and send order to us.";
+if(q.includes('deposit')||q.includes('wallet')||q.includes('top up')||q.includes('fund')) return "To deposit: Tap Deposit Money, send MoMo to 0547065660 - Seth Douglas Nattson, copy your Transaction ID from MoMo SMS, paste it here and tap Send for Approval. Admin will approve and your wallet will update.";
+if(q.includes('transaction')||q.includes('txn')||q.includes('approval')||q.includes('pending')) return "After you send MoMo, your deposit shows as Pending. Admin must approve it first before it appears in your wallet. This is for your safety. If it takes long, tap WhatsApp to message us with your Transaction ID.";
+if(q.includes('mtn') && q.includes('price')) return "MTN Prices: 1GB GH₵4.50, 2.5GB GH₵10, 5GB GH₵22, 10GB GH₵40, 15GB GH₵58, 30GB GH₵110. All Non-Expiry. Go to MTN Data tab to buy.";
+if(q.includes('telecel')) return "Telecel Prices: 2GB GH₵10, 5GB GH₵22, 10GB GH₵38, 20GB GH₵70. Tap Telecel tab to buy.";
+if(q.includes('airtel')||q.includes('at')) return "AirtelTigo Prices: 2GB GH₵10, 5GB GH₵20, 10GB GH₵36, 20GB GH₵65. Tap AirtelTigo tab.";
+if(q.includes('ishare')) return "Ishare Prices: 5GB GH₵20, 10GB GH₵35, 20GB GH₵65. Tap Ishare tab.";
+if(q.includes('boost')||q.includes('follow')||q.includes('tiktok')||q.includes('instagram')||q.includes('youtube')) return "Boosting: Instagram 1K Followers GH₵60, TikTok 1K Views GH₵15, TikTok 1K Likes GH₵25, YouTube 1K Views GH₵35, Facebook 1K Followers GH₵55. Go to Boosting tab, paste your link, Buy Now.";
+if(q.includes('price')||q.includes('cost')||q.includes('how much')) return "MTN starts from GH₵4.50. Telecel from GH₵10. Boosting from GH₵15. Tap the menu tabs to see full price list for each network.";
+if(q.includes('login')||q.includes('account')||q.includes('pin')||q.includes('password')) return "To login: Enter your Full Name, Phone Number and a 4-digit PIN. Use same phone + PIN next time to get your wallet back. If you forget PIN, message us on WhatsApp 0547065660.";
+if(q.includes('wrong')||q.includes('number')||q.includes('refund')||q.includes('not received')||q.includes('delay')) return "Sorry about that. Delivery can be slow sometimes. Please check your number is correct. If you used wrong number, we cannot refund. If correct and still not received, message us on WhatsApp with your Order ID and we will check.";
+if(q.includes('contact')||q.includes('whatsapp')||q.includes('human')||q.includes('support')||q.includes('admin')) return "You can chat with a human on WhatsApp: 0547065660 - Mr Falcon Data Hub. We reply fast.";
+if(q.includes('balance')) return "Your wallet balance is at the top in the yellow card. If you just deposited, check Pending - it needs Admin approval first.";
+if(q.includes('thank')) return "You are welcome! Thank you for choosing Mr Falcon Data Hub. Need anything else?";
+return "I can help with: How to buy, How to deposit, MTN / Telecel / AirtelTigo / Ishare prices, Boosting, Wallet and Transaction ID. Type one of those, or tap WhatsApp to talk to a human on 0547065660.";
 }
 if(currentUser) showMain();
 </script>
