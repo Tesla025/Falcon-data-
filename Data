@@ -24,7 +24,7 @@ input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8
 <p>Data Bundles & Social Media Boosting - Instant Delivery</p>
 </div>
 
-<div class="section">📶 MTN Data Bundles</div>
+<div class="section"> MTN Data Bundles</div>
 
 <div class="card">
 <h3>MTN 1GB - 1 Day</h3>
@@ -47,7 +47,7 @@ input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8
 <a class="btn" href="#" onclick="order('MTN 10GB - GHS 40', document.getElementById('num3').value)">Order on WhatsApp</a>
 </div>
 
-<div class="section">🚀 Social Media Boosting</div>
+<div class="section"> Social Media Boosting</div>
 
 <div class="card">
 <h3>Instagram 1,000 Followers</h3>
