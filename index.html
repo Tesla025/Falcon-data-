@@ -4,79 +4,75 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mr Falcon Data Hub</title>
 <style>
-*{box-sizing:border-box} body{font-family:Arial, sans-serif;background:#0B1120;color:white;margin:0;padding:0;padding-bottom:90px}
-.header{background:#0B1120;padding:14px 14px 8px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
-.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900}
-.logo span{color:#FFC107}
-.logo small{font-size:11px;background:#FFC107;color:#000;padding:2px 6px;border-radius:5px}
-.icons{display:flex;gap:12px;font-size:20px}
+*{box-sizing:border-box} body{font-family:Arial,sans-serif;background:#0B1120;color:white;margin:0;padding:0;padding-bottom:90px}
+.header{background:#0B1120;padding:14px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:22px;font-weight:900} .logo span{color:#FFC107}
 .hero{background:#FFC107;color:#000;margin:12px;border-radius:16px;padding:16px}
-.hero h2{margin:0;font-size:22px}
-.hero p{margin:4px 0;font-size:13px;color:#333}
-.heroRow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
-.pill{background:#000;color:#FFC107;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
-.pill2{background:rgba(0,0,0,0.15);color:#000;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
 .card{background:#151E32;margin:12px;padding:14px;border-radius:16px;border:1px solid #24304d}
 .card2{background:white;color:#000;margin:12px;padding:14px;border-radius:16px}
 .walletCard{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#000;margin:12px;padding:16px;border-radius:16px}
 .walletCard b{font-size:26px}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 12px;position:sticky;top:52px;background:#0B1120;z-index:5}
-.tab{white-space:nowrap;padding:9px 16px;border-radius:20px;background:#1A2540;color:white;border:none;font-weight:bold;cursor:pointer}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;background:#0B1120}
+.tab{white-space:nowrap;padding:11px 18px;border-radius:20px;background:#1A2540;color:white;border:none;font-weight:bold;cursor:pointer;font-size:15px}
 .tab.active{background:#FFC107;color:#000}
-.bundle{background:#1A2540;margin:10px 12px;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #2A3A5E}
-.bundle b{font-size:16px}
-.bundle small{color:#9AA8C7}
-.price{font-size:18px;font-weight:900;color:#FFC107;text-align:right}
+.bundle{background:#1A2540;margin:10px 12px;padding:14px;border-radius:14px;border:1px solid #2A3A5E}
+.bundle b{font-size:16px} .bundle small{color:#9AA8C7}
+.price{font-size:18px;font-weight:900;color:#FFC107}
 .btn{background:#25D366;color:white;border:none;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
-.btnY{background:#FFC107;color:#000}
-.btnD{background:#0a1e5c;color:white}
+.btnY{background:#FFC107;color:#000} .btnD{background:#0a1e5c;color:white} .btnBlack{background:#000;color:white}
 input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0B1120;color:white}
-input::placeholder{color:#888}
+input.light{background:white;color:black;border:1px solid #ddd}
 .hidden{display:none}
 .green{color:#22C55E;font-weight:bold;font-size:13px}
-.notice{background:#2A1A1A;border:1px solid #FF5A5A;margin:12px;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
-.notice b{color:#FF8A8A}
-.support{position:fixed;bottom:90px;right:12px;background:white;color:#000;padding:10px 14px;border-radius:20px;font-weight:bold;font-size:13px;box-shadow:0 4px 15px rgba(0,0,0,.4);z-index:20}
-.wa{position:fixed;bottom:85px;left:12px;background:#25D366;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;z-index:20}
+.orange{color:#FF8A00;font-weight:bold;font-size:13px}
+.notice{background:#2A1A1A;border:1px solid #FF5A5A;margin:12px;padding:12px;border-radius:12px;font-size:13px}
+.order{background:#0B1120;padding:10px;border-radius:10px;margin-top:8px;font-size:13px;color:white}
+.support{position:fixed;bottom:90px;right:12px;background:white;color:#000;padding:10px 14px;border-radius:20px;font-weight:bold;font-size:13px;z-index:20}
+.wa{position:fixed;bottom:85px;left:12px;background:#25D366;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold;z-index:20;color:white}
 .bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B1120;border-top:1px solid #24304d;display:flex;justify-content:space-around;padding:12px;font-size:13px;font-weight:bold}
-.bottomNav div{padding:8px 14px;border-radius:20px}
-.bottomNav .active{background:#FFC107;color:#000}
-.order{background:#0B1120;padding:10px;border-radius:10px;margin-top:8px;font-size:13px}
+.bottomNav div{padding:8px 14px;border-radius:20px;cursor:pointer} .bottomNav .active{background:#FFC107;color:#000}
 </style>
 </head>
 <body>
-<div class="header"><div class="logo">Mr Falcon <span>Data Hub</span> <small>GH</small></div><div class="icons"><span>🔔</span> <span>☰</span></div></div>
+<div class="header"><div class="logo">Mr Falcon <span>Data Hub</span></div><div>GH</div></div>
 
 <div id="authBox" class="card2">
 <h2 style="margin:0">Welcome to Mr Falcon Data Hub</h2><p style="color:#555;font-size:13px">Login to buy data and manage your wallet</p>
-<input id="userName" placeholder="Full Name" style="background:white;color:black">
-<input id="userPhone" placeholder="Phone Number e.g 0547065660" style="background:white;color:black">
-<input id="userPin" type="password" placeholder="Create 4-digit PIN" style="background:white;color:black">
+<input id="userName" class="light" placeholder="Full Name">
+<input id="userPhone" class="light" placeholder="Phone Number e.g 0547065660">
+<input id="userPin" type="password" class="light" placeholder="Create 4-digit PIN">
 <button class="btn btnD" onclick="login()">Login / Create Account</button>
-<p style="font-size:12px;color:#777">Your account is saved on your phone. Use same phone + PIN next time.</p>
+<button class="btn btnBlack" onclick="showAdminLogin()">Admin - Approve Deposits</button>
+<div id="adminLoginBox" class="hidden" style="margin-top:10px">
+<input id="adminPin" type="password" class="light" placeholder="Admin PIN">
+<button class="btn btnD" onclick="adminLogin()">Open Admin Panel</button>
+<p style="font-size:12px;color:#777">Admin PIN is 2026 - change it in code later. Only you know it.</p>
+</div>
+</div>
+
+<div id="adminBox" class="hidden">
+<div class="card"><h3>Admin Panel - Pending Deposits</h3><p style="font-size:13px;color:#9AA8C7">Approve here, then customer's wallet will be credited.</p><div id="adminList"></div><button class="btn btnBlack" onclick="logout()">Back to Login</button></div>
 </div>
 
 <div id="mainBox" class="hidden">
 <div class="walletCard">
 <div style="display:flex;justify-content:space-between"><span id="welcomeName">Hi, User</span><span id="welcomePhone"></span></div>
 <div style="margin-top:10px;font-size:13px">Wallet Balance</div><b id="balance">GH₵ 0.00</b><br>
+<div id="pendingInfo" style="background:white;padding:8px;border-radius:8px;margin-top:8px;font-size:13px"></div>
 <button class="btn btnD" onclick="showDeposit()">+ Deposit Money</button>
-<button class="btn" style="background:#000" onclick="logout()">Logout</button>
+<button class="btn btnBlack" onclick="logout()">Logout</button>
 <div id="depositBox" class="hidden" style="background:white;color:#000;padding:12px;border-radius:12px;margin-top:10px">
 <b>Deposit - MTN MoMo</b><br>Send to: <b>0547065660</b><br>Name: <b>Seth Douglas Nattson</b><br><br>
-<input id="depAmount" type="number" placeholder="Amount e.g 50" style="background:white;color:black;border:1px solid #ddd">
-<input id="depTxn" placeholder="MoMo Transaction ID" style="background:white;color:black;border:1px solid #ddd">
-<button class="btn btnD" onclick="claimDeposit()">Claim Deposit - I Have Sent</button>
-<p style="font-size:12px;color:#555">Copy Transaction ID from your MoMo SMS and paste here.</p>
+<input id="depAmount" type="number" class="light" placeholder="Amount e.g 50">
+<input id="depTxn" class="light" placeholder="MoMo Transaction ID">
+<button class="btn btnD" onclick="claimDeposit()">Send for Approval</button>
+<p style="font-size:12px;color:#555">Step 1: Send MoMo. Step 2: Enter Transaction ID. Step 3: Wait for Admin to approve. It will then show in your wallet.</p>
 </div>
 <div id="myOrders"></div>
 </div>
 
-<div class="hero"><h2>MTN Data Bundles</h2><p>Non-Expiry - Auto Delivery</p><div class="heroRow"><span class="pill">GH₵ 5.06 - Starting</span><span class="pill2">In Stock</span><span class="pill2">How to buy</span></div></div>
-
-<div class="card" style="display:flex;gap:12px;align-items:center"><div style="font-size:26px;background:#2A3A5E;padding:10px;border-radius:10px">Q</div><div><b>Verify a number first</b><br><span style="font-size:13px;color:#9AA8C7">New line? Check it can be served before you buy.</span></div></div>
-
-<div class="notice"><b>MTN slow today (few hrs) - all orders queued and will deliver. Failures auto-refunded.</b><br><br>By placing an order you accept these conditions.</div>
+<div class="hero"><h2>MTN Data Bundles</h2><p>Non-Expiry - Auto Delivery</p></div>
+<div class="notice"><b>MTN slow today - all orders queued and will deliver. Failures auto-refunded.</b></div>
 
 <div class="tabs">
 <button class="tab active" onclick="showTab('mtn',this)">MTN Data</button>
@@ -91,29 +87,30 @@ input::placeholder{color:#888}
 <div id="airtel" class="hidden"></div>
 <div id="ishare" class="hidden"></div>
 <div id="boost" class="hidden"></div>
-
-<div class="notice" style="border-color:#555;background:#151E32">Delivery times vary. No refunds for wrong numbers.</div>
 </div>
 
 <a href="https://wa.me/233547065660" style="text-decoration:none"><div class="wa">W</div></a>
 <div class="support">Mr Falcon support is here!</div>
-<div class="bottomNav"><div class="active">Data Bundles</div><div>MTN MashUp</div><div>Orders</div></div>
+<div class="bottomNav"><div class="active" onclick="showTab('mtn',document.querySelector('.tab'))">Data Bundles</div><div onclick="showTab('boost',document.querySelectorAll('.tab')[4])">Boosting</div><div onclick="document.getElementById('depositBox').classList.remove('hidden'); window.scrollTo(0,0)">Deposit</div></div>
 
 <script>
 let products = {
-mtn:[["MTN 1GB - 1 Day",4.5,"Non-Expiry"],["MTN 2.5GB - 3 Days",10,"Non-Expiry"],["MTN 5GB - 30 Days",22,"Non-Expiry"],["MTN 10GB - 30 Days",40,"Non-Expiry"],["MTN 15GB - 30 Days",58,"Non-Expiry"],["MTN 30GB - 30 Days",110,"Non-Expiry"]],
-telecel:[["Telecel 2GB - 30 Days",10,"Non-Expiry"],["Telecel 5GB - 30 Days",22,"Non-Expiry"],["Telecel 10GB - 30 Days",38,"Non-Expiry"],["Telecel 20GB - 30 Days",70,"Non-Expiry"]],
-airtel:[["AirtelTigo 2GB - 30 Days",10,"Non-Expiry"],["AirtelTigo 5GB - 30 Days",20,"Non-Expiry"],["AirtelTigo 10GB - 30 Days",36,"Non-Expiry"],["AirtelTigo 20GB - 30 Days",65,"Non-Expiry"]],
-ishare:[["Ishare 5GB - 30 Days",20,"Non-Expiry"],["Ishare 10GB - 30 Days",35,"Non-Expiry"],["Ishare 20GB - 30 Days",65,"Non-Expiry"]],
-boost:[["Instagram 1,000 Followers",60,"Fast Delivery"],["Instagram 5,000 Followers",280,"Fast Delivery"],["TikTok 1,000 Views",15,"Fast Delivery"],["TikTok 1,000 Likes",25,"Fast Delivery"],["YouTube 1,000 Views",35,"Fast Delivery"],["Facebook 1,000 Followers",55,"Fast Delivery"]]
+mtn:[["MTN 1GB - 1 Day",4.5],["MTN 2.5GB - 3 Days",10],["MTN 5GB - 30 Days",22],["MTN 10GB - 30 Days",40],["MTN 15GB - 30 Days",58],["MTN 30GB - 30 Days",110]],
+telecel:[["Telecel 2GB - 30 Days",10],["Telecel 5GB - 30 Days",22],["Telecel 10GB - 30 Days",38],["Telecel 20GB - 30 Days",70]],
+airtel:[["AirtelTigo 2GB - 30 Days",10],["AirtelTigo 5GB - 30 Days",20],["AirtelTigo 10GB - 30 Days",36],["AirtelTigo 20GB - 30 Days",65]],
+ishare:[["Ishare 5GB - 30 Days",20],["Ishare 10GB - 30 Days",35],["Ishare 20GB - 30 Days",65]],
+boost:[["Instagram 1,000 Followers",60],["Instagram 5,000 Followers",280],["TikTok 1,000 Views",15],["TikTok 1,000 Likes",25],["YouTube 1,000 Views",35],["Facebook 1,000 Followers",55]]
 };
 let currentUser = localStorage.getItem('mf_user');
+let ADMIN_PIN = "2026";
+function getAllPending(){return JSON.parse(localStorage.getItem('mf_pending')||'[]')}
+function savePending(p){localStorage.setItem('mf_pending',JSON.stringify(p))}
 function renderProducts(){
 for(let cat in products){
 let html='';
 products[cat].forEach((p,i)=>{
 let isBoost = cat==='boost';
-html+=`<div class="bundle"><div><b>${p[0]}</b><br><small>${p[2]}</small><br><span class="green">In Stock</span><br><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link':'Enter Recipient Number'}" style="margin-top:8px"><button class="btn btnY" onclick="buyNow('${cat}',${i})">Buy Now</button></div><div class="price">GH₵ ${p[1].toFixed(2)}</div></div>`;
+html+=`<div class="bundle"><b>${p[0]}</b><br><small>Non-Expiry</small><br><span class="green">In Stock</span><div class="price">GH₵ ${p[1].toFixed(2)}</div><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link':'Enter Recipient Number'}"><button class="btn btnY" onclick="buyNow('${cat}',${i})">Buy Now</button></div>`;
 });
 document.getElementById(cat).innerHTML=html;
 }
@@ -135,6 +132,7 @@ showMain();
 function showMain(){
 let u=getUser(); if(!u) return;
 document.getElementById('authBox').classList.add('hidden');
+document.getElementById('adminBox').classList.add('hidden');
 document.getElementById('mainBox').classList.remove('hidden');
 document.getElementById('welcomeName').innerText='Hi, '+u.name;
 document.getElementById('welcomePhone').innerText=u.phone;
@@ -143,13 +141,21 @@ updateWallet(); renderProducts();
 function logout(){localStorage.removeItem('mf_user'); location.reload()}
 function updateWallet(){
 let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2);
+let pend = getAllPending().filter(p=>p.phone===u.phone && p.status==='pending');
+let pi=document.getElementById('pendingInfo');
+if(pend.length>0){let total=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+total.toFixed(2)+'</b> - Waiting for Admin to approve. Transaction: '+pend.map(p=>p.txn).join(', ');}
+else pi.innerHTML='No pending deposit. Deposit to top up.';
 let oh=''; if(u.orders.length>0){oh='<h3>My Orders</h3>'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status} - ${o.id}</div>`});}
 document.getElementById('myOrders').innerHTML=oh;
 }
 function showTab(id,btn){
 ['mtn','telecel','airtel','ishare','boost'].forEach(c=>document.getElementById(c).classList.add('hidden'));
 document.getElementById(id).classList.remove('hidden');
-document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); btn.classList.add('active');
+document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+if(btn) btn.classList.add('active');
+let tabs=document.querySelectorAll('.tab');
+let map={mtn:0,telecel:1,airtel:2,ishare:3,boost:4};
+if(tabs[map[id]]) tabs[map[id]].classList.add('active');
 }
 function showDeposit(){document.getElementById('depositBox').classList.toggle('hidden')}
 function claimDeposit(){
@@ -157,11 +163,48 @@ let amt=parseFloat(document.getElementById('depAmount').value);
 let txn=document.getElementById('depTxn').value.trim();
 if(!amt||amt<1){alert('Enter amount');return}
 if(!txn||txn.length<5){alert('Enter correct MoMo Transaction ID');return}
+let pend=getAllPending();
+if(pend.find(p=>p.txn===txn)){alert('This Transaction ID already used');return}
 let u=getUser();
-if(u.orders.find(o=>o.txn===txn)){alert('This Transaction ID already used');return}
-u.balance+=amt; u.orders.push({id:'DEP'+Date.now(),item:'Wallet Deposit GH₵ '+amt,to:u.phone,amount:amt,status:'Credited',txn:txn}); saveUser(u); updateWallet();
-alert('Success! GH₵ '+amt+' added to wallet. Transaction: '+txn);
+pend.push({phone:u.phone,name:u.name,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()});
+savePending(pend);
+u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt+' - PENDING',to:u.phone,amount:amt,status:'Pending Approval',txn:txn}); saveUser(u); updateWallet();
+alert('Sent for approval! Admin will check your MoMo Transaction '+txn+' and approve. Your wallet will update after approval.');
+let msg=`Hi Mr Falcon Data Hub, DEPOSIT FOR APPROVAL - Name: ${u.name} Phone: ${u.phone} Amount: GH₵ ${amt} Transaction ID: ${txn} - Please approve my wallet.`;
+window.open("https://wa.me/233547065660?text="+encodeURIComponent(msg));
 document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';
+}
+function showAdminLogin(){document.getElementById('adminLoginBox').classList.toggle('hidden')}
+function adminLogin(){
+let pin=document.getElementById('adminPin').value.trim();
+if(pin!==ADMIN_PIN){alert('Wrong Admin PIN');return}
+document.getElementById('authBox').classList.add('hidden');
+document.getElementById('mainBox').classList.add('hidden');
+document.getElementById('adminBox').classList.remove('hidden');
+renderAdmin();
+}
+function renderAdmin(){
+let pend=getAllPending();
+let html='';
+if(pend.filter(p=>p.status==='pending').length===0) html='<p>No pending deposits.</p>';
+pend.forEach((p,i)=>{
+if(p.status==='pending') html+=`<div class="order"><b>${p.name} - ${p.phone}</b><br>Amount: GH₵ ${p.amount}<br>Txn: ${p.txn}<br>Date: ${p.date}<br><button class="btn btnY" onclick="approveDeposit(${i})">Approve - Add to Wallet</button><button class="btn" style="background:#c00" onclick="rejectDeposit(${i})">Reject</button></div>`;
+});
+document.getElementById('adminList').innerHTML=html;
+}
+function approveDeposit(i){
+let pend=getAllPending(); let p=pend[i];
+let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null');
+if(u){u.balance+=p.amount; let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Approved - Credited'; localStorage.setItem(key,JSON.stringify(u));}
+pend[i].status='approved'; savePending(pend);
+alert('Approved GH₵ '+p.amount+' for '+p.name);
+renderAdmin();
+}
+function rejectDeposit(i){
+let pend=getAllPending(); let p=pend[i];
+let key='mf_user_'+p.phone; let u=JSON.parse(localStorage.getItem(key)||'null');
+if(u){let o=u.orders.find(o=>o.txn===p.txn); if(o) o.status='Rejected'; localStorage.setItem(key,JSON.stringify(u));}
+pend[i].status='rejected'; savePending(pend); renderAdmin();
 }
 function buyNow(cat,i){
 let p=products[cat][i];
