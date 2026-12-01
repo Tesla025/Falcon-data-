@@ -2,57 +2,81 @@
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mr Falcon Data Hub - Data & Boosting</title>
+<title>Mr Falcon Data Hub</title>
 <style>
-body{font-family:Arial;background:#f5f7ff;margin:0;padding:0}
-.header{background:#0a1e5c;color:white;padding:18px;text-align:center}
-.header h1{margin:0;font-size:26px}
-.header p{color:#00e5ff;margin:5px 0}
-.topbar{background:white;padding:10px;display:flex;gap:8px;justify-content:space-between;align-items:center;box-shadow:0 2px 5px #ddd}
-.wallet{background:#eef2ff;padding:10px;border-radius:8px;text-align:center}
-.wallet b{font-size:20px;color:#0a1e5c}
-.tabs{display:flex;overflow-x:auto;gap:6px;padding:10px;background:white;position:sticky;top:0}
-.tab{white-space:nowrap;padding:9px 14px;border:1px solid #0a1e5c;border-radius:20px;background:white;cursor:pointer;font-weight:bold}
-.tab.active{background:#0a1e5c;color:white}
-.card{background:white;margin:10px;padding:14px;border-radius:12px;box-shadow:0 2px 8px #ddd}
-.price{color:#0a1e5c;font-size:20px;font-weight:bold}
-.btn{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:10px;border:none;width:100%;cursor:pointer}
-.btn2{background:#0a1e5c}
-.btn3{background:#ff9500}
-input,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+*{box-sizing:border-box} body{font-family:Arial, sans-serif;background:#0B1120;color:white;margin:0;padding:0;padding-bottom:90px}
+.header{background:#0B1120;padding:14px 14px 8px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:10}
+.logo{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:900}
+.logo span{color:#FFC107}
+.logo small{font-size:11px;background:#FFC107;color:#000;padding:2px 6px;border-radius:5px}
+.icons{display:flex;gap:12px;font-size:20px}
+.hero{background:#FFC107;color:#000;margin:12px;border-radius:16px;padding:16px}
+.hero h2{margin:0;font-size:22px}
+.hero p{margin:4px 0;font-size:13px;color:#333}
+.heroRow{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.pill{background:#000;color:#FFC107;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.pill2{background:rgba(0,0,0,0.15);color:#000;padding:6px 12px;border-radius:20px;font-size:13px;font-weight:bold}
+.card{background:#151E32;margin:12px;padding:14px;border-radius:16px;border:1px solid #24304d}
+.card2{background:white;color:#000;margin:12px;padding:14px;border-radius:16px}
+.walletCard{background:linear-gradient(135deg,#FFC107,#FF8A00);color:#000;margin:12px;padding:16px;border-radius:16px}
+.walletCard b{font-size:26px}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 12px;position:sticky;top:52px;background:#0B1120;z-index:5}
+.tab{white-space:nowrap;padding:9px 16px;border-radius:20px;background:#1A2540;color:white;border:none;font-weight:bold;cursor:pointer}
+.tab.active{background:#FFC107;color:#000}
+.bundle{background:#1A2540;margin:10px 12px;padding:14px;border-radius:14px;display:flex;justify-content:space-between;align-items:center;border:1px solid #2A3A5E}
+.bundle b{font-size:16px}
+.bundle small{color:#9AA8C7}
+.price{font-size:18px;font-weight:900;color:#FFC107;text-align:right}
+.btn{background:#25D366;color:white;border:none;width:100%;padding:13px;border-radius:10px;font-weight:bold;font-size:15px;cursor:pointer;margin-top:8px}
+.btnY{background:#FFC107;color:#000}
+.btnD{background:#0a1e5c;color:white}
+input{width:100%;padding:12px;margin:6px 0;border-radius:10px;border:1px solid #333;background:#0B1120;color:white}
+input::placeholder{color:#888}
 .hidden{display:none}
-.small{font-size:13px;color:#555}
-.paybox{background:#fff3cd;padding:12px;border-radius:8px;border:1px solid #ffc107;margin:10px 0}
-.order{background:#e8f5e9;padding:10px;border-radius:8px;margin-top:8px}
+.green{color:#22C55E;font-weight:bold;font-size:13px}
+.notice{background:#2A1A1A;border:1px solid #FF5A5A;margin:12px;padding:12px;border-radius:12px;font-size:13px;line-height:1.5}
+.notice b{color:#FF8A8A}
+.support{position:fixed;bottom:90px;right:12px;background:white;color:#000;padding:10px 14px;border-radius:20px;font-weight:bold;font-size:13px;box-shadow:0 4px 15px rgba(0,0,0,.4);z-index:20}
+.wa{position:fixed;bottom:85px;left:12px;background:#25D366;width:55px;height:55px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:28px;font-weight:bold;z-index:20}
+.bottomNav{position:fixed;bottom:0;left:0;right:0;background:#0B1120;border-top:1px solid #24304d;display:flex;justify-content:space-around;padding:12px;font-size:13px;font-weight:bold}
+.bottomNav div{padding:8px 14px;border-radius:20px}
+.bottomNav .active{background:#FFC107;color:#000}
+.order{background:#0B1120;padding:10px;border-radius:10px;margin-top:8px;font-size:13px}
 </style>
 </head>
 <body>
-<div class="header"><h1>Mr Falcon Data Hub</h1><p>Data Bundles & Social Media Boosting</p><p style="font-size:13px;color:white">Pay to: 0547065660 - Seth Douglas Nattson</p></div>
+<div class="header"><div class="logo">Mr Falcon <span>Data Hub</span> <small>GH</small></div><div class="icons"><span>🔔</span> <span>☰</span></div></div>
 
-<div id="authBox" class="card">
-<h3>Login / Create Account</h3>
-<input id="userName" placeholder="Full Name">
-<input id="userPhone" placeholder="Phone Number e.g 0547065660">
-<input id="userPin" type="password" placeholder="Create 4-digit PIN">
-<button class="btn btn2" onclick="login()">Login / Register</button>
-<p class="small">Your account and wallet are saved on your phone. Use same phone + PIN to login again.</p>
+<div id="authBox" class="card2">
+<h2 style="margin:0">Welcome to Mr Falcon Data Hub</h2><p style="color:#555;font-size:13px">Login to buy data and manage your wallet</p>
+<input id="userName" placeholder="Full Name" style="background:white;color:black">
+<input id="userPhone" placeholder="Phone Number e.g 0547065660" style="background:white;color:black">
+<input id="userPin" type="password" placeholder="Create 4-digit PIN" style="background:white;color:black">
+<button class="btn btnD" onclick="login()">Login / Create Account</button>
+<p style="font-size:12px;color:#777">Your account is saved on your phone. Use same phone + PIN next time.</p>
 </div>
 
 <div id="mainBox" class="hidden">
-<div class="topbar"><div><span id="welcomeName"></span><br><span class="small" id="welcomePhone"></span></div><button onclick="logout()" style="padding:8px;border-radius:8px">Logout</button></div>
-
-<div class="wallet">
-Wallet Balance<br><b id="balance">GH₵ 0.00</b><br>
-<button class="btn btn3" onclick="showDeposit()">Deposit Money</button>
-<div id="depositBox" class="hidden">
-<div class="paybox"><b>Step 1: Send Money</b><br>Send to MTN MoMo: <b>0547065660</b><br>Name: <b>Seth Douglas Nattson</b><br>Enter amount below, send it, then copy your Transaction ID from MoMo SMS.</div>
-<input id="depAmount" type="number" placeholder="Amount to deposit e.g 50">
-<input id="depTxn" placeholder="Enter MoMo Transaction ID e.g 1234567890">
-<button class="btn btn2" onclick="claimDeposit()">Claim Deposit - I Have Sent</button>
-<p class="small">Your deposit is added instantly after you enter a Transaction ID. Please keep your MoMo SMS for verification.</p>
+<div class="walletCard">
+<div style="display:flex;justify-content:space-between"><span id="welcomeName">Hi, User</span><span id="welcomePhone"></span></div>
+<div style="margin-top:10px;font-size:13px">Wallet Balance</div><b id="balance">GH₵ 0.00</b><br>
+<button class="btn btnD" onclick="showDeposit()">+ Deposit Money</button>
+<button class="btn" style="background:#000" onclick="logout()">Logout</button>
+<div id="depositBox" class="hidden" style="background:white;color:#000;padding:12px;border-radius:12px;margin-top:10px">
+<b>Deposit - MTN MoMo</b><br>Send to: <b>0547065660</b><br>Name: <b>Seth Douglas Nattson</b><br><br>
+<input id="depAmount" type="number" placeholder="Amount e.g 50" style="background:white;color:black;border:1px solid #ddd">
+<input id="depTxn" placeholder="MoMo Transaction ID" style="background:white;color:black;border:1px solid #ddd">
+<button class="btn btnD" onclick="claimDeposit()">Claim Deposit - I Have Sent</button>
+<p style="font-size:12px;color:#555">Copy Transaction ID from your MoMo SMS and paste here.</p>
 </div>
 <div id="myOrders"></div>
 </div>
+
+<div class="hero"><h2>MTN Data Bundles</h2><p>Non-Expiry - Auto Delivery</p><div class="heroRow"><span class="pill">GH₵ 5.06 - Starting</span><span class="pill2">In Stock</span><span class="pill2">How to buy</span></div></div>
+
+<div class="card" style="display:flex;gap:12px;align-items:center"><div style="font-size:26px;background:#2A3A5E;padding:10px;border-radius:10px">Q</div><div><b>Verify a number first</b><br><span style="font-size:13px;color:#9AA8C7">New line? Check it can be served before you buy.</span></div></div>
+
+<div class="notice"><b>MTN slow today (few hrs) - all orders queued and will deliver. Failures auto-refunded.</b><br><br>By placing an order you accept these conditions.</div>
 
 <div class="tabs">
 <button class="tab active" onclick="showTab('mtn',this)">MTN Data</button>
@@ -67,15 +91,21 @@ Wallet Balance<br><b id="balance">GH₵ 0.00</b><br>
 <div id="airtel" class="hidden"></div>
 <div id="ishare" class="hidden"></div>
 <div id="boost" class="hidden"></div>
+
+<div class="notice" style="border-color:#555;background:#151E32">Delivery times vary. No refunds for wrong numbers.</div>
 </div>
+
+<a href="https://wa.me/233547065660" style="text-decoration:none"><div class="wa">W</div></a>
+<div class="support">Mr Falcon support is here!</div>
+<div class="bottomNav"><div class="active">Data Bundles</div><div>MTN MashUp</div><div>Orders</div></div>
 
 <script>
 let products = {
-mtn:[["MTN 1GB - 1 Day",4.5],["MTN 2.5GB - 3 Days",10],["MTN 5GB - 30 Days",22],["MTN 10GB - 30 Days",40],["MTN 15GB - 30 Days",58],["MTN 30GB - 30 Days",110]],
-telecel:[["Telecel 2GB - 30 Days",10],["Telecel 5GB - 30 Days",22],["Telecel 10GB - 30 Days",38],["Telecel 20GB - 30 Days",70]],
-airtel:[["AirtelTigo 2GB - 30 Days",10],["AirtelTigo 5GB - 30 Days",20],["AirtelTigo 10GB - 30 Days",36],["AirtelTigo 20GB - 30 Days",65]],
-ishare:[["Ishare 5GB - 30 Days",20],["Ishare 10GB - 30 Days",35],["Ishare 20GB - 30 Days",65]],
-boost:[["Instagram 1,000 Followers",60],["Instagram 5,000 Followers",280],["TikTok 1,000 Views",15],["TikTok 1,000 Likes",25],["YouTube 1,000 Views",35],["Facebook 1,000 Followers",55]]
+mtn:[["MTN 1GB - 1 Day",4.5,"Non-Expiry"],["MTN 2.5GB - 3 Days",10,"Non-Expiry"],["MTN 5GB - 30 Days",22,"Non-Expiry"],["MTN 10GB - 30 Days",40,"Non-Expiry"],["MTN 15GB - 30 Days",58,"Non-Expiry"],["MTN 30GB - 30 Days",110,"Non-Expiry"]],
+telecel:[["Telecel 2GB - 30 Days",10,"Non-Expiry"],["Telecel 5GB - 30 Days",22,"Non-Expiry"],["Telecel 10GB - 30 Days",38,"Non-Expiry"],["Telecel 20GB - 30 Days",70,"Non-Expiry"]],
+airtel:[["AirtelTigo 2GB - 30 Days",10,"Non-Expiry"],["AirtelTigo 5GB - 30 Days",20,"Non-Expiry"],["AirtelTigo 10GB - 30 Days",36,"Non-Expiry"],["AirtelTigo 20GB - 30 Days",65,"Non-Expiry"]],
+ishare:[["Ishare 5GB - 30 Days",20,"Non-Expiry"],["Ishare 10GB - 30 Days",35,"Non-Expiry"],["Ishare 20GB - 30 Days",65,"Non-Expiry"]],
+boost:[["Instagram 1,000 Followers",60,"Fast Delivery"],["Instagram 5,000 Followers",280,"Fast Delivery"],["TikTok 1,000 Views",15,"Fast Delivery"],["TikTok 1,000 Likes",25,"Fast Delivery"],["YouTube 1,000 Views",35,"Fast Delivery"],["Facebook 1,000 Followers",55,"Fast Delivery"]]
 };
 let currentUser = localStorage.getItem('mf_user');
 function renderProducts(){
@@ -83,7 +113,7 @@ for(let cat in products){
 let html='';
 products[cat].forEach((p,i)=>{
 let isBoost = cat==='boost';
-html+=`<div class="card"><h3>${p[0]}</h3><p class="price">GH₵ ${p[1].toFixed(2)}</p><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link (Instagram/TikTok/YouTube)':'Enter Recipient Number'}"><button class="btn ${isBoost?'btn2':''}" onclick="buyNow('${cat}',${i})">Buy Now - Pay From Wallet</button></div>`;
+html+=`<div class="bundle"><div><b>${p[0]}</b><br><small>${p[2]}</small><br><span class="green">In Stock</span><br><input id="in-${cat}-${i}" placeholder="${isBoost?'Paste Link':'Enter Recipient Number'}" style="margin-top:8px"><button class="btn btnY" onclick="buyNow('${cat}',${i})">Buy Now</button></div><div class="price">GH₵ ${p[1].toFixed(2)}</div></div>`;
 });
 document.getElementById(cat).innerHTML=html;
 }
@@ -108,14 +138,12 @@ document.getElementById('authBox').classList.add('hidden');
 document.getElementById('mainBox').classList.remove('hidden');
 document.getElementById('welcomeName').innerText='Hi, '+u.name;
 document.getElementById('welcomePhone').innerText=u.phone;
-updateWallet();
-renderProducts();
+updateWallet(); renderProducts();
 }
 function logout(){localStorage.removeItem('mf_user'); location.reload()}
 function updateWallet(){
 let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2);
-let oh='<h3>My Orders</h3>'; if(u.orders.length===0) oh+='<p class="small">No orders yet.</p>';
-u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount}<br>Status: ${o.status} - Order ${o.id}</div>`});
+let oh=''; if(u.orders.length>0){oh='<h3>My Orders</h3>'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="order"><b>${o.item}</b><br>To: ${o.to}<br>Amount: GH₵ ${o.amount} - ${o.status} - ${o.id}</div>`});}
 document.getElementById('myOrders').innerHTML=oh;
 }
 function showTab(id,btn){
