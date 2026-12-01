@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NovaLink - Data & Boosting</title>
+<style>
+body{font-family:Arial;background:#f5f7ff;margin:0;padding:0}
+.header{background:#0a1e5c;color:white;padding:20px;text-align:center}
+.header h1{margin:0;font-size:28px}
+.header p{color:#00e5ff}
+.card{background:white;margin:12px;padding:16px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.price{color:#0a1e5c;font-size:22px;font-weight:bold}
+.btn{display:block;background:#25D366;color:white;text-align:center;padding:12px;border-radius:8px;text-decoration:none;font-weight:bold;margin-top:10px}
+.btn2{background:#0a1e5c}
+.section{padding:5px 12px;font-weight:bold;font-size:18px}
+input{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box}
+</style>
+</head>
+<body>
+<div class="header"><h1>NovaLink</h1><p>Data Bundles & Social Media Boosting - Instant Delivery</p></div>
+<div class="section">MTN Data Bundles</div>
+<div class="card"><h3>MTN 1GB - 1 Day</h3><p class="price">GH₵4.50</p><input id="n1" placeholder="Enter MTN Number"><a class="btn" href="#" onclick="order('MTN 1GB - GHS 4.50',document.getElementById('n1').value)">Order on WhatsApp</a></div>
+<div class="card"><h3>MTN 5GB - 30 Days</h3><p class="price">GH₵22.00</p><input id="n2" placeholder="Enter MTN Number"><a class="btn" href="#" onclick="order('MTN 5GB - GHS 22',document.getElementById('n2').value)">Order on WhatsApp</a></div>
+<div class="card"><h3>MTN 10GB - 30 Days</h3><p class="price">GH₵40.00</p><input id="n3" placeholder="Enter MTN Number"><a class="btn" href="#" onclick="order('MTN 10GB - GHS 40',document.getElementById('n3').value)">Order on WhatsApp</a></div>
+<div class="section">Social Media Boosting</div>
+<div class="card"><h3>Instagram 1,000 Followers</h3><p class="price">GH₵60.00</p><input id="l1" placeholder="Paste Instagram Link"><a class="btn btn2" href="#" onclick="orderBoost('Instagram 1000 Followers - GHS 60',document.getElementById('l1').value)">Order on WhatsApp</a></div>
+<div class="card"><h3>TikTok 1,000 Views</h3><p class="price">GH₵15.00</p><input id="l2" placeholder="Paste TikTok Link"><a class="btn btn2" href="#" onclick="orderBoost('TikTok 1000 Views - GHS 15',document.getElementById('l2').value)">Order on WhatsApp</a></div>
+<div style="text-align:center;padding:20px"><p>Pay with MTN MoMo: <b>0547065660 - NovaLink</b></p><p>Send screenshot after payment on WhatsApp</p></div>
+<script>
+function order(p,n){window.open("https://wa.me/233547065660?text="+encodeURIComponent("Hi NovaLink, I want "+p+" for number: "+n))}
+function orderBoost(p,l){window.open("https://wa.me/233547065660?text="+encodeURIComponent("Hi NovaLink, I want "+p+" for link: "+l))}
+</script>
+</body>
+</html>
