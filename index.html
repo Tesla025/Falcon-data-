@@ -440,34 +440,17 @@ function approveDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_
 function rejectDeposit(i){let pend=getAllPending(); pend[i].status='rejected'; savePending(pend); renderAdmin();}
 function showSuccess(order){document.getElementById('successPackage').innerText=order.item; document.getElementById('successTo').innerText=order.to; document.getElementById('successAmount').innerText='GH₵ '+order.amount; document.getElementById('successOrderId').innerText=order.id; document.getElementById('successStatus').innerHTML=statusBadge(order.status); document.getElementById('successDelivery').innerText=settings.delivery==='Fast'?'Fast - 1-5 mins':settings.delivery==='Slow'?'Slow - 15-30 mins':'Smooth - 5-15 mins'; document.getElementById('successOverlay').classList.add('show');}
 function closeSuccess(){document.getElementById('successOverlay').classList.remove('show'); menuGo('home');}
-async function buyNow(cat, i){
-  let p = products[cat][i];
-  let to = document.getElementById(`in-${cat}-${i}`).value.trim();
-  if(!to){ alert('Enter number'); return; }
-
-  // Get GB number from name like "5GB" or "10 GB"
-  let capacity = String(p.name).replace(/[^0-9.]/g, "");
-
-  let btn = event.target;
-  btn.textContent = "Processing...";
-
-  try {
-    let res = await fetch("https://mrfalcon-api-2.onrender.com/buy-data", {
-      method: "POST",
-      headers: {"Content-Type":"application/json"},
-      body: JSON.stringify({ network: cat, capacity: capacity, phone: to })
-    });
-    let data = await res.json();
-
-    if(data.status === "success"){
-      showSuccess({ item: cat + " " + p.name, to: to, amount: p.price });
-    } else {
-      alert("Failed: " + (data.message || JSON.stringify(data)));
-      btn.textContent = "Buy Now";
-    }
-  } catch(e){
-    alert("Network error: " + e.message);
-    btn.textContent = "Buy Now";
+async function buyNow(cat,i){
+  let p=products[cat][i];
+  let to=document.getElementById(`in-${cat}-${i}`).value.trim();
+  if(!to){alert('Enter recipient number first');return}
+  let res = await fetch(API + "/buy-data", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({network:cat, capacity: String(p.name).replace(/[^0-9.]/g,""), phone:to, customer: currentUser})});
+  let data = await res.json();
+  if(data.status === 'success'){
+    alert('Purchase Complete! Order '+data.order_id);
+    updateWallet();
+  } else {
+    alert('Failed: '+data.message);
   }
 }
 function makeDraggable(el){let isDragging=false,sx,sy,sl,st; el.addEventListener('pointerdown',(e)=>{isDragging=true;sx=e.clientX;sy=e.clientY;let r=el.getBoundingClientRect();sl=r.left;st=r.top;el.setPointerCapture(e.pointerId);}); el.addEventListener('pointermove',(e)=>{if(!isDragging) return; el.style.left=(sl+e.clientX-sx)+'px'; el.style.top=(st+e.clientY-sy)+'px'; el.style.right='auto'; el.style.bottom='auto';}); el.addEventListener('pointerup',()=>{isDragging=false;});}
