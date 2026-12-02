@@ -473,7 +473,41 @@ async function approveDeposit(id) {
         console.error(error);
     }
 }
-function rejectDeposit(i){let pend=getAllPending(); pend[i].status='rejected'; savePending(pend); renderAdmin();}
+async function rejectDeposit(id) {
+    const token = sessionStorage.getItem('mf_admin_token') ||
+        prompt('Enter admin security token:');
+
+    if (!token) return;
+
+    sessionStorage.setItem('mf_admin_token', token);
+
+    try {
+        const response = await fetch(
+            'https://mrfalcon-api-2.onrender.com/admin/deposits/' +
+            encodeURIComponent(id) + '/reject',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-admin-token': token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== 'success') {
+            alert(data.message || 'Rejection failed');
+            return;
+        }
+
+        alert('Deposit rejected.');
+        renderAdmin();
+
+    } catch (error) {
+        alert('Server connection failed.');
+    }
+}
 function showSuccess(order){document.getElementById('successPackage').innerText=order.item; document.getElementById('successTo').innerText=order.to; document.getElementById('successAmount').innerText='GH₵ '+order.amount; document.getElementById('successOrderId').innerText=order.id; document.getElementById('successStatus').innerHTML=statusBadge(order.status); document.getElementById('successDelivery').innerText=settings.delivery==='Fast'?'Fast - 1-5 mins':settings.delivery==='Slow'?'Slow - 15-30 mins':'Smooth - 5-15 mins'; document.getElementById('successOverlay').classList.add('show');}
 function closeSuccess(){document.getElementById('successOverlay').classList.remove('show'); menuGo('home');}
 async function buyNow(cat, i){
