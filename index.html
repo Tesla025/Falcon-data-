@@ -490,7 +490,179 @@ function submitVerify(){let n=document.getElementById('verifyNum').value.trim();
 function renderVerifyStatus(){let v=getVerify().filter(x=>x.customer===currentUser); let el=document.getElementById('verifyStatus'); if(v.length===0){el.innerHTML='No verification yet.';return} let last=v[v.length-1]; el.innerHTML='Last: '+maskNum(last.number)+' - '+statusBadge(last.status==='Approved'?'Delivered':last.status==='Rejected'?'Failed':last.status);}
 function renderRecentBuyers(){let orders=getGlobalOrders().slice().reverse().slice(0,10); let h=''; if(orders.length===0) h='<tr><td colspan="4">No buyers yet</td></tr>'; orders.forEach(o=>{h+=`<tr><td>${maskNum(o.to)}</td><td><b>${o.item}</b><br><small>GH₵ ${o.amount}</small></td><td>${o.time}</td><td>${statusBadge(o.status)}</td></tr>`}); document.getElementById('recentBuyers').innerHTML=h;}
 function adminLogin(){let pin=document.getElementById('adminPin').value.trim(); if(pin!==ADMIN_PIN){alert('Wrong PIN');return} document.getElementById('adminLoginInner').classList.add('hidden'); document.getElementById('adminContent').classList.remove('hidden'); document.getElementById('bellBtn').classList.remove('hidden'); renderAdmin(); renderPriceSheet(); updateBell();}
-function renderAdmin(){let pend=getAllPending(); let users=getAllUsers(); let allOrders=getGlobalOrders(); document.getElementById('statSales').innerText='GH₵ '+allOrders.filter(o=>o.status!=='Failed').reduce((s,o)=>s+o.amount,0).toFixed(2); document.getElementById('statOrders').innerText=allOrders.length; document.getElementById('statUsers').innerText=users.length; document.getElementById('statSms').innerText=getSmsLog().length; let search=(document.getElementById('sheetSearch')?document.getElementById('sheetSearch').value:'').toLowerCase(); let filter=document.getElementById('sheetFilter')?document.getElementById('sheetFilter').value:'All'; let filtered=allOrders.filter(o=>{if(filter!=='All' && o.status!==filter) return false; if(search && !(o.customer+' '+o.to+' '+o.id+' '+o.item).toLowerCase().includes(search)) return false; return true;}); let tbody=document.getElementById('adminSheetBody'); if(filtered.length===0) tbody.innerHTML='<tr><td colspan="10" style="text-align:center">No orders yet.</td></tr>'; else {let h=''; filtered.slice().reverse().forEach((o,idx)=>{let realIdx=allOrders.findIndex(x=>x.id===o.id); h+=`<tr class="row${o.status}"><td>${filtered.length-idx}</td><td>${o.date||o.time}</td><td><b>${o.id}</b></td><td>${o.customer}</td><td>${o.item}</td><td>${o.to}</td><td>GH₵ ${o.amount}</td><td>${o.via||'WEB'}</td><td>${statusBadge(o.status)}</td><td><button class="miniBtn" style="background:#E3F2FD" onclick="changeOrderStatus(${realIdx},'Processing')">Processing</button><button class="miniBtn" style="background:#E8FDF0" onclick="changeOrderStatus(${realIdx},'Delivered')">Delivered</button><button class="miniBtn" style="background:#F3E8FF" onclick="changeOrderStatus(${realIdx},'Rerun')">Rerun</button><button class="miniBtn" style="background:#FFEBEE" onclick="changeOrderStatus(${realIdx},'Failed')">Failed</button></td></tr>`;}); tbody.innerHTML=h;} let sl=''; let smsLog=getSmsLog(); if(smsLog.length===0) sl='<p>No SMS yet.</p>'; smsLog.slice().reverse().forEach(s=>{sl+=`<div class="order">From: ${s.from}<br>SMS: ${s.msg}<br>Order: ${s.order} - ${s.time}</div>`}); document.getElementById('adminSmsLog').innerHTML=sl; let vh=''; let ver=getVerify(); if(ver.length===0) vh='<p>No requests.</p>'; ver.forEach((v,i)=>{vh+=`<div class="order">${maskNum(v.number)} - From: ${v.customer} - ${statusBadge(v.status)}<br><button class="btn btnGreen" style="padding:8px" onclick="verifyAction(${i},'Approved')">Approve</button><button class="btn btnRed" style="padding:8px" onclick="verifyAction(${i},'Rejected')">Reject</button></div>`;}); document.getElementById('adminVerify').innerHTML=vh; let dh=''; if(pend.filter(p=>p.status==='pending').length===0) dh='<tr><td colspan="6">No pending deposits.</td></tr>'; pend.forEach((p,i)=>{if(p.status==='pending') dh+=`<tr><td>${p.date}</td><td>${p.customer}</td><td>GH₵ ${p.amount}</td><td>${p.txn}</td><td>${statusBadge('Pending')}</td><td><button class="miniBtn" style="background:#E8FDF0" onclick="approveDeposit(${i})">Approve</button><button class="miniBtn" style="background:#FFEBEE" onclick="rejectDeposit(${i})">Reject</button></td></tr>`;}); document.getElementById('adminDepositSheet').innerHTML=dh;}
+function renderAdmin() {
+
+    let users = getAllUsers();
+    let allOrders = getGlobalOrders();
+
+    // SALES STATISTICS
+    document.getElementById('statSales').innerText =
+        'GH₵ ' + allOrders
+            .filter(o => o.status !== 'Failed')
+            .reduce((s, o) => s + o.amount, 0)
+            .toFixed(2);
+
+    document.getElementById('statOrders').innerText =
+        allOrders.length;
+
+    document.getElementById('statUsers').innerText =
+        users.length;
+
+    document.getElementById('statSms').innerText =
+        getSmsLog().length;
+
+
+    // ORDER SEARCH AND FILTER
+    let search = document.getElementById('sheetSearch')
+        ? document.getElementById('sheetSearch').value.toLowerCase()
+        : '';
+
+    let filter = document.getElementById('sheetFilter')
+        ? document.getElementById('sheetFilter').value
+        : 'All';
+
+    let filtered = allOrders.filter(o => {
+
+        if (filter !== 'All' && o.status !== filter) {
+            return false;
+        }
+
+        if (search &&
+            !(o.customer + ' ' + o.to + ' ' + o.id + ' ' + o.item)
+                .toLowerCase().includes(search)) {
+            return false;
+        }
+
+        return true;
+    });
+
+
+    // ORDER TABLE
+    let tbody = document.getElementById('adminSheetBody');
+
+    if (filtered.length === 0) {
+
+        tbody.innerHTML =
+            '<tr><td colspan="10" style="text-align:center">No orders yet.</td></tr>';
+
+    } else {
+
+        let h = '';
+
+        filtered.slice().reverse().forEach((o, idx) => {
+
+            let realIdx = allOrders.findIndex(x => x.id === o.id);
+
+            h += `
+                <tr class="row${o.status}">
+                    <td>${filtered.length - idx}</td>
+                    <td>${o.date || o.time}</td>
+                    <td><b>${o.id}</b></td>
+                    <td>${o.customer}</td>
+                    <td>${o.item}</td>
+                    <td>${o.to}</td>
+                    <td>GH₵ ${o.amount}</td>
+                    <td>${o.via || 'WEB'}</td>
+                    <td>${statusBadge(o.status)}</td>
+                    <td>
+                        <button class="miniBtn"
+                            style="background:#E3F2FD"
+                            onclick="changeOrderStatus(${realIdx},'Processing')">
+                            Processing
+                        </button>
+
+                        <button class="miniBtn"
+                            style="background:#E8FDF0"
+                            onclick="changeOrderStatus(${realIdx},'Delivered')">
+                            Delivered
+                        </button>
+
+                        <button class="miniBtn"
+                            style="background:#F3E8FF"
+                            onclick="changeOrderStatus(${realIdx},'Rerun')">
+                            Rerun
+                        </button>
+
+                        <button class="miniBtn"
+                            style="background:#FFEBEE"
+                            onclick="changeOrderStatus(${realIdx},'Failed')">
+                            Failed
+                        </button>
+                    </td>
+                </tr>
+            `;
+
+        });
+
+        tbody.innerHTML = h;
+    }
+
+
+    // SMS LOG
+    let sl = '';
+
+    let smsLog = getSmsLog();
+
+    if (smsLog.length === 0) {
+        sl = '<p>No SMS yet.</p>';
+    }
+
+    smsLog.slice().reverse().forEach(s => {
+
+        sl += `
+            <div class="order">
+                From: ${s.from}<br>
+                SMS: ${s.msg}<br>
+                Order: ${s.order} - ${s.time}
+            </div>
+        `;
+
+    });
+
+    document.getElementById('adminSmsLog').innerHTML = sl;
+
+
+    // VERIFICATION REQUESTS
+    let vh = '';
+
+    let ver = getVerify();
+
+    if (ver.length === 0) {
+        vh = '<p>No requests.</p>';
+    }
+
+    ver.forEach((v, i) => {
+
+        vh += `
+            <div class="order">
+                ${maskNum(v.number)}
+                - From: ${v.customer}
+                - ${statusBadge(v.status)}
+                <br>
+
+                <button class="btn btnGreen"
+                    style="padding:8px"
+                    onclick="verifyAction(${i},'Approved')">
+                    Approve
+                </button>
+
+                <button class="btn btnRed"
+                    style="padding:8px"
+                    onclick="verifyAction(${i},'Rejected')">
+                    Reject
+                </button>
+            </div>
+        `;
+
+    });
+
+    document.getElementById('adminVerify').innerHTML = vh;
+
+
+    // LOAD DEPOSITS FROM POSTGRESQL
+    loadServerDeposits();
+
+}
 function exportSheet(){let orders=getGlobalOrders(); let csv="Date,Order ID,Customer,Package,Recipient,Amount,Via,Status\n"; orders.forEach(o=>{csv+=`"${o.date||o.time}","${o.id}","${o.customer}","${o.item}","${o.to}","${o.amount}","${o.via||'WEB'}","${o.status}"\n`;}); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='MrFalcon-Orders.csv'; a.click(); alert('Spreadsheet downloaded!');}
 function changeOrderStatus(idx,newStatus){let orders=getGlobalOrders(); let o=orders[idx]; o.status=newStatus; saveGlobalOrders(orders); let key='mf_user_'+o.customer.toLowerCase(); let u=JSON.parse(localStorage.getItem(key)||'null'); if(u){let found=u.orders.find(x=>x.id===o.id); if(found) found.status=newStatus; localStorage.setItem(key,JSON.stringify(u));} renderAdmin(); if(currentUser){updateWallet(); renderRecentBuyers();} alert('Order '+o.id+' now '+newStatus);}
 function verifyAction(i,st){let v=getVerify(); v[i].status=st; saveVerify(v); renderAdmin(); alert('Number '+v[i].number+' '+st);}
