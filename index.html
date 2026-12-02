@@ -440,48 +440,62 @@ function approveDeposit(i){let pend=getAllPending(); let p=pend[i]; let key='mf_
 function rejectDeposit(i){let pend=getAllPending(); pend[i].status='rejected'; savePending(pend); renderAdmin();}
 function showSuccess(order){document.getElementById('successPackage').innerText=order.item; document.getElementById('successTo').innerText=order.to; document.getElementById('successAmount').innerText='GH₵ '+order.amount; document.getElementById('successOrderId').innerText=order.id; document.getElementById('successStatus').innerHTML=statusBadge(order.status); document.getElementById('successDelivery').innerText=settings.delivery==='Fast'?'Fast - 1-5 mins':settings.delivery==='Slow'?'Slow - 15-30 mins':'Smooth - 5-15 mins'; document.getElementById('successOverlay').classList.add('show');}
 function closeSuccess(){document.getElementById('successOverlay').classList.remove('show'); menuGo('home');}
-async function buyNow(cat,i){
-  try{
-    alert('Button clicked - checking...'); // TEST - remove this later
+async function buyNow(cat, i){
+  let p = products[cat][i];
+  let to = document.getElementById(`in-${cat}-${i}`).value.trim();
+  if(!to){ alert('Enter number'); return; }
 
-    let p = products[cat][i];
-    if(!p){ alert('Product not found: '+cat+' '+i); return; }
+  let capacity = String(p.name).replace(/[^0-9.]/g, "");
 
-    let input = document.getElementById('in-'+cat+'-'+i);
-    if(!input){ alert('Number box not found'); return; }
-    let to = input.value.trim();
-    if(!to){ alert('Enter recipient number first'); return; }
-    if(to.length < 10){ alert('Enter full 10-digit number e.g 0541234567'); return; }
-    if(!currentUser){ alert('Login first'); return; }
+  // FIX 1: Must be logged in, else server doesn't know who to deduct
+  if(!currentUser){ alert('Login first'); return; }
 
-    alert('Sending to server... Please wait');
+  let btn = event.target;
+  btn.textContent = "Processing...";
 
-    let API_URL = "https://mrfalcon-api-2.onrender.com";
-    let res = await fetch(API_URL + "/buy-data", {
-      method:"POST",
-      headers:{"Content-Type":"application/json"},
-      body: JSON.stringify({
-        network: cat,
-        capacity: String(p.name).replace(/[^0-9.]/g,""),
+  try {
+    let res = await fetch("https://mrfalcon-api-2.onrender.com/buy-data", {
+      method: "POST",
+      headers: {"Content-Type":"application/json"},
+      body: JSON.stringify({ 
+        network: cat, 
+        capacity: capacity, 
         phone: to,
-        customer: currentUser
+        customer: currentUser // <-- THIS WAS MISSING
       })
     });
     let data = await res.json();
-    alert('Server says: ' + JSON.stringify(data));
 
-    if(data.status === 'success'){
+    if(data.status === "success"){
+      // FIX 2: Deduct from customer wallet
       let u = getUser();
-      if(u && data.user){ u.balance = data.user.balance; u.orders = data.user.orders; saveUser(u); }
-      let order = {id:data.order_id, item: catNames[cat]+' '+p.name, to: to, amount: p.price, status:'Pending', customer: currentUser, via:'WEB', time: new Date().toLocaleTimeString(), date: new Date().toLocaleString()};
+      if(u){
+        if(data.user){
+          // Use server balance - most correct
+          u.balance = data.user.balance;
+          u.orders = data.user.orders;
+        } else {
+          // Fallback: deduct locally
+          u.balance -= p.price;
+        }
+        saveUser(u);
+        updateWallet();
+      }
+
+      // Save order for admin / recent buyers
+      let order = {id: data.order_id, item: catNames[cat]+' '+p.name, to: to, amount: p.price, status:'Pending', customer: currentUser, via:'WEB', time: new Date().toLocaleTimeString(), date: new Date().toLocaleString()};
       let g = getGlobalOrders(); g.push(order); saveGlobalOrders(g);
-      showSuccess(order);
-      updateWallet();
+      notifyAdminOnly(order);
+
+      showSuccess({ item: cat + " " + p.name, to: to, amount: p.price, id: data.order_id });
+      btn.textContent = "Buy Now";
     } else {
-      alert('Failed: ' + data.message);
+      alert("Failed: " + (data.message || JSON.stringify(data)));
+      btn.textContent = "Buy Now";
     }
-  }catch(e){
-    alert('ERROR: ' + e.message + ' - Server may be sleeping. Wait 30 sec and try again.');
+  } catch(e){
+    alert("Network error: " + e.message);
+    btn.textContent = "Buy Now";
   }
 }
 function makeDraggable(el){let isDragging=false,sx,sy,sl,st; el.addEventListener('pointerdown',(e)=>{isDragging=true;sx=e.clientX;sy=e.clientY;let r=el.getBoundingClientRect();sl=r.left;st=r.top;el.setPointerCapture(e.pointerId);}); el.addEventListener('pointermove',(e)=>{if(!isDragging) return; el.style.left=(sl+e.clientX-sx)+'px'; el.style.top=(st+e.clientY-sy)+'px'; el.style.right='auto'; el.style.bottom='auto';}); el.addEventListener('pointerup',()=>{isDragging=false;});}
