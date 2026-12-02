@@ -427,7 +427,65 @@ function showMain(){let u=getUser(); if(!u) return; document.getElementById('aut
 function logout(){localStorage.removeItem('mf_user'); location.reload()}
 function updateWallet(){let u=getUser(); document.getElementById('balance').innerText='GH₵ '+u.balance.toFixed(2); let pend=getAllPending().filter(p=>p.customer===u.displayName&&p.status==='pending'); let pi=document.getElementById('pendingInfo'); if(pend.length>0){let t=pend.reduce((s,p)=>s+p.amount,0); pi.innerHTML='Pending Approval: <b>GH₵ '+t.toFixed(2)+'</b> - Waiting for Admin.';} else pi.innerHTML='No pending deposit.'; let oh=''; if(u.orders.length===0) oh='<p style="font-size:13px;color:#777;text-align:center">No orders yet.</p>'; else {oh='<div class="orderGrid">'; u.orders.slice().reverse().forEach(o=>{oh+=`<div class="orderSquare ${statusClass(o.status)}"><div class="size">${o.item} ${o.via==='SMS'?'📱':''}</div><div class="num">${maskNum(o.to)}</div><div class="amt">GH₵ ${o.amount}</div>${statusBadge(o.status||'Pending')}<div class="time">${o.time||''}</div><div style="font-size:10px;color:#999">${o.id}</div></div>`;}); oh+='</div>';} document.getElementById('myOrders').innerHTML=oh; updateMenuInfo(); updateGreeting();}
 function showTab(id,btn){['mtn','telecel','ishare','bigtime','boost'].forEach(c=>document.getElementById(c).classList.add('hidden')); document.getElementById(id).classList.remove('hidden'); document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active')); if(btn) btn.classList.add('active');}
-function claimDeposit(){let amt=parseFloat(document.getElementById('depAmount').value); let txn=document.getElementById('depTxn').value.trim(); if(!amt||amt<1){alert('Enter amount');return} if(!txn||txn.length<5){alert('Enter Transaction ID');return} let pend=getAllPending(); if(pend.find(p=>p.txn===txn)){alert('Txn already used');return} let u=getUser(); pend.push({customer:u.displayName,amount:amt,txn:txn,status:'pending',date:new Date().toLocaleString()}); savePending(pend); u.orders.push({id:'PEND-'+txn,item:'Deposit GH₵ '+amt,to:u.displayName,amount:amt,status:'Pending',txn:txn,time:new Date().toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}),date:new Date().toLocaleString()}); saveUser(u); updateWallet(); alert('Deposit sent for approval!'); document.getElementById('depAmount').value=''; document.getElementById('depTxn').value='';}
+async function claimDeposit() {
+    let amt = parseFloat(document.getElementById('depAmount').value);
+    let txn = document.getElementById('depTxn').value.trim();
+
+    if (!amt || amt < 1) {
+        alert('Enter a valid amount');
+        return;
+    }
+
+    if (!txn || txn.length < 5) {
+        alert('Enter Transaction ID');
+        return;
+    }
+
+    if (!currentUser) {
+        alert('Please log in first');
+        return;
+    }
+
+    try {
+        const response = await fetch(
+            'https://mrfalcon-api-2.onrender.com/deposit',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    customer: currentUser,
+                    amount: amt,
+                    txn: txn
+                })
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+            alert(data.message || 'Deposit failed');
+            return;
+        }
+
+        let u = getUser();
+
+        Object.assign(u, data.user);
+        saveUser(u);
+
+        updateWallet();
+
+        document.getElementById('depAmount').value = '';
+        document.getElementById('depTxn').value = '';
+
+        alert('Deposit submitted successfully! Waiting for admin approval.');
+
+    } catch (error) {
+        console.error('Deposit error:', error);
+        alert('Connection error. Please try again.');
+    }
+}
 function submitVerify(){let n=document.getElementById('verifyNum').value.trim(); if(!n||n.length<10){alert('Enter correct number');return} let v=getVerify(); v.push({customer:currentUser,number:n,status:'Pending',date:new Date().toLocaleString()}); saveVerify(v); alert('Number sent for verification.'); renderVerifyStatus();}
 function renderVerifyStatus(){let v=getVerify().filter(x=>x.customer===currentUser); let el=document.getElementById('verifyStatus'); if(v.length===0){el.innerHTML='No verification yet.';return} let last=v[v.length-1]; el.innerHTML='Last: '+maskNum(last.number)+' - '+statusBadge(last.status==='Approved'?'Delivered':last.status==='Rejected'?'Failed':last.status);}
 function renderRecentBuyers(){let orders=getGlobalOrders().slice().reverse().slice(0,10); let h=''; if(orders.length===0) h='<tr><td colspan="4">No buyers yet</td></tr>'; orders.forEach(o=>{h+=`<tr><td>${maskNum(o.to)}</td><td><b>${o.item}</b><br><small>GH₵ ${o.amount}</small></td><td>${o.time}</td><td>${statusBadge(o.status)}</td></tr>`}); document.getElementById('recentBuyers').innerHTML=h;}
