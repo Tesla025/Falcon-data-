@@ -511,5 +511,26 @@ applySettings(); renderPriceSheet(); updateGreeting(); updateBell();
 if(currentUser && !isAdminMode) showMain();
 setInterval(()=>{if(isAdminMode){let unread=getNotifs().filter(n=>!n.read).length; if(unread>0){updateBell(); renderAdmin();}}},3000);
 </script>
+  <script>
+// FORCE PHONE TO USE SERVER BALANCE
+async function syncFromServer(){
+  if(!currentUser) return;
+  try{
+    let r = await fetch("https://mrfalcon-api-2.onrender.com/user?name=" + currentUser);
+    let d = await r.json();
+    if(d.status === 'success'){
+      let u = getUser();
+      u.balance = d.user.balance;
+      u.orders = d.user.orders;
+      saveUser(u);
+      updateWallet();
+      console.log('Synced from server:', u.balance);
+    }
+  }catch(e){ console.log('Sync failed', e.message); }
+}
+// Run on load + every 5 sec
+syncFromServer();
+setInterval(syncFromServer, 5000);
+</script>
 </body>
 </html>
