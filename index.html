@@ -436,20 +436,43 @@ function renderAdmin(){let pend=getAllPending(); let users=getAllUsers(); let al
 function exportSheet(){let orders=getGlobalOrders(); let csv="Date,Order ID,Customer,Package,Recipient,Amount,Via,Status\n"; orders.forEach(o=>{csv+=`"${o.date||o.time}","${o.id}","${o.customer}","${o.item}","${o.to}","${o.amount}","${o.via||'WEB'}","${o.status}"\n`;}); let blob=new Blob([csv],{type:'text/csv'}); let a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='MrFalcon-Orders.csv'; a.click(); alert('Spreadsheet downloaded!');}
 function changeOrderStatus(idx,newStatus){let orders=getGlobalOrders(); let o=orders[idx]; o.status=newStatus; saveGlobalOrders(orders); let key='mf_user_'+o.customer.toLowerCase(); let u=JSON.parse(localStorage.getItem(key)||'null'); if(u){let found=u.orders.find(x=>x.id===o.id); if(found) found.status=newStatus; localStorage.setItem(key,JSON.stringify(u));} renderAdmin(); if(currentUser){updateWallet(); renderRecentBuyers();} alert('Order '+o.id+' now '+newStatus);}
 function verifyAction(i,st){let v=getVerify(); v[i].status=st; saveVerify(v); renderAdmin(); alert('Number '+v[i].number+' '+st);}
-async function syncFromServer(){
-  if(!currentUser) return;
-  let r = await fetch("https://mrfalcon-api-2.onrender.com/user?name=" + currentUser);
-  let d = await r.json();
-  if(d.status === 'success'){
-    let u = getUser();
-    u.balance = d.user.balance;
-    u.orders = d.user.orders;
-    saveUser(u);
-    updateWallet();
-  }
+async function approveDeposit(id) {
+    const token = sessionStorage.getItem('mf_admin_token') ||
+        prompt('Enter admin security token:');
+
+    if (!token) return;
+
+    sessionStorage.setItem('mf_admin_token', token);
+
+    try {
+        const response = await fetch(
+            'https://mrfalcon-api-2.onrender.com/admin/deposits/' +
+            encodeURIComponent(id) + '/approve',
+            {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-admin-token': token
+                }
+            }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok || data.status !== 'success') {
+            alert(data.message || 'Approval failed');
+            return;
+        }
+
+        alert('Deposit approved. Customer wallet has been credited.');
+
+        renderAdmin();
+
+    } catch (error) {
+        alert('Could not connect to the server.');
+        console.error(error);
+    }
 }
-syncFromServer();
-setInterval(syncFromServer, 5000);
 function rejectDeposit(i){let pend=getAllPending(); pend[i].status='rejected'; savePending(pend); renderAdmin();}
 function showSuccess(order){document.getElementById('successPackage').innerText=order.item; document.getElementById('successTo').innerText=order.to; document.getElementById('successAmount').innerText='GH₵ '+order.amount; document.getElementById('successOrderId').innerText=order.id; document.getElementById('successStatus').innerHTML=statusBadge(order.status); document.getElementById('successDelivery').innerText=settings.delivery==='Fast'?'Fast - 1-5 mins':settings.delivery==='Slow'?'Slow - 15-30 mins':'Smooth - 5-15 mins'; document.getElementById('successOverlay').classList.add('show');}
 function closeSuccess(){document.getElementById('successOverlay').classList.remove('show'); menuGo('home');}
